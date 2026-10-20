@@ -6,7 +6,7 @@ Capstone project: find angry shareholders of U.S. microcap companies so an activ
 
 ## The one-line goal
 
-The client runs shareholder-activism campaigns and wants **a button that returns a list of roughly 10 real people online who are shareholders of a microcap company and are angry about concrete, activism-worthy problems**, with the post, the site it is on, and a link to the author's public profile, so he can contact them and persuade them to vote with him.
+The client runs shareholder-activism campaigns and wants **a button that returns a list of about 100 real people online who are shareholders of microcap companies and are recently expressing dissatisfaction with management over concrete, activism-worthy problems**, concentrated in as few companies as possible, with the post, the site it is on, and a link to the author's public profile, so he can contact them and persuade them to vote with him.
 
 The deliverable is a **list of people and evidence**, not a list of companies.
 
@@ -43,9 +43,9 @@ An activist buys a stake and, if management is poor, builds shareholder support 
 **Must have**
 1. **Find** shareholder commentary across multiple platforms, not one.
 2. **Filter by market cap: under $300M** (config value). U.S. listed only for v0.
-3. **Identify the speaker as a likely shareholder** and extract concrete grievances, not generic negativity.
+3. **Each lead must meet three tests:** (a) the author is a likely shareholder, (b) the post is recent (config window, default 90 days), (c) it criticizes management or the board over concrete conduct, not just the stock price.
 4. **No hallucination.** Every lead links to a retrievable post, quotes are verbatim and re-checked against the source, market caps cite a source and date. Anything ungrounded is dropped or flagged.
-5. **Return a short ranked list (~10)** of people with the fields above.
+5. **Return a ranked list of ~100 people**, grouped by company, favoring companies with many distinct leads (concentration matters more than breadth).
 6. **A non-technical user can run it.** See "How he runs it."
 7. **Trend research**: a short write-up of current small-cap activism (in `docs/`).
 
@@ -101,7 +101,7 @@ quant universe ─► collect posts per company ─► resolve person + company
 3. **Classify**: LLM tags concrete grievances and whether the author speaks as an owner.
 4. **Verify**: re-fetch each source, confirm the quote exists verbatim, confirm market cap and listing.
 5. **Score and dedupe**: rank people by specificity, ownership signal, credibility, and recency; one lead per person.
-6. **Emit**: the top ~10 lead cards.
+6. **Emit**: ~100 lead cards grouped by company, with a per-company count of distinct, recent, owner-voice leads.
 
 ### `quant/` universe model
 
