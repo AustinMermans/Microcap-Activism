@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "src-capstone"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "langgraph",
+  "langchain-anthropic",
+  "anthropic",
+  "openai",
+  "yfinance",
+  "pandas",
+  "numpy",
+  "requests",
+  "praw",
+  "streamlit",
+  "pydantic",
+  "pydantic-settings",
+  "python-dotenv",
+  "tenacity",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+include = ["src_capstone*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -107,6 +107,19 @@ quant universe ─► collect posts per company ─► resolve person + company
 
 Scores microcaps by likelihood of becoming an activism target using filing and market data (underperformance, dilution rate, insider ownership, pay versus performance, impairments, governance defenses, related-party disclosures). Labels come from historical SC 13D filings plus a small set of known past campaigns. It produces the ranked universe the agent searches, so the agent looks where activism is likely instead of searching blind. Needs a time-based train/test split and honest precision-at-N reporting.
 
+## Running the agent
+
+The pipeline lives in `src_capstone/` (see `src_capstone/graph.py` for the stage order). From the repo root:
+
+```powershell
+.venv\Scripts\Activate.ps1          # macOS/Linux: source .venv/bin/activate
+pip install -e ".[dev]"
+copy .env.example .env               # optional: SEC_USER_AGENT, Reddit app creds
+streamlit run streamlit_app.py
+```
+
+Enter your Anthropic and xAI keys in the sidebar. They are held in memory for the session only, and never written to the environment, disk or logs. Run the tests with `pytest` and lint with `ruff check .`.
+
 ## How he runs it
 
 Concern: too complicated and the client cannot use it; too simple and it is weak for a capstone.

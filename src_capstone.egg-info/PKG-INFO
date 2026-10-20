@@ -1,0 +1,23 @@
+Metadata-Version: 2.4
+Name: src-capstone
+Version: 0.1.0
+Requires-Python: >=3.12
+License-File: LICENSE
+Requires-Dist: langgraph
+Requires-Dist: langchain-anthropic
+Requires-Dist: anthropic
+Requires-Dist: openai
+Requires-Dist: yfinance
+Requires-Dist: pandas
+Requires-Dist: numpy
+Requires-Dist: requests
+Requires-Dist: praw
+Requires-Dist: streamlit
+Requires-Dist: pydantic
+Requires-Dist: pydantic-settings
+Requires-Dist: python-dotenv
+Requires-Dist: tenacity
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: ruff; extra == "dev"
+Dynamic: license-file
