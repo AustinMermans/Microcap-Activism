@@ -1,150 +1,143 @@
 # Microcap-Activism
 
-UCSD Capstone (Team Pi) for IDWR Office, Santa Monica. Project 15: *Activist Opportunities in Domestic Small-cap Equities.*
+Capstone project: find angry shareholders of U.S. microcap companies so an activist investor can reach out to them.
 
 > **Status:** v0 requirements draft. Expect this to change often. Open questions are at the bottom.
 
 ## The one-line goal
 
-The client (Chuck) wants **a button he can press to get a short list of ~10 microcap companies whose shareholders are publicly angry**, sourced from social media, each with the evidence behind it, so a human can start research.
+The client runs shareholder-activism campaigns and wants **a button that returns a list of roughly 10 real people online who are shareholders of a microcap company and are angry about concrete, activism-worthy problems**, with the post, the site it is on, and a link to the author's public profile, so he can contact them and persuade them to vote with him.
 
-Everything else in this repo exists to make that button trustworthy.
+The deliverable is a **list of people and evidence**, not a list of companies.
+
+## What counts as a good lead
+
+A good lead is a shareholder speaking as an owner about specific management behavior, for example:
+
+- "I own this stock and the CEO flies a private jet constantly while the stock collapses."
+- "Pay is far too high for results."
+- "The share count keeps ballooning; they dilute us every quarter."
+- Related-party deals, family on the payroll, pointless acquisitions, a board that ignores holders, poison pills.
+
+A bad lead is generic: "this company sucks because the stock is down", price chatter, pumpers, or bashers who do not own shares.
+
+Each lead should carry:
+
+| Field | Notes |
+|---|---|
+| Person | Public handle or display name on the platform, link to the public profile |
+| Platform | Which site, and the direct URL of the post |
+| Company | Ticker, U.S. listing, market cap with source and date |
+| Grievance tags | Pay, perks, dilution, related-party, nepotism, bad acquisitions, entrenchment, etc. |
+| Evidence | Short verbatim quote(s), post date, link |
+| Shareholder signal | Does the author say they own shares? How strongly? (Cannot be verified, so score it) |
+| Reach and credibility | Account age, post history, followers, whether the account only talks about this one company |
+| Verification status | Quote re-fetched and confirmed, market cap confirmed |
 
 ## Background
 
-An activist buys a stake and runs a proxy contest to replace a board that is destroying shareholder value. The signal that a company is a target is scattered across X, Reddit, StockTwits, forums, and other sites that change constantly and are often walled off from search. There is no central place where angry shareholders gather.
+An activist buys a stake and, if management is poor, builds shareholder support to change the board or force strategic change, often by negotiated settlement before any proxy fight. Target discovery in microcaps is hard: complaints are scattered across many sites that change constantly and are sometimes walled off from search.
 
-How Chris (mentor), relaying what Chuck's activist wants, framed "not taking care of shareholders" (thread, Oct 13):
-- mismanaging company assets
-- excessive pay
-- nepotism (family on payroll)
-- corporate jets and perks
-- pointless acquisitions
-- dilution, related-party deals, entrenched boards, poison pills
-
-## Requirements (from the assignment and the mentor thread)
+## Requirements
 
 **Must have**
-1. **Find** shareholder commentary across multiple social platforms, not just one.
-2. **Filter by market cap.** The assignment says under **$300M**; Chris's Grok thread says under **$500M** (unclear whether that came from Chuck). *Open question, see below.* Make the cap a config value.
-3. **Assess sentiment and grievance type** (pay, nepotism, dilution, related-party, entrenchment, etc.).
-4. **Eliminate hallucination.** Every company on the list must link to real, retrievable source posts. Every market cap must come from a cited data source with a date. A claim we cannot ground gets dropped or labeled unverified.
-5. **Return a short list (~10)** for human follow-up, with ticker, market cap and date, grievance summary, and links to the posts.
-6. **Chuck can run it himself**, without writing code. See "How he runs it."
-7. **Learn current small-cap activism trends** first (research write-up, goes in `docs/`).
+1. **Find** shareholder commentary across multiple platforms, not one.
+2. **Filter by market cap: under $300M** (config value). U.S. listed only for v0.
+3. **Identify the speaker as a likely shareholder** and extract concrete grievances, not generic negativity.
+4. **No hallucination.** Every lead links to a retrievable post, quotes are verbatim and re-checked against the source, market caps cite a source and date. Anything ungrounded is dropped or flagged.
+5. **Return a short ranked list (~10)** of people with the fields above.
+6. **A non-technical user can run it.** See "How he runs it."
+7. **Trend research**: a short write-up of current small-cap activism (in `docs/`).
 
 **Should have**
-- Weekly scheduled run (Chris's Grok agent already does Mondays 7:17 AM PT).
-- Dedupe against prior weeks; flag *new* names versus repeat names.
-- Source-quality weighting (one persistent account repeating itself is not 10 angry holders; the Oct 19 AITX result was almost all from one account).
+- Weekly scheduled run; show new leads versus repeats.
+- Quality weighting: one persistent account posting 30 times is one person, not a movement.
+- Per-company view: how many distinct angry holders exist (the client wants situations where a large majority would support change).
 
 **Out of scope for v0**
-- Trading, position sizing, buying anything.
-- Non-US listings (the Grok run returned LSE/ASX/AIM names; filter them out or park them in a separate section).
+- Sending messages, scraping private profiles, or finding non-public contact information. (Open question below.)
+- Trading or position sizing.
+- Non-U.S. listings.
 - Legal conclusions. Posts are claims, not facts.
 
-## Context: the baseline we have to beat
+## Context: baseline we have to beat
 
-Chris Girand (mentor) has been running Grok agents, untuned, and it already surfaced a stock Chuck took a **5% position** in. The exported thread (`docs/x-activism-sweep-thread.pdf`) shows what that looks like: a bulleted shortlist of ~8–10 names with post links.
+The mentor has been running an untuned Grok agent weekly. It returns a list of **companies** with post links, and it already surfaced a name the client holds. Its weaknesses, from the exported thread:
 
-So a plain "ask an agent to search X" is **already done and already works**. Our project has to be clearly better and measurably so. The thread also shows exactly where the baseline is weak:
-
-| Weakness seen in the thread | Our answer |
+| Weakness | Our answer |
 |---|---|
-| Bot said it had started a sweep when it hadn't | Deterministic pipeline with logged steps; no "trust me" |
-| "Haven't confirmed that" appears inline for some claims | Verification stage that checks each claim against the source |
-| AITX cap "under $1M, looks oddly low" left unresolved | Market-cap stage with source, date, and a sanity check |
-| Same persistent account drives a whole name | Distinct-author and engagement weighting |
-| Mixed US and foreign names, cap limit drifting | Hard filters in config |
+| Output is companies, not people to contact | Person-level lead cards |
+| Said it started a sweep before it had | Logged, deterministic pipeline |
+| Some claims left "unconfirmed" inline | Dedicated verification stage |
+| An implausible market cap left unresolved | Cap lookup with source, date, sanity check |
+| One persistent account drove a whole name | Distinct-author weighting |
+| Mixed U.S. and foreign names, shifting cap limit | Hard filters in config |
 | Single platform (X) | Multi-platform collectors |
-| No way to say if the list is any good | Evaluation harness against known past campaigns |
+| No measure of quality | Evaluation harness |
 
-Chris has asked us to **show Chuck progress on what he actually requested** (the button), not only our extras. Proposed Zoom with Chuck: **Fri Oct 23**. Team presentation: **Wed Oct 21**.
+Caveat: the one name credited as a hit was already a disclosed position, and the thread rated its complaints as the mildest on the list. A plain "ask an agent to search X" is already done and works; the project must be clearly and measurably better at *finding the people*.
 
 ## Repo layout
 
 ```
 Microcap-Activism/
-├── agent/    AI agent: collect, filter, score, verify, shortlist  (the button)
+├── agent/    AI agent: collect, filter, verify, score, shortlist people
 ├── quant/    Quantitative model: predict which microcaps are likely activism targets
-└── docs/     Research write-up, thread export, meeting notes, diagrams
+└── docs/     Research, notes, diagrams
 ```
 
-### `agent/` — the product Chuck uses
+`materials/` (gitignored) holds client documents and is never committed.
 
-Pipeline of LLM and tool steps:
+### `agent/` pipeline
 
 ```
-universe/seed ─► collect posts ─► market-cap filter ─► sentiment + grievance tag
-                                                              │
-        human shortlist ◄─ rank ◄─ verify claims & sources ◄──┘
+quant universe ─► collect posts per company ─► resolve person + company
+                                                       │
+  ranked lead list ◄─ score & dedupe ◄─ verify quote + cap ◄─ classify grievance + shareholder signal
 ```
 
-Stages, each independently testable:
-1. **Collect:** pull shareholder commentary from several platforms (X, Reddit, StockTwits, others as access allows). Which ones are actually reachable is a research task.
-2. **Resolve:** map posts to tickers (cashtags, company names); drop non-US.
-3. **Cap filter:** look up market cap from a cited source, apply the configured ceiling.
-4. **Assess:** LLM classifies sentiment, grievance type, and whether the author appears to be a shareholder.
-5. **Verify:** second pass that re-fetches each source, confirms the quote exists, and checks factual claims where possible. Unverifiable claims are dropped or flagged.
-6. **Rank and emit:** top ~10 with evidence.
+1. **Collect**: for each company in the universe, search platforms for shareholder commentary. Which platforms are reachable is a research task.
+2. **Resolve**: link posts to a ticker and an author; drop non-U.S. and over-cap names.
+3. **Classify**: LLM tags concrete grievances and whether the author speaks as an owner.
+4. **Verify**: re-fetch each source, confirm the quote exists verbatim, confirm market cap and listing.
+5. **Score and dedupe**: rank people by specificity, ownership signal, credibility, and recency; one lead per person.
+6. **Emit**: the top ~10 lead cards.
 
-### `quant/` — the activism-prediction model
+### `quant/` universe model
 
-Train a model on historical data to score microcaps by likelihood of becoming an activism target (e.g. 13D filings, proxy contests, board changes) using fundamentals and governance features: low price-to-book or cash-heavy balance sheet, dilution rate, insider ownership, related-party disclosures, poor total return, staggered board, poison pill, and similar.
+Scores microcaps by likelihood of becoming an activism target using filing and market data (underperformance, dilution rate, insider ownership, pay versus performance, impairments, governance defenses, related-party disclosures). Labels come from historical SC 13D filings plus a small set of known past campaigns. It produces the ranked universe the agent searches, so the agent looks where activism is likely instead of searching blind. Needs a time-based train/test split and honest precision-at-N reporting.
 
-How it connects to the agent: **the model produces a ranked universe, and the agent goes down that list and searches social media for each name** (instead of searching social media blind). Social sentiment can also be fed back as a feature. This is the team's differentiator over the Grok baseline: the agent starts from where activism is *likely* and looks for confirming anger, rather than only trusting whatever the search surfaces.
+## How he runs it
 
-Needs: data source decision (SEC EDGAR is free; 13D/13D-A filings give labeled activism events), a time-based train/test split to avoid look-ahead leakage, and honest reporting of precision at top-N.
+Concern: too complicated and the client cannot use it; too simple and it is weak for a capstone.
 
-## How he runs it (the simple-vs-impressive problem)
-
-Concern: too complicated and Chuck can't use it; too simple and it is weak for the capstone and resume.
-
-Proposed resolution: **a simple surface on top of real depth.** Chuck only sees the surface.
+Proposed resolution: **a simple surface on top of real depth.** The client sees one action that returns the list.
 
 | Layer | Who sees it | What it is |
 |---|---|---|
-| **Surface** | Chuck | One action that returns the list. No setup beyond pasting or installing once. |
-| **Depth** | Graders, resume | Verified pipeline, quant prior, evaluation harness, logs |
+| Surface | Client | One action, list of people with evidence |
+| Depth | Graders, resume | Quant universe, verification stage, evaluation, logs |
 
-Candidate surfaces, in rough order of effort. We can ship more than one:
-
-1. **Paste-in prompt / skill pack** (works in Claude, Codex, Grok): a single file Chuck pastes and says "run it." Lowest risk, matches how Chris is already working. Portable across model vendors.
-2. **Claude Code plugin** (skills + tools + hooks): packages the pipeline, bundles the tool definitions (market-cap lookup, source fetch, verifier), and a hook that blocks any list entry lacking a verified link. Good resume artifact; requires Chuck to use Claude Code.
-3. **Hosted button** (small web page or scheduled job that emails the list). Best for a non-technical user; most work and hosting/key management.
-
-Leading idea: build the pipeline as a plugin (2), also export it as a paste-in prompt (1) so Chuck is never blocked, and decide on (3) only if time allows. This needs a decision, see below.
-
-## Resume angle
-
-What this project can honestly claim:
-- Multi-stage LLM agent with tool use and a dedicated hallucination-verification stage
-- Predictive model on SEC filing data with leakage-safe backtest
-- Evaluation: precision@10 against historical activist targets, and a head-to-head against the Grok baseline
-- Delivered as a plugin a non-technical stakeholder actually used
-
-The numbers from the head-to-head and backtest are what make these bullets credible, so we should plan to measure them from the start.
+Candidate surfaces (we do not yet know which AI tools the client uses):
+1. **Paste-in prompt / skill pack** that works in Claude, Codex, or Grok. Lowest risk and portable.
+2. **Claude Code plugin** (skills, tools, hooks), where a hook rejects any lead lacking a verified link.
+3. **Hosted button / scheduled email** if time allows.
 
 ## Open questions
 
-1. **Market cap ceiling: $300M or $500M?** Assignment vs. thread. Ask Chuck, default to a config value.
-2. **Which platforms can we actually access?** X API cost and limits, Reddit API terms, StockTwits, walled-off sites. Scraping and terms-of-service risk needs a decision.
-3. **What does Chuck have available?** Which AI tools, and can he install a plugin? This picks the surface.
-4. **Ground truth for evaluation.** Which past campaigns count as hits? Does Chuck have a list of past targets?
-5. **Do we keep Grok as a data source?** Grok has native X access, which is hard to replicate. Use it as a collector inside our pipeline, or compare against it?
-6. **Budget** for APIs and LLM calls.
+1. **Outreach rules and legality.** The client will contact shareholders to persuade them to vote with him. Soliciting votes and coordinating holders can trigger proxy-solicitation and group-ownership disclosure rules, and platform terms limit scraping and unsolicited messages. The client's counsel should say what the tool may collect and how leads may be contacted. Until then v0 outputs only public handles and post links.
+2. **Platform access.** Cost and terms for X, Reddit, StockTwits, forums, investor message boards. Which are reachable at all?
+3. **Contact depth.** Public handle and post link only, or should leads also be matched to other public profiles? Recommendation: handle and link only.
+4. **Shareholder verification.** Ownership claims are unverifiable; how strict should the "likely owner" bar be?
+5. **Surface.** Which AI tools does the client already use?
+6. **Ground truth.** Which past campaigns and which past leads count as hits, for evaluation?
+7. **Budget** for APIs and model calls.
 
 ## Next steps
 
-- [ ] Wed Oct 21: team presentation
-- [ ] Decide surface (paste-in vs plugin vs hosted)
-- [ ] Send Chuck the two scoping questions (cap ceiling, tools he has)
-- [ ] Trend research write-up in `docs/` (recent small-cap activism: campaigns, tactics, data)
-- [ ] Spike: which platforms are reachable and at what cost
-- [ ] Spike: pull 13D data from EDGAR, define the target label for `quant/`
-- [ ] Reproduce the Grok baseline as our benchmark
-- [ ] Fri Oct 23: Zoom with Chuck, demo the button
-
-## Team
-
-Team Pi: Ruben, Austin, Aramo, Edgar, Marsden. Mentor: Chris Girand (UCSD, fundamental investing; not the end user). Client: Chuck (IDWR; the person who will press the button).
+- [ ] Decide surface and confirm the contact-depth and legal boundaries with the client
+- [ ] Trend research write-up in `docs/`
+- [ ] Spike: which platforms are reachable, at what cost, under what terms
+- [ ] Spike: pull SC 13D data from EDGAR and define the target label for `quant/`
+- [ ] Reproduce the baseline agent as our benchmark
+- [ ] Prototype one lead card end to end for one real company
