@@ -1,0 +1,3994 @@
+{
+ "rule": "U.S.-based = business address (headquarters) in a U.S. state, DC or PR, per SEC EDGAR",
+ "us": 1358,
+ "non_us": 497,
+ "no_sec_record": [
+  "BBCI",
+  "BDAI",
+  "BMMX",
+  "BNZI",
+  "DCM",
+  "FGNX",
+  "HVII",
+  "SSBI",
+  "WQEY"
+ ],
+ "companies": [
+  {
+   "ticker": "AACG",
+   "name": "ATA Creativity Global",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ABLV",
+   "name": "Able View Global Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ACB",
+   "name": "Aurora Cannabis Inc.",
+   "hq": "A0",
+   "hq_desc": "Alberta, Canada",
+   "incorporated": "A1",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ACCL",
+   "name": "Acco Group Holdings Limited",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ACIU",
+   "name": "AC Immune SA",
+   "hq": "V8",
+   "hq_desc": "Switzerland",
+   "incorporated": "V8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ADAG",
+   "name": "Adagene Inc.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ADCT",
+   "name": "ADC Therapeutics SA",
+   "hq": "V8",
+   "hq_desc": "Switzerland",
+   "incorporated": "V8",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "ADXN",
+   "name": "Addex Therapeutics Ltd",
+   "hq": "V8",
+   "hq_desc": "Switzerland",
+   "incorporated": "V8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "AEC",
+   "name": "Anfield Energy Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A1",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "AERT",
+   "name": "Aeries Technology, Inc",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "AGRZ",
+   "name": "Agroz Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "AHMA",
+   "name": "Ambitions Enterprise Management Co. L.L.C",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "C0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "AIBZ",
+   "name": "Bitzero Holdings Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A1",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "AIFU",
+   "name": "AIFU Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "AIIO",
+   "name": "Robo.ai Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "AIOK",
+   "name": "AI OKTO CORP.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "1T",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "AIOS",
+   "name": "AIOS Tech Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ALAR",
+   "name": "Alarum Technologies Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ALP",
+   "name": "Alpha Compute Corp",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ALPS",
+   "name": "Alps Group Inc",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "AMBR",
+   "name": "Amber International Holding Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "AMRN",
+   "name": "Amarin Corporation plc",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "X0",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "AMTD",
+   "name": "AMTD IDEA Group",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ANGH",
+   "name": "Anghami Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ANPA",
+   "name": "Rich Sparkle Holdings Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ANTA",
+   "name": "Antalpha Platform Holding Compa",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "APWC",
+   "name": "Asia Pacific Wire & Cable Corporation Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "D0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ARBB",
+   "name": "ARB IOT Group Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ARBE",
+   "name": "Arbe Robotics Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ARBK",
+   "name": "Argo Blockchain plc",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "X0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ARQQ",
+   "name": "Arqit Quantum Inc.",
+   "hq": "X0",
+   "hq_desc": "United Kingdom",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ASPS",
+   "name": "Altisource Portfolio Solutions S.A.",
+   "hq": "N4",
+   "hq_desc": "Luxembourg",
+   "incorporated": "N4",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "ATCX",
+   "name": "Atlas Critical Minerals Corporation",
+   "hq": "D5",
+   "hq_desc": "Brazil",
+   "incorporated": "1T",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ATGL",
+   "name": "Alpha Technology Group Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "K3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ATHE",
+   "name": "Alterity Therapeutics Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "C3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ATTT",
+   "name": "Atlas Trinity Tech Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "AUDC",
+   "name": "AudioCodes Ltd.",
+   "hq": "L3",
+   "hq_desc": "Israel",
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "AURE",
+   "name": "Aurelion Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "AUST",
+   "name": "Austin Gold Corp.",
+   "hq": "A1",
+   "hq_desc": "British Columbia, Canada",
+   "incorporated": "A1",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "AXG",
+   "name": "Solowin Holdings",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "AXNX",
+   "name": "Axonex AI Group Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "AZ",
+   "name": "A2Z Cust2Mate Solutions Corp.",
+   "hq": "A6",
+   "hq_desc": "Ontario, Canada",
+   "incorporated": "A1",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "AZI",
+   "name": "Autozi Internet Technology (Global) Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "BANL",
+   "name": "CBL International Limited",
+   "hq": "N8",
+   "hq_desc": "Malaysia",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "BAOS",
+   "name": "Baosheng Media Group Holdings Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "BCTX",
+   "name": "BriaCell Therapeutics Corp.",
+   "hq": "A1",
+   "hq_desc": "British Columbia, Canada",
+   "incorporated": "A1",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "BCYC",
+   "name": "Bicycle Therapeutics plc",
+   "hq": "X0",
+   "hq_desc": "United Kingdom",
+   "incorporated": "X0",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "BDMD",
+   "name": "Baird Medical Investment Holdings Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "BEBE",
+   "name": "TGE Value Creative Solutions Corp",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "BGIN",
+   "name": "Bgin Blockchain Limited",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "BGL",
+   "name": "Blue Gold Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "BGM",
+   "name": "BGM Group Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "BHST",
+   "name": "BioHarvest Sciences Inc. Common Stock",
+   "hq": "A1",
+   "hq_desc": "British Columbia, Canada",
+   "incorporated": "A1",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "BIII",
+   "name": "Black Spade Acquisition III Co",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "K3",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "BIOT",
+   "name": "Instinct Bio Technical Company Holdings Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "BIOX",
+   "name": "Bioceres Crop Solutions Corp.",
+   "hq": "E9",
+   "hq_desc": "Cayman Islands",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "BLIV",
+   "name": "BeLive Holdings",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "BLRX",
+   "name": "BioLineRx Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "BMGL",
+   "name": "Basel Medical Group Ltd",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "BMHL",
+   "name": "Bluemount Holdings Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "BMR",
+   "name": "Beamr Imaging Ltd.",
+   "hq": "L3",
+   "hq_desc": "Israel",
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "BNR",
+   "name": "Burning Rock Biotech Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "BON",
+   "name": "Bon Natural Life Limited",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "BOSC",
+   "name": "B.O.S. Better Online Solutions Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "BRAG",
+   "name": "Bragg Gaming Group Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "Z4",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "BRIA",
+   "name": "BrilliA Inc",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "BRLS",
+   "name": "Borealis Foods Inc.",
+   "hq": "A6",
+   "hq_desc": "Ontario, Canada",
+   "incorporated": "E9",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "BTCT",
+   "name": "BTC Digital Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "BYAH",
+   "name": "Park Ha Biological Technology Co., Ltd.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "F4",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "BZUN",
+   "name": "Baozun Inc.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CAAS",
+   "name": "China Automotive Systems, Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CAN",
+   "name": "Canaan Inc.",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CANF",
+   "name": "Can-Fite BioPharma Ltd.",
+   "hq": "L3",
+   "hq_desc": "Israel",
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CBAT",
+   "name": "CBAK Energy Technology Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "CCG",
+   "name": "Cheche Group Inc.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CCM",
+   "name": "Concord Medical Services Holdings Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CCTG",
+   "name": "CCSC Technology International Holdings Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CGEN",
+   "name": "Compugen Ltd.",
+   "hq": "L3",
+   "hq_desc": "Israel",
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CHAI",
+   "name": "Core AI Holdings",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A1",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CHEC",
+   "name": "Chenghe Acquisition III Co.",
+   "hq": "E9",
+   "hq_desc": "Cayman Islands",
+   "incorporated": "E9",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "CHOW",
+   "name": "ChowChow Cloud International Holdings Limited",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CIGL",
+   "name": "Concorde International Group Ltd.",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CLGN",
+   "name": "CollPlant Biotechnologies Ltd.",
+   "hq": "L3",
+   "hq_desc": "Israel",
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CLIK",
+   "name": "Click Holdings Limited",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CLLS",
+   "name": "Cellectis S.A.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "I0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CLPS",
+   "name": "CLPS Incorporation",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CLWT",
+   "name": "Euro Tech Holdings Company Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CMCM",
+   "name": "Cheetah Mobile Inc.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CMMB",
+   "name": "Chemomab Therapeutics Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CNCK",
+   "name": "Coincheck Group N.V.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "P7",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CNF",
+   "name": "CNFinance Holdings Limited",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "COE",
+   "name": "51Talk Online Education Group",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "COOT",
+   "name": "Australian Oilseeds Holdings Limited",
+   "hq": "C3",
+   "hq_desc": "Australia",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "COSM",
+   "name": "Cosmos Health Inc.",
+   "hq": "J3",
+   "hq_desc": "Greece",
+   "incorporated": "NV",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "CPHI",
+   "name": "China Pharma Holdings, Inc.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "DE",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "CPOP",
+   "name": "Pop Culture Group Co., Ltd",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CRDL",
+   "name": "Cardiol Therapeutics Inc.",
+   "hq": "A6",
+   "hq_desc": "Ontario, Canada",
+   "incorporated": "A6",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CRE",
+   "name": "Cre8 Enterprise Limited",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CRGO",
+   "name": "Freightos Limited",
+   "hq": "U3",
+   "hq_desc": "Spain",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CRNT",
+   "name": "Ceragon Networks Ltd.",
+   "hq": "L3",
+   "hq_desc": "Israel",
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CSTE",
+   "name": "Caesarstone Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CTRM",
+   "name": "Castor Maritime Inc.",
+   "hq": "G4",
+   "hq_desc": "Cyprus",
+   "incorporated": "1T",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CTW",
+   "name": "CTW",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "M0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CUPR",
+   "name": "Cuprina Holdings (Cayman) Limited",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CURR",
+   "name": "CURRENC Group Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "CUVL",
+   "name": "Clinuvel Pharmaceuticals Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "C3",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "DAVA",
+   "name": "Endava plc",
+   "hq": "X0",
+   "hq_desc": "United Kingdom",
+   "incorporated": "X0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "DEFT",
+   "name": "DeFi Technologies Inc.",
+   "hq": "Z4",
+   "hq_desc": "Canada (Federal Level)",
+   "incorporated": "DE",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "DGNX",
+   "name": "Diginex Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "DGXX",
+   "name": "Digi Power X Inc.",
+   "hq": "A6",
+   "hq_desc": "Ontario, Canada",
+   "incorporated": "A1",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "DLNG",
+   "name": "Dynagas LNG Partners LP",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "1T",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "DLXY",
+   "name": "Delixy Holdings Limited",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "DOGZ",
+   "name": "Dogness (International) Corporation",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "DOYU",
+   "name": "DouYu International Holdings Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "DPRO",
+   "name": "Draganfly Inc.",
+   "hq": "A9",
+   "hq_desc": "Saskatchewan, Canada",
+   "incorporated": "A1",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "DSC",
+   "name": "DSC Holdings Ltd.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "?",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "DSWL",
+   "name": "Deswell Industries, Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "DSY",
+   "name": "Big Tree Cloud Holdings Limited",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "DTSS",
+   "name": "Datasea Intelligent Technology Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "DUO",
+   "name": "Fangdd Network Group Ltd.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "DYNC",
+   "name": "Dynamix Corporation",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "EDHL",
+   "name": "Everbright Digital Holding Limited",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "EDRY",
+   "name": "EuroDry Ltd.",
+   "hq": "J3",
+   "hq_desc": "Greece",
+   "incorporated": "1T",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "EDSA",
+   "name": "Edesa Biotech, Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A1",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "EDTK",
+   "name": "Skillful Craftsman Education Technology Limited",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "EFTY",
+   "name": "Etoiles Capital Group Co., Ltd",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "EGG",
+   "name": "Enigmatig Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "EH",
+   "name": "EHang Holdings Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "EHLD",
+   "name": "Euroholdings Ltd.",
+   "hq": "J3",
+   "hq_desc": "Greece",
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ELBM",
+   "name": "Electra Battery Materials Corporation",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A6",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ELOG",
+   "name": "Eastern International Ltd.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ELTK",
+   "name": "Eltek Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ELVA",
+   "name": "Electrovaya Inc.",
+   "hq": "A6",
+   "hq_desc": "Ontario, Canada",
+   "incorporated": "A6",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ENGN",
+   "name": "enGene Therapeutics Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "Z4",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "ENGS",
+   "name": "Energys Group Limited",
+   "hq": "X0",
+   "hq_desc": "United Kingdom",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "EPOW",
+   "name": "E-Power Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "F4",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "EPSM",
+   "name": "Epsium Enterprise Limited",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "EUDA",
+   "name": "EUDA Health Holdings Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "EVAX",
+   "name": "Evaxion A/S",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "G7",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "EVGN",
+   "name": "Evogene Ltd.",
+   "hq": "L3",
+   "hq_desc": "Israel",
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "EVTL",
+   "name": "Vertical Aerospace Ltd.",
+   "hq": "X0",
+   "hq_desc": "United Kingdom",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "FEBO",
+   "name": "Fenbo Holdings Limited",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "FEDU",
+   "name": "Four Seasons Education (Cayman) Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "F4",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "FENG",
+   "name": "Phoenix New Media Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "FLX",
+   "name": "BingEx Limited",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "FMST",
+   "name": "Foremost Clean Energy Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A1",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "FNUC",
+   "name": "Frontier Nuclear and Minerals Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A2",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "FOCL",
+   "name": "EDAP TMS S.A.",
+   "hq": "I0",
+   "hq_desc": "France",
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "FOFO",
+   "name": "Hang Feng Technology Innovation Co., Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "FRTT",
+   "name": "Fort Technology Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A1",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "FSI",
+   "name": "Flexible Solutions International, Inc.",
+   "hq": "A1",
+   "hq_desc": "British Columbia, Canada",
+   "incorporated": "NV",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "FUFU",
+   "name": "BitFuFu Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "FURY",
+   "name": "Fury Gold Mines Limited",
+   "hq": "A6",
+   "hq_desc": "Ontario, Canada",
+   "incorporated": "A1",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "FXHO",
+   "name": "UTime Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GAUZ",
+   "name": "Gauzy Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GCL",
+   "name": "GCL Global Holdings Ltd",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GDEV",
+   "name": "GDEV Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GDHG",
+   "name": "Golden Heaven Group Holdings Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GDTC",
+   "name": "CytoMed Therapeutics Limited",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "U0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GFAI",
+   "name": "Guardforce AI Co., Limited",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GGR",
+   "name": "Gogoro Inc.",
+   "hq": "F5",
+   "hq_desc": "Taiwan",
+   "incorporated": "F5",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GHG",
+   "name": "GreenTree Hospitality Group Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GIBO",
+   "name": "GIBO Holdings Limited",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GIGM",
+   "name": "GigaMedia Limited",
+   "hq": "F5",
+   "hq_desc": "Taiwan",
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GITS",
+   "name": "Global Interactive Technologies, Inc.",
+   "hq": "M5",
+   "hq_desc": "Korea, Republic of",
+   "incorporated": "X1",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "GIXI",
+   "name": "Gix Internet Ltd.",
+   "hq": "L3",
+   "hq_desc": "Israel",
+   "incorporated": "L3",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "GLBS",
+   "name": "Globus Maritime Limited",
+   "hq": "J3",
+   "hq_desc": "Greece",
+   "incorporated": "1T",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GLDG",
+   "name": "GoldMining Inc.",
+   "hq": "A1",
+   "hq_desc": "British Columbia, Canada",
+   "incorporated": "A1",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GLE",
+   "name": "Global Engine Group Holding Limited",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GLXG",
+   "name": "Galaxy Payroll Group Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GMHS",
+   "name": "Gamehaus Holdings Inc.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GMM",
+   "name": "Global Mofy AI Limited",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GMTL",
+   "name": "Guardian Metal Resources PLC",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "X0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GNS",
+   "name": "Genius Group Limited",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "U0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GNTA",
+   "name": "Genenta Science S.p.A.",
+   "hq": "L6",
+   "hq_desc": "Italy",
+   "incorporated": "L6",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GOW",
+   "name": "GOWell Energy Technology",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "GRAN",
+   "name": "Grande Group Limited",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GRO",
+   "name": "Brazil Potash Corp.",
+   "hq": "A6",
+   "hq_desc": "Ontario, Canada",
+   "incorporated": "A6",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GRRR",
+   "name": "Gorilla Technology Group Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GRSD",
+   "name": "Grandstand Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GSIW",
+   "name": "Garden Stage Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "GTEC",
+   "name": "Greenland Technologies Holding Corporation",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "D8",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "GURE",
+   "name": "Gulf Resources, Inc.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "NV",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "HAVA",
+   "name": "Harvard Ave Acquisition Corporation",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "HCHL",
+   "name": "Happy City Holdings Limited",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "HERE",
+   "name": "Here Group Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "HITI",
+   "name": "High Tide Inc.",
+   "hq": "A0",
+   "hq_desc": "Alberta, Canada",
+   "incorporated": "A0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "HKPD",
+   "name": "Cellyan Biotechnology Co., Ltd",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "HLP",
+   "name": "Hongli Group Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "HMR",
+   "name": "Heidmar Maritime Holdings Corp.",
+   "hq": "J3",
+   "hq_desc": "Greece",
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "HOVR",
+   "name": "New Horizon Aircraft Ltd.",
+   "hq": "A6",
+   "hq_desc": "Ontario, Canada",
+   "incorporated": "A1",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "HPAI",
+   "name": "Helport AI Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "HTCO",
+   "name": "High-Trend International Group",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "HTLM",
+   "name": "HomesToLife Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "HTOO",
+   "name": "Fusion Fuel Green PLC",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "L2",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "HUDI",
+   "name": "Huadi International Group Co., Ltd.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "HUHU",
+   "name": "HUHUTECH International Group Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "F4",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "HUIZ",
+   "name": "Huize Holding Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "HYFT",
+   "name": "MindWalk Holdings Corp.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A1",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ICG",
+   "name": "Intchains Group Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "IFBD",
+   "name": "Infobird Co., Ltd",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "IFRX",
+   "name": "InflaRx N.V.",
+   "hq": "2M",
+   "hq_desc": "Germany",
+   "incorporated": "P7",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "IH",
+   "name": "iHuman Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ILAG",
+   "name": "Intelligent Living Application Group Inc.",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "K3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "IMMP",
+   "name": "Immutep Limited",
+   "hq": "C3",
+   "hq_desc": "Australia",
+   "incorporated": "C3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "IMPP",
+   "name": "Imperial Petroleum Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "1T",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "IMRN",
+   "name": "Immuron Limited",
+   "hq": "C3",
+   "hq_desc": "Australia",
+   "incorporated": "C3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "IMUX",
+   "name": "Immunic, Inc.",
+   "hq": "X1",
+   "hq_desc": "United States",
+   "incorporated": "DE",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "INCR",
+   "name": "InterCure Ltd.",
+   "hq": "L3",
+   "hq_desc": "Israel",
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "INDO",
+   "name": "Indonesia Energy Corporation Limited",
+   "hq": "K8",
+   "hq_desc": "Indonesia",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "INEO",
+   "name": "INNEOVA Holdings Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "INM",
+   "name": "InMed Pharmaceuticals Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A1",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "INVZ",
+   "name": "Innoviz Technologies Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "IOTR",
+   "name": "iOThree Limited",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "IPHA",
+   "name": "Innate Pharma S.A.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "I0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ITOC",
+   "name": "iTonic Holdings Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "IXHL",
+   "name": "Incannex Healthcare Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "DE",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "JAGU",
+   "name": "Jaguar Uranium Corp.",
+   "hq": "Z4",
+   "hq_desc": "Canada (Federal Level)",
+   "incorporated": "A1",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "JBDI",
+   "name": "JBDI Holdings Limited",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "JCSE",
+   "name": "JE Cleantech Holdings Limited",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "JDZG",
+   "name": "JIADE Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "JF",
+   "name": "J and Friends Holdings Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "JFIN",
+   "name": "Jiayin Group Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "JFU",
+   "name": "9F Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "JG",
+   "name": "Aurora Mobile Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "JL",
+   "name": "J-Long Group Limited",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "JLHL",
+   "name": "Julong Holding Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "JXG",
+   "name": "JX Luxventure Group Inc.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "1T",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "JYD",
+   "name": "Jayud Global Logistics Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "JZXN",
+   "name": "Jiuzi Holdings, Inc.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "KAZR",
+   "name": "Skyline Builders Group Holding Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "KBSX",
+   "name": "FST Corp.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "KG",
+   "name": "Kestrel Group Ltd",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "D0",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "KMRK",
+   "name": "K-TECH Solutions Company Limited",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "KNDI",
+   "name": "Kandi Technologies Group, Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "KNRX",
+   "name": "Knorex Ltd.",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "KRKR",
+   "name": "36Kr Holdings Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "KTWO",
+   "name": "K2 Capital Acquisition Corporation",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "KXIN",
+   "name": "Kaixin Holdings",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "KZIA",
+   "name": "Kazia Therapeutics Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "C3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "LANV",
+   "name": "Lanvin Group Holdings Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "LAWR",
+   "name": "Robot Consulting Co., Ltd.",
+   "hq": "M0",
+   "hq_desc": "Japan",
+   "incorporated": "M0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "LCU",
+   "name": "Lion Copper Corp. Common Shares",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A1",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "LEDS",
+   "name": "SemiLEDs Corporation",
+   "hq": "F5",
+   "hq_desc": "Taiwan",
+   "incorporated": "?",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "LEXX",
+   "name": "Lexaria Bioscience Corp.",
+   "hq": "A1",
+   "hq_desc": "British Columbia, Canada",
+   "incorporated": "NV",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "LFS",
+   "name": "Leifras Co., Ltd.",
+   "hq": "M0",
+   "hq_desc": "Japan",
+   "incorporated": "M0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "LGO",
+   "name": "Largo Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A6",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "LGPS",
+   "name": "LogProstyle Inc.",
+   "hq": "M0",
+   "hq_desc": "Japan",
+   "incorporated": "M0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "LHSW",
+   "name": "Lianhe Sowell International Group Ltd",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "LICN",
+   "name": "Lichen International Limited",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "LIQT",
+   "name": "LiqTech International, Inc.",
+   "hq": "G7",
+   "hq_desc": "Denmark",
+   "incorporated": "NV",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "LITB",
+   "name": "LightInTheBox Holding Co., Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "LOBO",
+   "name": "Lobo Technologies Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "LOOP",
+   "name": "Loop Industries, Inc.",
+   "hq": "A8",
+   "hq_desc": "Quebec, Canada",
+   "incorporated": "NV",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "LPA",
+   "name": "Logistic Properties of the Americas",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "LPCN",
+   "name": "Lipocine Inc.",
+   "hq": "X1",
+   "hq_desc": "United States",
+   "incorporated": "DE",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "LRE",
+   "name": "Lead Real Estate Co., Ltd",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "M0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "LSE",
+   "name": "Leishen Energy Holding Co., Ltd.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "LUD",
+   "name": "Luda Technology Group Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "LX",
+   "name": "LexinFintech Holdings Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "LZM",
+   "name": "Lifezone Metals Limited",
+   "hq": "Y8",
+   "hq_desc": "Isle of Man",
+   "incorporated": "Y8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "LZMH",
+   "name": "LZ Technology Holdings Limited",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MAGH",
+   "name": "Magnitude International Ltd",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MATH",
+   "name": "Metalpha Technology Holding Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "K3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MB",
+   "name": "MasterBeef Group",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "K3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MBAI",
+   "name": "Check-Cap Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MCRP",
+   "name": "Micropolis AI Robotics",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MDWD",
+   "name": "MediWound Ltd.",
+   "hq": "L3",
+   "hq_desc": "Israel",
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MDXH",
+   "name": "MDxHealth SA",
+   "hq": "C9",
+   "hq_desc": "Belgium",
+   "incorporated": "C9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MEGL",
+   "name": "Magic Empire Global Limited",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MENS",
+   "name": "Jyong Biotech Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MERC",
+   "name": "Mercer International Inc.",
+   "hq": "A1",
+   "hq_desc": "British Columbia, Canada",
+   "incorporated": "WA",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "MF",
+   "name": "MindForge Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MGIH",
+   "name": "Millennium Group International Holdings Limited",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MI",
+   "name": "NFT Limited",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MINE",
+   "name": "Mayfair Gold Corp.",
+   "hq": "A6",
+   "hq_desc": "Ontario, Canada",
+   "incorporated": "A1",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MIST",
+   "name": "Milestone Pharmaceuticals Inc.",
+   "hq": "A8",
+   "hq_desc": "Quebec, Canada",
+   "incorporated": "A8",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "MKDW",
+   "name": "Landvision Technology Limited",
+   "hq": "F5",
+   "hq_desc": "Taiwan",
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MMA",
+   "name": "Mixed Martial Arts Group Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "C3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MNDO",
+   "name": "MIND C.T.I. Ltd",
+   "hq": "L3",
+   "hq_desc": "Israel",
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MNY",
+   "name": "MoneyHero Limited",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MOB",
+   "name": "Mobilicom Limited",
+   "hq": "C3",
+   "hq_desc": "Australia",
+   "incorporated": "C3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MOGU",
+   "name": "MOGU Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MOLN",
+   "name": "Molecular Partners AG",
+   "hq": "V8",
+   "hq_desc": "Switzerland",
+   "incorporated": "V8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MPU",
+   "name": "Mega Matrix Inc.",
+   "hq": "E9",
+   "hq_desc": "Cayman Islands",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MREO",
+   "name": "Mereo BioPharma Group plc",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "X0",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "MRNO",
+   "name": "Murano Global Investments Plc",
+   "hq": "X0",
+   "hq_desc": "United Kingdom",
+   "incorporated": "Y9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MRT",
+   "name": "Marti Technologies, Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MSC",
+   "name": "Studio City International Holdings Limited",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MSLE",
+   "name": "Satellos Bioscience Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "Z4",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MTEN",
+   "name": "Mingteng International Corporation Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MWC",
+   "name": "Micware Co., Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "M0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "MWG",
+   "name": "Multi Ways Holdings Limited",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "NA",
+   "name": "Nano Labs Ltd",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "NAAS",
+   "name": "NaaS Technology Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "NAMI",
+   "name": "Jinxin Technology Holding Company",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "NAMM",
+   "name": "Namib Minerals",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "NBRG",
+   "name": "Newbridge Acquisition Limited",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "?",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "NCEL",
+   "name": "NewcelX Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "V8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "NCEW",
+   "name": "New Century Logistics (BVI) Limited",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "NCTY",
+   "name": "The9 Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "NEXM",
+   "name": "NexMetals Mining Corp.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A1",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "NGEN",
+   "name": "NervGen Pharma Corp.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "NICM",
+   "name": "Nicola Mining Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A1",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "NIPG",
+   "name": "NIP Group Inc.",
+   "hq": "V7",
+   "hq_desc": "Sweden",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "NIU",
+   "name": "Niu Technologies",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "NKLR",
+   "name": "Terra Innovatum Global N.V.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "L6",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "NNNN",
+   "name": "Anbio Biotechnology",
+   "hq": "2M",
+   "hq_desc": "Germany",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "NNOX",
+   "name": "Nano-X Imaging Ltd.",
+   "hq": "L3",
+   "hq_desc": "Israel",
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "NPT",
+   "name": "Texxon Holding Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "NSRX",
+   "name": "Nasus Pharma Ltd.",
+   "hq": "L3",
+   "hq_desc": "Israel",
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "NSTR",
+   "name": "NorthStar Earth & Space Enterprises, Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "NUR",
+   "name": "Nuran Wireless Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A1",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "NVA",
+   "name": "Nova Minerals Corp",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "NV",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "NVX",
+   "name": "NOVONIX Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "C3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "NWGL",
+   "name": "CL Workshop Group Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "NYXH",
+   "name": "Nyxoah SA",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "C9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "OCAC",
+   "name": "Ocean Capital Acquisition Corporation",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "?",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "OGI",
+   "name": "Organigram Global Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "Z4",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "OKYO",
+   "name": "OKYO Pharma Limited",
+   "hq": "X0",
+   "hq_desc": "United Kingdom",
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "OMH",
+   "name": "Ohmyhome Limited",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "OMSE",
+   "name": "OMS Energy Technologies Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ONEG",
+   "name": "OneConstruction Group Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ONMD",
+   "name": "OneMedNet Corporation",
+   "hq": "X0",
+   "hq_desc": "United Kingdom",
+   "incorporated": "DE",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "OPTH",
+   "name": "Optimi Health Corp.",
+   "hq": "A1",
+   "hq_desc": "British Columbia, Canada",
+   "incorporated": "A1",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "ORIO",
+   "name": "Orion Digital Corp.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A1",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ORIQ",
+   "name": "Origin Investment Corp I",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "E9",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "ORIQU",
+   "name": "Origin Investment Corp I",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "E9",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "ORKT",
+   "name": "Orangekloud Technology Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "OST",
+   "name": "Ostin Technology Group Co., Ltd.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "OXBR",
+   "name": "Oxbridge Re Holdings Limited",
+   "hq": "E9",
+   "hq_desc": "Cayman Islands",
+   "incorporated": "E9",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "PAPL",
+   "name": "Pineapple Financial Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A1",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "PASW",
+   "name": "Ping An Biomedical Co., Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PBK",
+   "name": "PowerBank Corporation",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A6",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PBM",
+   "name": "Psyence Biomedical Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A6",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PC",
+   "name": "Premium Catering (Holdings) Limited",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PCLA",
+   "name": "PicoCELA Inc.",
+   "hq": "M0",
+   "hq_desc": "Japan",
+   "incorporated": "M0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PDC",
+   "name": "Perpetuals.com Ltd",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "M0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PERF",
+   "name": "Perfect Corp.",
+   "hq": "F5",
+   "hq_desc": "Taiwan",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PETZ",
+   "name": "TDH Holdings, Inc.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PFAI",
+   "name": "Pinnacle Food Group Limited",
+   "hq": "A1",
+   "hq_desc": "British Columbia, Canada",
+   "incorporated": "X1",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PHOS",
+   "name": "First Phosphate Corp. American Depositary Shares",
+   "hq": "A1",
+   "hq_desc": "British Columbia, Canada",
+   "incorporated": "A1",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PLG",
+   "name": "Platinum Group Metals Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A1",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PLRZ",
+   "name": "Polyrizon Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PLSM",
+   "name": "Pulsenmore Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PLUT",
+   "name": "Plutus Financial Group Limited",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PMA",
+   "name": "PMA Graphene Technology Group Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PMEC",
+   "name": "Primech Holdings Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PMN",
+   "name": "ProMIS Neurosciences, Inc.",
+   "hq": "A6",
+   "hq_desc": "Ontario, Canada",
+   "incorporated": "Z4",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "PN",
+   "name": "PN Smart Energy Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "POM",
+   "name": "Pomdoctor Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PROF",
+   "name": "Profound Medical Corp.",
+   "hq": "A6",
+   "hq_desc": "Ontario, Canada",
+   "incorporated": "A6",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PRQR",
+   "name": "ProQR Therapeutics N.V.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "P7",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PRZO",
+   "name": "ParaZero Technologies Ltd.",
+   "hq": "L3",
+   "hq_desc": "Israel",
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PSFE",
+   "name": "Paysafe Limited",
+   "hq": "X0",
+   "hq_desc": "United Kingdom",
+   "incorporated": "D0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PSHG",
+   "name": "Performance Shipping Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "1T",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PSIG",
+   "name": "PS International Group Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PTLE",
+   "name": "PTL Limited",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PXS",
+   "name": "Pyxis Tankers Inc.",
+   "hq": "J3",
+   "hq_desc": "Greece",
+   "incorporated": "1T",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "PYPD",
+   "name": "PolyPid Ltd.",
+   "hq": "L3",
+   "hq_desc": "Israel",
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "QNC",
+   "name": "Quantum eMotion Corp.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "QNTM",
+   "name": "Quantum BioPharma Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A6",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "QTEX",
+   "name": "QTREX Quantum Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "QUCY",
+   "name": "Quantum Cyber N.V.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "P7",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "RADX",
+   "name": "Radiopharm Theranostics Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "C3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "RCON",
+   "name": "Recon Technology, Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "RCT",
+   "name": "RedCloud Holdings plc",
+   "hq": "X0",
+   "hq_desc": "United Kingdom",
+   "incorporated": "X0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "RDCM",
+   "name": "RADCOM Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "RECT",
+   "name": "Rectitude Holdings Ltd",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "RGNT",
+   "name": "Regentis Biomaterials Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "RNTZ",
+   "name": "Rantizo",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "RPGL",
+   "name": "Republic Power Group Limited",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "RVSN",
+   "name": "Rail Vision Ltd.",
+   "hq": "L3",
+   "hq_desc": "Israel",
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "RYDE",
+   "name": "Ryde Group Ltd.",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "RYET",
+   "name": "Ruanyun Edai Technology Inc.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "RYOJ",
+   "name": "rYojbaba Co., Ltd.",
+   "hq": "M0",
+   "hq_desc": "Japan",
+   "incorporated": "M0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SAGT",
+   "name": "Sagtec Global Limited",
+   "hq": "N8",
+   "hq_desc": "Malaysia",
+   "incorporated": "N8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SAGU",
+   "name": "Shreya Acquisition Group",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "SAIQ",
+   "name": "WISeSat.Space Holdings Corp.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SAMO",
+   "name": "Samos Energy Acquisition Corporation",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "SANG",
+   "name": "Sangoma Technologies Corporation",
+   "hq": "A6",
+   "hq_desc": "Ontario, Canada",
+   "incorporated": "A6",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SCAG",
+   "name": "Scage Future",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SCPQ",
+   "name": "Social Commerce Partners Corporation",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "SDA",
+   "name": "SunCar Technology Group Inc.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SEED",
+   "name": "Origin Agritech Limited",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "D6",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SFHG",
+   "name": "Samfine Creation Holdings Group Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SFWL",
+   "name": "Shengfeng Development Limited",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SHMD",
+   "name": "SCHMID Group N.V.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "P7",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SILC",
+   "name": "Silicom Ltd.",
+   "hq": "L3",
+   "hq_desc": "Israel",
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SJ",
+   "name": "Scienjoy Holding Corporation",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SLGB",
+   "name": "Smart Logistics Global Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SLGL",
+   "name": "Sol-Gel Technologies Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SLMT",
+   "name": "Brera Holdings PLC",
+   "hq": "L2",
+   "hq_desc": "Ireland",
+   "incorporated": "L2",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SMJF",
+   "name": "SMJ International Holdings Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SNSC",
+   "name": "SunScout Holding Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "SNT",
+   "name": "Senstar Technologies Corporation",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A6",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SOGP",
+   "name": "Sound Group Inc.",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SORA",
+   "name": "AsiaStrategy",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SPCB",
+   "name": "SuperCom Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SPHL",
+   "name": "Springview Holdings Ltd",
+   "hq": "E9",
+   "hq_desc": "Cayman Islands",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SPPL",
+   "name": "Simpple Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SPRC",
+   "name": "SciSparc Ltd.",
+   "hq": "L3",
+   "hq_desc": "Israel",
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SQNS",
+   "name": "Sequans Communications S.A.",
+   "hq": "I0",
+   "hq_desc": "France",
+   "incorporated": "I0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SRL",
+   "name": "Scully Royalty Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "STAK",
+   "name": "STAK Inc.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "STFS",
+   "name": "Star Fashion Culture Holdings Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "STG",
+   "name": "Sunlands Technology Group",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "STKE",
+   "name": "Sol Strategies Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A6",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SUMA",
+   "name": "SUMA Acquisition Corporation",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "SUPX",
+   "name": "SuperX AI Technology Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SVRN",
+   "name": "OceanPal Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "1T",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SWVL",
+   "name": "Swvl Holdings Corp.",
+   "hq": "C0",
+   "hq_desc": "United Arab Emirates",
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SY",
+   "name": "So-Young International Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "SYNX",
+   "name": "Silynxcom Ltd.",
+   "hq": "L3",
+   "hq_desc": "Israel",
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "TANH",
+   "name": "Tantech Holdings Ltd",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "TC",
+   "name": "Token Cat Limited",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "TCX",
+   "name": "Tucows Inc.",
+   "hq": "A6",
+   "hq_desc": "Ontario, Canada",
+   "incorporated": "PA",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "TDIC",
+   "name": "Dreamland Limited",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "TDTH",
+   "name": "Trident Digital Tech Holdings Ltd",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "TEN-PE",
+   "name": "Tsakos Energy Navigation Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "J3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "TEN-PF",
+   "name": "Tsakos Energy Navigation Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "J3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "TGE",
+   "name": "The Generation Essentials Group",
+   "hq": "E9",
+   "hq_desc": "Cayman Islands",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "TGHL",
+   "name": "The Growhub Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "THH",
+   "name": "TryHard Holdings Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "TKLF",
+   "name": "Tokyo Lifestyle Co., Ltd.",
+   "hq": "M0",
+   "hq_desc": "Japan",
+   "incorporated": "M0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "TLIH",
+   "name": "Ten-League International Holdings Limited",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "TLSA",
+   "name": "Tiziana Life Sciences Ltd",
+   "hq": "X0",
+   "hq_desc": "United Kingdom",
+   "incorporated": "D0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "TMCR",
+   "name": "The Metals Royalty Company Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A1",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "TMDE",
+   "name": "TMD Energy Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "TORO",
+   "name": "Toro Corp.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "1T",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "TOUR",
+   "name": "Tuniu Corporation",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "TOYO",
+   "name": "TOYO Co., Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "TP",
+   "name": "Ticketplus Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "TRBG",
+   "name": "Turbogen Ltd",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "L3",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "TREO",
+   "name": "Tactical Resources Corp.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A1",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "TRIB",
+   "name": "Trinity Biotech plc",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "L2",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "TROO",
+   "name": "TROOPS, Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "TRSG",
+   "name": "Tungray Technologies Inc.",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "TRVG",
+   "name": "trivago N.V.",
+   "hq": "2M",
+   "hq_desc": "Germany",
+   "incorporated": "P7",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "TURB",
+   "name": "Turbo Energy, S.A.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "U3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "UCAR",
+   "name": "U Power Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "UCL",
+   "name": "uCloudlink Group Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "UFG",
+   "name": "Uni-Fuels Holdings Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "UPC",
+   "name": "Universe Pharmaceuticals INC",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "F4",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "USEA",
+   "name": "United Maritime Corporation",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "1T",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "USGO",
+   "name": "U.S. GoldMining Inc.",
+   "hq": "A1",
+   "hq_desc": "British Columbia, Canada",
+   "incorporated": "NV",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "UTSI",
+   "name": "UTStarcom Holdings Corp.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "UXIN",
+   "name": "Uxin Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "VCRE",
+   "name": "Vicore Pharma Holding AB (publ)",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "V7",
+   "foreign_private_issuer": false
+  },
+  {
+   "ticker": "VIOT",
+   "name": "Viomi Technology Co., Ltd",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "VIVO",
+   "name": "VivoPower PLC",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "X0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "VLN",
+   "name": "Valens Semiconductor Ltd.",
+   "hq": "L3",
+   "hq_desc": "Israel",
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "VNTG",
+   "name": "Vantage Corp",
+   "hq": "U0",
+   "hq_desc": "Singapore",
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "VRXA",
+   "name": "Veraxa Biotech AG",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "V8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "VS",
+   "name": "Versus Systems Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A1",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "WAFU",
+   "name": "Wah Fu Education & Technology Group Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "WATR",
+   "name": "Air Water Ventures Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "WAVE",
+   "name": "Eco Wave Power Global AB (publ)",
+   "hq": "V7",
+   "hq_desc": "Sweden",
+   "incorporated": "V7",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "WBX",
+   "name": "Wallbox N.V.",
+   "hq": "U3",
+   "hq_desc": "Spain",
+   "incorporated": "P7",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "WIMI",
+   "name": "WiMi Hologram Cloud Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "WNW",
+   "name": "Meiwu Technology Company Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "WOK",
+   "name": "WORK Medical Technology Group LTD",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "F4",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "WPRT",
+   "name": "Aetherion Technologies Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "A0",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "WSHP",
+   "name": "WeShop Holdings Limited",
+   "hq": "Y9",
+   "hq_desc": "Jersey",
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "WTF",
+   "name": "Waton Financial Limited",
+   "hq": "K3",
+   "hq_desc": "Hong Kong",
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "WXM",
+   "name": "WF International Limited",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "WYHG",
+   "name": "Wing Yip Food Holdings Group Limited",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "K3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "XCH",
+   "name": "XCHG Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "XHG",
+   "name": "XChange TEC.INC",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "XNET",
+   "name": "Xunlei Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "XYF",
+   "name": "X Financial",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "YAAS",
+   "name": "Youxin Technology Ltd",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "YDDL",
+   "name": "One and one Green Technologies. Inc",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "YI",
+   "name": "111, Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "YIBO",
+   "name": "Planet Image International Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "YJ",
+   "name": "Yunji Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "YMAT",
+   "name": "J-Star Holding Co., Ltd.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "YMT",
+   "name": "Yimutian Inc.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "YOUL",
+   "name": "Youlife Group Inc.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "?",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "YQ",
+   "name": "17 Education & Technology Group Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "F4",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "YRD",
+   "name": "Yiren Digital Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "YSG",
+   "name": "Yatsen Holding Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "YSXT",
+   "name": "YSX Tech. Co., Ltd",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "YTRA",
+   "name": "Yatra Online, Inc.",
+   "hq": "K7",
+   "hq_desc": "India",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "YXT",
+   "name": "YXT.COM Group Holding Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ZCMD",
+   "name": "Zhongchao Inc.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ZDAI",
+   "name": "DirectBooking Technology Co., Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ZENA",
+   "name": "ZenaTech, Inc.",
+   "hq": "A1",
+   "hq_desc": "British Columbia, Canada",
+   "incorporated": "Z4",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ZEPP",
+   "name": "Zepp Health Corporation",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ZH",
+   "name": "Zhihu Inc.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ZJK",
+   "name": "ZJK Industrial Co., Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ZJYL",
+   "name": "Jin Medical International Ltd.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ZKH",
+   "name": "ZKH Group Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ZKIN",
+   "name": "ZK International Group Co., Ltd.",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "D8",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ZOOZ",
+   "name": "ZOOZ Strategy Ltd.",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "L3",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ZTG",
+   "name": "Zenta Group Company Limited",
+   "hq": "F4",
+   "hq_desc": "China",
+   "incorporated": "E9",
+   "foreign_private_issuer": true
+  },
+  {
+   "ticker": "ZYBT",
+   "name": "Zhengye Biotechnology Holding Limited",
+   "hq": "?",
+   "hq_desc": null,
+   "incorporated": "F4",
+   "foreign_private_issuer": true
+  }
+ ]
+}

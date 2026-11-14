@@ -1,5 +1,11 @@
 # Microcap-Activism
 
+## Install the lead-finding plugin
+
+The maintained plugin package is [`plugin/microcap-leads`](plugin/microcap-leads/README.md), version 0.14.4. For Claude Code 2.1.275 or later, run `/plugin install microcap-leads --marketplace AustinMermans/Microcap-Activism`. For Codex, run `codex plugin marketplace add AustinMermans/Microcap-Activism`, then install `microcap-leads` from the `microcap-activism` marketplace. See the plugin README for prerequisites, run outputs, and validation limits.
+
+The earlier requirements draft below is historical context. The plugin's current qualification rule requires a separate concrete management or board grievance; reverse split and dilution alone do not qualify. The latest release has synthetic checks but no matched live performance validation yet.
+
 Capstone project: find angry shareholders of U.S. microcap companies so an activist investor can reach out to them.
 
 > **Status:** v0 requirements draft. Expect this to change often. Open questions are at the bottom.
@@ -106,6 +112,19 @@ quant universe ─► collect posts per company ─► resolve person + company
 ### `quant/` universe model
 
 Scores microcaps by likelihood of becoming an activism target using filing and market data (underperformance, dilution rate, insider ownership, pay versus performance, impairments, governance defenses, related-party disclosures). Labels come from historical SC 13D filings plus a small set of known past campaigns. It produces the ranked universe the agent searches, so the agent looks where activism is likely instead of searching blind. Needs a time-based train/test split and honest precision-at-N reporting.
+
+## Running the agent
+
+The pipeline lives in `src_capstone/` (see `src_capstone/graph.py` for the stage order). From the repo root:
+
+```powershell
+.venv\Scripts\Activate.ps1          # macOS/Linux: source .venv/bin/activate
+pip install -e ".[dev]"
+copy .env.example .env               # optional: SEC_USER_AGENT, Reddit app creds
+streamlit run streamlit_app.py
+```
+
+Enter your Anthropic and xAI keys in the sidebar. They are held in memory for the session only, and never written to the environment, disk or logs. Run the tests with `pytest` and lint with `ruff check .`.
 
 ## How he runs it
 

@@ -1,0 +1,12 @@
+{
+  "name": "microcap-activism",
+  "description": "Microcap shareholder research tools",
+  "owner": { "name": "Capstone team" },
+  "plugins": [
+    {
+      "name": "microcap-leads",
+      "source": "./plugin/microcap-leads",
+      "description": "Find verified public shareholder complaints and measure the full lead funnel."
+    }
+  ]
+}

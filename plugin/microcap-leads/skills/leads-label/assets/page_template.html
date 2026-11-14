@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microcap shareholder leads · both runs</title>
+<style>
+  :root{
+    --bg:#f7f7f5; --card:#ffffff; --ink:#1b1b1b; --mute:#6b6f76; --line:#e4e4e0;
+    --good:#1f7a3d; --good-bg:#e8f5ec; --bad:#b3261e; --bad-bg:#fbebe9; --accent:#1b1b1b; --pill:#efefec;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141414; --card:#1c1c1c; --ink:#eeeeea; --mute:#9a9ea5; --line:#2c2c2c;
+      --good:#58c27d; --good-bg:#16291d; --bad:#f2837b; --bad-bg:#2c1816; --accent:#eeeeea; --pill:#262626; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:14px max(16px,calc((100vw - 980px)/2))}
+  h1{font-size:18px;margin:0 0 2px;font-weight:650}
+  .sub{color:var(--mute);font-size:13px;margin-bottom:10px}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .stat{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute);margin-right:8px}
+  .stat b{color:var(--ink)}
+  select,input[type=search],button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px}
+  input[type=search]{min-width:200px}
+  button{cursor:pointer}
+  button:hover{border-color:var(--mute)}
+  main{max-width:980px;margin:0 auto;padding:16px}
+  .group{margin:22px 0 8px;display:flex;align-items:baseline;gap:10px}
+  .group h2{font-size:15px;margin:0}
+  .group span{color:var(--mute);font-size:13px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;transition:border-color .15s, background .15s}
+  .card.good{border-color:var(--good);background:linear-gradient(0deg,var(--good-bg),var(--good-bg)),var(--card)}
+  .card.bad{border-color:var(--bad);background:linear-gradient(0deg,var(--bad-bg),var(--bad-bg)),var(--card);opacity:.78}
+  .top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;margin-bottom:8px}
+  .tick{font-weight:700;background:var(--accent);color:var(--bg);border-radius:6px;padding:1px 8px;font-size:13px;letter-spacing:.3px}
+  .co{font-weight:600}
+  .cap{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+  blockquote{margin:0 0 10px;padding:0 0 0 12px;border-left:3px solid var(--line);white-space:pre-wrap;word-break:break-word}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 8px;font-size:12.5px;color:var(--mute);align-items:center}
+  .pill{background:var(--pill);border-radius:999px;padding:1px 9px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}
+  a.open{font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:5px 10px;border-radius:8px}
+  a.open:hover{border-color:var(--mute)}
+  .vote{display:flex;gap:8px}
+  .vote button{min-width:76px;font-weight:600}
+  .vote .g.on{background:var(--good);border-color:var(--good);color:#fff}
+  .vote .b.on{background:var(--bad);border-color:var(--bad);color:#fff}
+  .why{font-size:12.5px;color:var(--mute);margin-top:8px}
+  .empty{color:var(--mute);text-align:center;padding:40px}
+  footer{color:var(--mute);font-size:12px;max-width:980px;margin:0 auto;padding:8px 16px 40px}
+  @media (max-width:560px){ input[type=search]{min-width:0;flex:1} }
+</style>
+</head>
+<body>
+<header>
+  <h1>Microcap shareholder leads <span style="font-weight:400;color:var(--mute)">· spike 1 + spike 2</span></h1>
+  <div class="sub">Owner-voice posts about management conduct, last 90 days, market cap ≤ $300M. Rate each: <b>Good</b> = worth contacting, <b>Bad</b> = not.</div>
+  <div class="bar">
+    <span class="stat"><b id="nShown">0</b> shown · <b id="nGood">0</b> good · <b id="nBad">0</b> bad · <b id="nTodo">0</b> unrated</span>
+    <select id="fStatus"><option value="all">All</option><option value="todo">Unrated</option><option value="good">Good</option><option value="bad">Bad</option></select>
+    <select id="fSite"></select>
+    <select id="fRun"></select>
+    <select id="fFlag"><option value="all">Flags: all</option><option value="clean">No flags</option><option value="flag">Flagged only</option></select>
+    <select id="fSort"><option value="co">Group by company</option><option value="new">Newest</option><option value="cap">Smallest cap</option><option value="conc">Most concrete</option></select>
+    <input id="q" type="search" placeholder="Search text, ticker, company, author">
+    <button id="export">Export ratings (CSV)</button>
+    <button id="reset" title="Clear all ratings">Clear</button>
+  </div>
+</header>
+<main id="list"></main>
+<footer>Posts are the authors' own public claims, not verified facts. Ratings are saved in this browser only; use Export to keep them. Market caps: Nasdaq stock screener, 2026-10-20.</footer>
+<script>
+const DATA = /*DATA*/[];
+const PRE = /*PRE*/{};
+const KEY = 'microcap-leads-spike-v0';
+let rate = {};
+try { rate = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+Object.keys(PRE).forEach(id => { if (!(id in rate)) rate[id] = PRE[id]; });
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(rate)); } catch (e) {} };
+const $ = id => document.getElementById(id);
+const fmtCap = c => c >= 1e9 ? '$' + (c/1e9).toFixed(2) + 'B' : '$' + (c/1e6).toFixed(c < 1e7 ? 1 : 0) + 'M';
+const fmtDate = s => new Date(s).toLocaleDateString(undefined, {month:'short', day:'numeric', year:'numeric'});
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const runs = [...new Set(DATA.map(d => d.run))];
+$('fRun').innerHTML = '<option value="all">Both runs</option>' + runs.map(r => `<option>${esc(r)}</option>`).join('');
+const sites = [...new Set(DATA.map(d => d.site))];
+$('fSite').innerHTML = '<option value="all">All sites</option>' + sites.map(s => `<option>${esc(s)}</option>`).join('');
+const perCo = {}; DATA.forEach(d => perCo[d.ticker] = (perCo[d.ticker] || 0) + 1);
+
+function card(d) {
+  const r = rate[d.id] || '';
+  return `<div class="card ${r}" data-id="${esc(d.id)}">
+    <div class="top"><span class="tick">${esc(d.ticker)}</span><span class="co">${esc(d.company)}</span><span class="cap">mkt cap ${fmtCap(d.cap)}</span></div>
+    <blockquote>${esc(d.text)}</blockquote>
+    <div class="meta"><span class="pill">${esc(d.run)}</span><span class="pill">${esc(d.site)}</span><span>@${esc(d.author)}</span><span>${fmtDate(d.date)}</span>
+      ${(d.flags||[]).map(f => `<span class="pill" style="background:var(--bad-bg);color:var(--bad)">⚑ ${esc(f)}</span>`).join('')}
+      <span class="pill">owner: ${esc(d.owner)}${d.ownership_note ? ' · ' + esc(d.ownership_note) : ''}</span>${(d.tags||[]).map(t => `<span class="pill">${esc(t)}</span>`).join('')}</div>
+    ${d.why ? `<div class="why">${esc(d.why)}</div>` : ''}
+    <div class="row"><a class="open" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">Open post ↗</a>
+      <div class="vote"><button class="g ${r==='good'?'on':''}" data-v="good">Good</button><button class="b ${r==='bad'?'on':''}" data-v="bad">Bad</button></div></div>
+  </div>`;
+}
+
+function render() {
+  const st = $('fStatus').value, fl = $('fFlag').value, run = $('fRun').value, site = $('fSite').value, sort = $('fSort').value, q = $('q').value.trim().toLowerCase();
+  let rows = DATA.filter(d => {
+    const r = rate[d.id] || 'todo';
+    if (st !== 'all' && r !== st) return false;
+    if (site !== 'all' && d.site !== site) return false;
+    if (run !== 'all' && d.run !== run) return false;
+    if (fl === 'clean' && (d.flags||[]).length) return false;
+    if (fl === 'flag' && !(d.flags||[]).length) return false;
+    if (q && !(d.text + ' ' + d.ticker + ' ' + d.company + ' ' + d.author).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  if (sort === 'new') rows.sort((a, b) => b.date.localeCompare(a.date));
+  else if (sort === 'cap') rows.sort((a, b) => a.cap - b.cap);
+  else if (sort === 'conc') rows.sort((a, b) => (b.concrete||0) - (a.concrete||0) || b.date.localeCompare(a.date));
+  else rows.sort((a, b) => perCo[b.ticker] - perCo[a.ticker] || a.ticker.localeCompare(b.ticker) || b.date.localeCompare(a.date));
+  let html = '', last = null;
+  rows.forEach(d => {
+    if (sort === 'co' && d.ticker !== last) {
+      html += `<div class="group"><h2>${esc(d.ticker)} · ${esc(d.company)}</h2><span>${perCo[d.ticker]} lead${perCo[d.ticker]>1?'s':''} · ${fmtCap(d.cap)}</span></div>`;
+      last = d.ticker;
+    }
+    html += card(d);
+  });
+  $('list').innerHTML = html || '<div class="empty">Nothing matches.</div>';
+  const good = DATA.filter(d => rate[d.id] === 'good').length, bad = DATA.filter(d => rate[d.id] === 'bad').length;
+  $('nShown').textContent = rows.length; $('nGood').textContent = good; $('nBad').textContent = bad; $('nTodo').textContent = DATA.length - good - bad;
+}
+
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('button[data-v]'); if (!b) return;
+  const id = b.closest('.card').dataset.id, v = b.dataset.v;
+  if (rate[id] === v) delete rate[id]; else rate[id] = v;
+  save(); render();
+});
+['fStatus','fSite','fRun','fFlag','fSort'].forEach(id => $(id).addEventListener('change', render));
+$('q').addEventListener('input', render);
+$('reset').addEventListener('click', () => { if (Object.keys(rate).length && !confirm('Clear all ratings?')) return; rate = {}; save(); render(); });
+$('export').addEventListener('click', () => {
+  const head = ['rating','run','flags','ticker','company','market_cap','site','author','date','url','text'];
+  const q = s => '"' + String(s).replace(/"/g, '""') + '"';
+  const lines = [head.join(',')].concat(DATA.map(d => [rate[d.id] || '', d.run, (d.flags||[]).join('; '), d.ticker, d.company, d.cap, d.site, d.author, d.date, d.url, d.text].map(q).join(',')));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type: 'text/csv'}));
+  a.download = 'lead-ratings.csv'; a.click();
+});
+render();
+</script>
+</body>
+</html>

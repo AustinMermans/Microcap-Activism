@@ -1,0 +1,55 @@
+"""Broad pass for one collector family (or every family), in code: every site of the family pulls the plan's tickers at the plan's
+pages, one thread per site, until the family deadline or the per-site request budget. Same tool functions as the venue scripts.
+
+  python autocollect.py --loop LOOP_DIR --family stocktwits|reddit|boards|all|f1,f2 [--share 0.6] [--peek 0]
+    --share   fraction of the family's remaining time this broad pass may use (default 0.6), leaving the rest for deeper pulls;
+              1.0 when the orchestrator collects without a collector agent
+Prints the venue scripts' summary lines, site by site.
+"""
+import argparse, io, json, os, sys, threading, time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _tool  # noqa: E402
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--loop", required=True); ap.add_argument("--family", required=True)
+    ap.add_argument("--share", type=float, default=0.6); ap.add_argument("--peek", type=int, default=0)
+    a = ap.parse_args()
+    plan = _tool.jload(os.path.join(a.loop, "plan.json"), {})
+    fams = plan.get("families", {})
+    names = list(fams) if a.family == "all" else [f for f in a.family.split(",") if f]
+    jobs = []
+    for f in names:
+        if f not in fams:
+            raise SystemExit(f"family {f} not in plan (families: {list(fams)})")
+        left = max(0, fams[f]["deadline"] - time.time())
+        for s in fams[f]["sites"]:
+            if s == "reddit_archive" or plan["sites"].get(s, {}).get("tickers"):
+                jobs.append((s, int(left * a.share)))
+    outs = {}
+
+    def work(site, secs):
+        buf = io.StringIO()      # one buffer per thread (redirect_stdout is process-wide, so the tools print to buf directly)
+        if secs < 5:
+            print(json.dumps({"site": site, "stopped": "no time left"}), file=buf)
+        elif site == "reddit_archive":
+            _tool.run_pull(site, a.loop, max_seconds=secs, peek=a.peek, out=buf)
+        else:
+            _tool.run_pull(site, a.loop, use_plan=True, max_seconds=secs, peek=a.peek, out=buf)
+        outs[site] = buf.getvalue()
+
+    ths = [threading.Thread(target=work, args=j) for j in jobs]
+    [t.start() for t in ths]
+    [t.join() for t in ths]
+    for s, _ in jobs:
+        lines = outs.get(s, "").strip().splitlines()
+        # keep it short: the totals line plus the top 8 tickers by complaint signal
+        body = [l for l in lines if l.startswith("{\"t\"")][:8]
+        rest = [l for l in lines if not l.startswith("{\"t\"")]
+        print("\n".join(body + rest))
+
+
+if __name__ == "__main__":
+    main()

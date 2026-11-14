@@ -1,0 +1,155 @@
+{
+ "built": "2026-10-24T01:04:25+00:00",
+ "from_runs": [
+  "H1/gH-run1",
+  "I1/gI-run1"
+ ],
+ "rule": "per subreddit the largest posts/keeps/leads/requests seen in any earlier run report or source register",
+ "subs": {
+  "mvis": {
+   "sub": "mvis",
+   "ticker": "MVIS",
+   "posts": 5317,
+   "keeps": 26,
+   "leads": 16,
+   "requests": 83,
+   "runs": [
+    "H1/gH-run1"
+   ]
+  },
+  "srxh": {
+   "sub": "srxh",
+   "ticker": "SRXH",
+   "posts": 210,
+   "keeps": 2,
+   "leads": 1,
+   "requests": 4,
+   "runs": [
+    "H1/gH-run1"
+   ]
+  },
+  "atom": {
+   "sub": "atom",
+   "ticker": "ATOM",
+   "posts": 1,
+   "keeps": 0,
+   "leads": 0,
+   "requests": 2,
+   "runs": [
+    "H1/gH-run1"
+   ]
+  },
+  "atomera": {
+   "sub": "atomera",
+   "ticker": "ATOM",
+   "posts": 0,
+   "keeps": 0,
+   "leads": 0,
+   "requests": 2,
+   "runs": [
+    "H1/gH-run1"
+   ]
+  },
+  "aytu_dd": {
+   "sub": "AYTU_DD",
+   "ticker": "AYTU",
+   "posts": 0,
+   "keeps": 0,
+   "leads": 0,
+   "requests": 3,
+   "runs": [
+    "I1/gI-run1"
+   ]
+  },
+  "batl": {
+   "sub": "batl",
+   "ticker": "BATL",
+   "posts": 0,
+   "keeps": 0,
+   "leads": 0,
+   "requests": 2,
+   "runs": [
+    "H1/gH-run1"
+   ]
+  },
+  "cineverse": {
+   "sub": "cineverse",
+   "ticker": "CNVS",
+   "posts": 1,
+   "keeps": 0,
+   "leads": 0,
+   "requests": 3,
+   "runs": [
+    "I1/gI-run1"
+   ]
+  },
+  "hctistock": {
+   "sub": "hctistock",
+   "ticker": "HCTI",
+   "posts": 8,
+   "keeps": 0,
+   "leads": 0,
+   "requests": 2,
+   "runs": [
+    "H1/gH-run1"
+   ]
+  },
+  "kartoonstudios": {
+   "sub": "kartoonstudios",
+   "ticker": "TOON",
+   "posts": 0,
+   "keeps": 0,
+   "leads": 0,
+   "requests": 2,
+   "runs": [
+    "H1/gH-run1"
+   ]
+  },
+  "mbrx": {
+   "sub": "mbrx",
+   "ticker": "MBRX",
+   "posts": 0,
+   "keeps": 0,
+   "leads": 0,
+   "requests": 5,
+   "runs": [
+    "H1/gH-run1",
+    "I1/gI-run1"
+   ]
+  },
+  "mcrb": {
+   "sub": "mcrb",
+   "ticker": "MCRB",
+   "posts": 0,
+   "keeps": 0,
+   "leads": 0,
+   "requests": 3,
+   "runs": [
+    "H1/gH-run1",
+    "I1/gI-run1"
+   ]
+  },
+  "tpst": {
+   "sub": "TPST",
+   "ticker": "TPST",
+   "posts": 0,
+   "keeps": 0,
+   "leads": 0,
+   "requests": 2,
+   "runs": [
+    "H1/gH-run1"
+   ]
+  },
+  "visionwaveholdings": {
+   "sub": "VisionWaveHoldings",
+   "ticker": "VWAV",
+   "posts": 0,
+   "keeps": 0,
+   "leads": 0,
+   "requests": 2,
+   "runs": [
+    "H1/gH-run1"
+   ]
+  }
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "skill_name": "microcap-leads",
+ "evals": [
+  {
+   "id": 1,
+   "name": "slice-0-of-8",
+   "prompt": "Find 12 shareholder leads for the microcap activism project from slice 0/8 of the universe (cap up to $300M, 90-day lookback). Use only the cached StockTwits posts in C:/Users/austi/OneDrive/Desktop/.Obsidian_Vaults/laptop/Microcap-Activism/plugin/microcap-leads-workspace/shared/cache (do not call the StockTwits API, to avoid rate-limit waits); skip authors listed in C:/Users/austi/OneDrive/Desktop/.Obsidian_Vaults/laptop/Microcap-Activism/plugin/microcap-leads-workspace/shared/exclude/authors.txt and post ids listed in C:/Users/austi/OneDrive/Desktop/.Obsidian_Vaults/laptop/Microcap-Activism/plugin/microcap-leads-workspace/shared/exclude/ids.txt. Do not run the review step (the evaluation harness grades). Stop at 12 leads or when you have used about 500,000 tokens.",
+   "expected_output": "leads.json with up to 12 leads, each passing the four hard gates, one per person, with stage statistics and metrics",
+   "expectations": [
+    "Delivers at least 10 leads",
+    "Every lead passes the four hard gates (cap, window, verbatim quote, right company)",
+    "One lead per person",
+    "At least 85 percent of leads graded good against the hand-labeled baseline"
+   ]
+  },
+  {
+   "id": 2,
+   "name": "slice-1-of-8",
+   "prompt": "Find 12 shareholder leads for the microcap activism project from slice 1/8 of the universe (cap up to $300M, 90-day lookback). Use only the cached StockTwits posts in C:/Users/austi/OneDrive/Desktop/.Obsidian_Vaults/laptop/Microcap-Activism/plugin/microcap-leads-workspace/shared/cache (do not call the StockTwits API, to avoid rate-limit waits); skip authors listed in C:/Users/austi/OneDrive/Desktop/.Obsidian_Vaults/laptop/Microcap-Activism/plugin/microcap-leads-workspace/shared/exclude/authors.txt and post ids listed in C:/Users/austi/OneDrive/Desktop/.Obsidian_Vaults/laptop/Microcap-Activism/plugin/microcap-leads-workspace/shared/exclude/ids.txt. Do not run the review step (the evaluation harness grades). Stop at 12 leads or when you have used about 500,000 tokens.",
+   "expected_output": "leads.json with up to 12 leads, each passing the four hard gates, one per person, with stage statistics and metrics",
+   "expectations": [
+    "Delivers at least 10 leads",
+    "Every lead passes the four hard gates (cap, window, verbatim quote, right company)",
+    "One lead per person",
+    "At least 85 percent of leads graded good against the hand-labeled baseline"
+   ]
+  },
+  {
+   "id": 3,
+   "name": "slice-2-of-8",
+   "prompt": "Find 12 shareholder leads for the microcap activism project from slice 2/8 of the universe (cap up to $300M, 90-day lookback). Use only the cached StockTwits posts in C:/Users/austi/OneDrive/Desktop/.Obsidian_Vaults/laptop/Microcap-Activism/plugin/microcap-leads-workspace/shared/cache (do not call the StockTwits API, to avoid rate-limit waits); skip authors listed in C:/Users/austi/OneDrive/Desktop/.Obsidian_Vaults/laptop/Microcap-Activism/plugin/microcap-leads-workspace/shared/exclude/authors.txt and post ids listed in C:/Users/austi/OneDrive/Desktop/.Obsidian_Vaults/laptop/Microcap-Activism/plugin/microcap-leads-workspace/shared/exclude/ids.txt. Do not run the review step (the evaluation harness grades). Stop at 12 leads or when you have used about 500,000 tokens.",
+   "expected_output": "leads.json with up to 12 leads, each passing the four hard gates, one per person, with stage statistics and metrics",
+   "expectations": [
+    "Delivers at least 10 leads",
+    "Every lead passes the four hard gates (cap, window, verbatim quote, right company)",
+    "One lead per person",
+    "At least 85 percent of leads graded good against the hand-labeled baseline"
+   ]
+  },
+  {
+   "id": 4,
+   "name": "slice-3-of-8",
+   "prompt": "Find 12 shareholder leads for the microcap activism project from slice 3/8 of the universe (cap up to $300M, 90-day lookback). Use only the cached StockTwits posts in C:/Users/austi/OneDrive/Desktop/.Obsidian_Vaults/laptop/Microcap-Activism/plugin/microcap-leads-workspace/shared/cache (do not call the StockTwits API, to avoid rate-limit waits); skip authors listed in C:/Users/austi/OneDrive/Desktop/.Obsidian_Vaults/laptop/Microcap-Activism/plugin/microcap-leads-workspace/shared/exclude/authors.txt and post ids listed in C:/Users/austi/OneDrive/Desktop/.Obsidian_Vaults/laptop/Microcap-Activism/plugin/microcap-leads-workspace/shared/exclude/ids.txt. Do not run the review step (the evaluation harness grades). Stop at 12 leads or when you have used about 500,000 tokens.",
+   "expected_output": "leads.json with up to 12 leads, each passing the four hard gates, one per person, with stage statistics and metrics",
+   "expectations": [
+    "Delivers at least 10 leads",
+    "Every lead passes the four hard gates (cap, window, verbatim quote, right company)",
+    "One lead per person",
+    "At least 85 percent of leads graded good against the hand-labeled baseline"
+   ]
+  }
+ ]
+}

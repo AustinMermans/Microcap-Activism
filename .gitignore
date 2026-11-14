@@ -1,2 +1,6 @@
 materials/
 *.zip
+
+__pycache__/
+*.pyc
+
