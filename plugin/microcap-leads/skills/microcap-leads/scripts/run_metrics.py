@@ -118,9 +118,13 @@ def pivot_checkpoints(rows, min_requests=500, max_new_people=1):
 
 def standard_funnel(run):
     counts = Counter()
+    packet_rows = []
     ids = {"candidate": set(), "shortlist": set(), "judge": set(), "gate": set()}
     loops = sorted(loop_dirs(run), key=lambda p: (p.parent.name, int(p.name[5:]) if p.name[5:].isdigit() else 10**9))
     for loop in loops:
+        packet = read_json(loop / "stages" / "person_packets.json")
+        if isinstance(packet, dict):
+            packet_rows.append(packet)
         for stage, name in (("candidate", "candidates.jsonl"), ("shortlist", "shortlist.jsonl")):
             for row in records(loop / name):
                 counts[stage + "_occurrences"] += 1
@@ -150,6 +154,10 @@ def standard_funnel(run):
         "judge_kept_occurrences": counts["judge_kept_occurrences"],
         "gate_pass_occurrences": counts["gate_pass_occurrences"],
         "unique_live_gate_passed_post_ids": len(ids["gate"]),
+        "person_packets": {"coverage": f"{len(packet_rows)} of {len(loops)} loops",
+                           "packet_occurrences": sum(x.get("packets", 0) for x in packet_rows) if len(packet_rows) == len(loops) else None,
+                           "multi_post_packet_occurrences": sum(x.get("multi_post_packets", 0) for x in packet_rows) if len(packet_rows) == len(loops) else None,
+                           "posts_after_top_two_occurrences": sum(x.get("posts_after_top_two", 0) for x in packet_rows) if len(packet_rows) == len(loops) else None},
         "loop_count": len(loops),
     }
 

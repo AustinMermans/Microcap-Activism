@@ -85,6 +85,7 @@ COLLECTOR = "company_subs"          # same collector as the in-loop company-subr
 CAND_NAME = "company_subs_snowball"
 RUN_END_MARGIN = 300                # stop 5 minutes before the run's time budget
 FIRST_PASS_REQUESTS = reddit_depth.FIRST_PASS_REQUESTS   # I3: per subreddit in the first pass
+COMPANY_FIRST_PASS_REQUESTS = 40  # scout more issuers before deep sibling reads
 YIELD_SEED = os.path.abspath(os.path.join(SK, "..", "data", "company_sub_yield.json"))   # I3: earlier runs' per-subreddit yield
 PENDING = ("queued", "partial", "reading", "first_pass", "subs_done", "reading_ticker_search")
 REDDIT_DONE = ("done", "no_subs", "partial", "taken_by_loop", "first_pass", "subs_done", "reading_ticker_search")   # own subs had a first pass
@@ -270,15 +271,19 @@ def read_company(c, r, st, stats, a, reg_path, found, checked, out, save, mode="
     c["subs_found"] = sorted(set(c.get("subs_found") or []) | set(subs))
     c["siblings"] = sorted(set((stats.get("subs_siblings") or {}).get(t) or []) | {s for s in subs if collect.sibling_of(s, t)})
     stalled, paused = False, False
+    first_read_requests = 0
     if not subs:
         c["no_subs"] = True
         c["status"] = "partial" if c.get("discovery_incomplete") else ("no_subs" if a.no_ticker_search else "subs_done")
         return
     for sub in subs:
+        if mode == "first" and a.first_pass_requests > 0 and first_read_requests >= a.company_first_pass_requests:
+            paused = True
+            break
         ss = c["subs"].setdefault(sub, {"status": None, "check_reused": None, "posts": 0, "requests": 0, "rate_limited": 0, "blocked": 0})
         if ss["status"] in ("done", "rejected", "retired", "check_failed_twice"):
             continue
-        if mode == "rest" and ss["status"] != "first_pass":
+        if mode == "rest" and ss["status"] not in ("first_pass", None):
             continue
         ck = checked.get(sub.lower())
         if ck is None:
@@ -309,12 +314,14 @@ def read_company(c, r, st, stats, a, reg_path, found, checked, out, save, mode="
             ok = reddit_depth.read_sub(sub, st["after"], ds, stats, a.spacing,
                                        lambda kind, x: collect._reddit_rec(kind, x, r, f"sub:{sub}", stats, w, seen), save,
                                        full_max=a.full_max, max_trees=a.max_trees,
-                                       first_pass_requests=a.first_pass_requests if first else 0)
+                                       first_pass_requests=min(a.first_pass_requests, a.company_first_pass_requests - first_read_requests) if first else 0)
         finally:
             for k in ("requests", "rate_limited", "blocked"):
                 ss[k] += stats.get(k, 0) - snap[k]
             if first:
                 ss["first_pass_requests"] = stats.get("requests", 0) - snap["requests"]
+                first_read_requests += ss["first_pass_requests"]
+                c["first_pass_read_requests"] = c.get("first_pass_read_requests", 0) + ss["first_pass_requests"]
         if ok:
             ss["status"] = "done"
         elif first and ds.get("first_pass_done"):
@@ -722,6 +729,7 @@ if __name__ == "__main__":
     p.add_argument("--max-trees", type=int, default=reddit_depth.MAX_TREES, help="I1: thread trees read per large subreddit")
     p.add_argument("--no-ticker-search", action="store_true", help="I1: skip the ticker searches in r/pennystocks, r/Shortsqueeze, r/smallcapstocks")
     p.add_argument("--first-pass-requests", type=int, default=FIRST_PASS_REQUESTS, help="I3: requests per subreddit in the first pass (0: no first pass)")
+    p.add_argument("--company-first-pass-requests", type=int, default=COMPANY_FIRST_PASS_REQUESTS, help="total subreddit reading requests per company in the first pass")
     p.add_argument("--no-handoff", action="store_true", help="I3: do not hand records to the open loop while running (prefilter still drains)")
     q = spp.add_parser("drain"); q.add_argument("--run", required=True); q.add_argument("--loop", required=True)
     s = spp.add_parser("status"); s.add_argument("--run", required=True)
@@ -729,6 +737,8 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if a.cmd == "run":
         a.spacing = max(1.5, a.spacing)
+        if a.company_first_pass_requests < 1:
+            ap.error("--company-first-pass-requests must be positive")
         run(a)
     elif a.cmd == "drain":
         print(json.dumps(drain(a.run, a.loop)))

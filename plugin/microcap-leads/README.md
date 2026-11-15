@@ -1,6 +1,6 @@
 # microcap-leads plugin
 
-Version 0.14.4 packages the measured state-graph workflow for Claude Code and Codex. It targets 100 **independently model-QA-accepted new people**, subject to a 25-minute default run budget. A shorter result is reported as a shortfall. Human Good/Bad and Contact Yes/No are separate labels and must not be inferred from model QA.
+Version 0.14.5 packages the state-graph workflow for Claude Code and Codex. It targets 100 **independently model-QA-accepted new people**, subject to a 25-minute default run budget. A shorter result is reported as a shortfall. Human Good/Bad and Contact Yes/No are separate labels and must not be inferred from model QA.
 
 ## Install
 
@@ -27,3 +27,6 @@ Start in a writable work directory and invoke the `microcap-leads` skill (Claude
 The workflow uses delegated reviewers for collection, judging, and independent QA. Use models available in the host; log their actual names, effort, tokens, and seconds. The original calibration used Claude Haiku and Opus, so another model mix needs its own quality validation. If independent QA cannot be run, do not deliver leads or count the run as complete.
 
 This release passed synthetic stage and delivery-history tests. It has **not** had a matched live run proving its 100-person yield, speed, or human contact quality. The last completed run used an earlier build; its human contact labels remain pending.
+
+
+Search now caps first-pass subreddit reading at 40 requests per issuer as well as per subreddit, giving more issuers an early scout. Deferred sibling communities remain scheduled in the rest pass. Each prefilter writes a lossless `person_packets.jsonl` shadow index of same-site handle/ticker groups; the index removes no posts. Offline checks passed, but a live speed or quality improvement has not yet been measured.

@@ -81,6 +81,7 @@ SK = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 import search  # noqa: E402  (activist_tickers, non_us_tickers, screen_and_chunk, prepare, run)
 import registry  # noqa: E402  (O0: delivery history and source register)
+import person_packets  # noqa: E402  (lossless shadow index for person-first review)
 
 ENV = {**os.environ, "PYTHONWARNINGS": "ignore", "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
 
@@ -569,6 +570,9 @@ def prefilter(a):
         rmax = max(a.rank_min, min(a.rank_max, rmax))
         rank = lambda recs: ranker.rank_cut(recs, a.rank_keep, a.rank_min, rmax)
     out = search.screen_and_chunk(L, vstats, auf, idf, cfg.get("days", 90), a.chunk_size, True, 12, rank=rank)
+    packet_stats = person_packets.write_packets(os.path.join(L, "shortlist.jsonl"),
+                                                os.path.join(L, "person_packets.jsonl"),
+                                                os.path.join(L, "stages", "person_packets.json"))
     json.dump({**out, "loop": n, "excluded_ids": len(ids), "excluded_authors": len(auth)}, open(os.path.join(L, "stages", "search.json"), "w"), indent=1)
     # StockTwits request accounting for the run (the API allows about 800 an hour)
     cfg["st_requests_used"] = sum((jload(os.path.join(R, f"loop_{m}", "collect_stats", "stocktwits.json"), {}) or {}).get("requests", 0) for m in loops(R))
@@ -593,6 +597,7 @@ def prefilter(a):
     if out.get("ranker"):
         small["ranker"] = out["ranker"]
     small.update({k: out[k] for k in ("shortlist", "chunks", "chunk_dir")})
+    small["person_packets"] = {k: packet_stats[k] for k in ("packets", "multi_post_packets", "posts_after_top_two", "unmatched_occurrences")}
     small.update({k: out.get(k) for k in ("t0_trim", "t0_avg_chars", "t0_avg_chars_full")})   # V3: first-pass text per post
     small["venues"] = {v: {k: x.get(k) for k in ("requests", "blocked", "items", "shortlist") if x.get(k)} for v, x in out["venues"].items()}
     small["judging_token_estimate"] = judge_tokens(out["shortlist"])
