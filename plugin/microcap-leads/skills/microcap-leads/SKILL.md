@@ -55,7 +55,7 @@ init (universe, companies.json, sites.json + sub-sites; loads the delivery histo
            general pick; a subreddit is read only if >= 2 of its newest posts/comments name the ticker or the full company name
            (r/Coffee for JVA is rejected and retired in the register);
            iHub/Stockhouse skipped for the rest of the run once a loop's block rate exceeds 60%)
-  -> COLLECT (leads-collect-agent per agent family, haiku, parallel; the reddit family runs in code)
+  -> COLLECT (leads-collect-agent per agent family, haiku, parallel; the reddit family runs in code; an optional --reddit-scout mode trials a first-loop market sample and current-run company-community scout, but is off by default pending stronger yield evidence)
   -> PREFILTER (code: free screen + cheap filter + FREE RANKER on StockTwits and Bluesky posts keeps the top 150 posts per loop (V8; was the top 35%, 150..700; 420 max
                in loop 1); Reddit (market subreddits and the sweep), checked company subreddits, iHub, Stockhouse and TradingView posts, and
                (I2) the new-venue snowball's Substack, change.org, wallstreet-online.de and filtered Bluesky posts are exempt from the cut

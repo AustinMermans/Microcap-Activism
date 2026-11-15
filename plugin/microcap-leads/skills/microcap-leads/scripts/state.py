@@ -103,7 +103,7 @@ EXPLORE = 0.2
 SNOW_UNSEEN = 0.8              # V6: loop 2+ mostly fresh companies (V5 snowball loops cost 30-37k tokens per lead against about 12k for fresh seeds)
 SNOW_ST_PAGES = 12             # V6: dense companies (2+ leads) get their StockTwits stream read up to 12 pages in all
 BLOCK_SKIP = {"ihub": 0.6, "stockhouse": 0.6}   # V3: skip these for the rest of the run once a loop's block rate exceeds this
-BLOCK_SKIP_MIN_REQUESTS = 5
+BLOCK_SKIP_MIN_REQUESTS = {"ihub": 5, "stockhouse": 2}  # stockhouse circuit probes twice, then stops
 STAGES = ("unseen", "probed", "active", "done", "parked")
 CODE_FAMILIES = ("reddit",)    # collected in code (autocollect) unless one of the family's sites is active: V1's reddit agent found nothing
 
@@ -697,7 +697,7 @@ def update(a):
         if old == "candidate":
             st["state"] = "trial"
         br = cs.get("block_rate", round(cs.get("blocked", 0) / cs["requests"], 3) if cs.get("requests") else 0.0)
-        if s in BLOCK_SKIP and cs.get("requests", 0) >= BLOCK_SKIP_MIN_REQUESTS and br > BLOCK_SKIP[s]:
+        if s in BLOCK_SKIP and cs.get("requests", 0) >= BLOCK_SKIP_MIN_REQUESTS[s] and br > BLOCK_SKIP[s]:
             # V3: a board that blocked most of a loop's requests is skipped for the rest of the run (V2 loop 2: iHub 80, Stockhouse 78 percent)
             st["state"] = "retired"; st["retired_why"] = f"blocked {br:.0%} of {cs.get('requests')} requests in loop {n} (> {BLOCK_SKIP[s]:.0%})"
         elif broken:
