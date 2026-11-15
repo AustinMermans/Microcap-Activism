@@ -36,7 +36,7 @@ init (universe, companies.json, sites.json + sub-sites; loads the delivery histo
             already applies gates 1, 5 and 6 from the snapshots), plus this run's keep/lead companies the loop snowball has not
             taken; I3: ordered by past yield (companies whose subreddits gave keeps or leads in earlier runs or the source register,
             e.g. r/MVIS and r/SRXH, first; known zero-yield ones last), then earlier leads, then the newest lead; a first pass of at
-            most 40 reading requests per subreddit and per company over the whole queue, then the rest (including deferred siblings), then the ticker searches; records are handed to
+            most 40 reading requests per subreddit over the whole queue, then the rest, then the ticker searches; an optional `snowball.py run --company-first-pass-requests 40` scout cap defers sibling reads to the rest pass but is off by default because a saved productive sibling was delayed; records are handed to
             the open loop as they arrive; subreddit lists and collision checks are cached in the source
             register so later runs skip them; each accepted subreddit is read over the 90-day window by the I1 depth recipe
             (all posts; every comment below ~2,000 comments, else ~a dozen complaint-keyword comment searches back to the window

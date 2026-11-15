@@ -1,6 +1,6 @@
 {
   "name": "microcap-leads",
-  "version": "0.14.5",
+  "version": "0.14.6",
   "description": "Finds recent public posts from current holders of U.S.-headquartered microcaps who give a concrete grievance about management or the board. The state-graph pipeline collects and logs source response items, ranks candidates, judges posts, verifies six live eligibility gates, requires a fresh independent qualification review before final selection, delivers new people from several sites, and records requests, post counts, QA yield, model usage and contact-review coverage. A persistent history excludes previously delivered handles by default; a source register learns venue yield. The target is 100 independently QA-accepted new people within a bounded time and cost budget. Human contact approval remains a separate review.",
   "author": {
     "name": "Capstone team"

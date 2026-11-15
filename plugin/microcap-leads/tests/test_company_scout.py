@@ -13,6 +13,27 @@ import snowball  # noqa: E402
 
 
 class SchedulerTest(unittest.TestCase):
+    def test_default_keeps_all_sibling_first_passes(self):
+        calls = []
+
+        def read_sub(sub, after, ds, stats, spacing, emit, save, **kw):
+            calls.append((sub, kw["first_pass_requests"]))
+            stats["requests"] += kw["first_pass_requests"]
+            ds["first_pass_done"] = True
+            return False
+
+        company = {"ticker": "TEST", "source": "history", "status": "queued", "subs": {}}
+        row = {"ticker": "TEST", "name": "Test Inc"}
+        state = {"after": 1}
+        stats = {"requests": 0}
+        args = SimpleNamespace(first_pass_requests=40, company_first_pass_requests=0,
+                               spacing=1.5, full_max=2000, max_trees=12, no_ticker_search=True)
+        found = {"TEST": ["TEST", "TEST_stock"]}
+        checked = {s.lower(): {"ok": True} for s in found["TEST"]}
+        with patch.object(snowball.reddit_depth, "read_sub", read_sub):
+            snowball.read_company(company, row, state, stats, args, "unused", found, checked, io.StringIO(), lambda: None)
+        self.assertEqual(calls, [("TEST", 40), ("TEST_stock", 40)])
+
     def test_cap_defers_unread_sibling_then_rest_reads_it(self):
         calls = []
 

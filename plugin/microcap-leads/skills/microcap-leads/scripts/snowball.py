@@ -85,7 +85,7 @@ COLLECTOR = "company_subs"          # same collector as the in-loop company-subr
 CAND_NAME = "company_subs_snowball"
 RUN_END_MARGIN = 300                # stop 5 minutes before the run's time budget
 FIRST_PASS_REQUESTS = reddit_depth.FIRST_PASS_REQUESTS   # I3: per subreddit in the first pass
-COMPANY_FIRST_PASS_REQUESTS = 40  # scout more issuers before deep sibling reads
+COMPANY_FIRST_PASS_REQUESTS = 0  # opt-in scout cap; 0 preserves productive sibling coverage
 YIELD_SEED = os.path.abspath(os.path.join(SK, "..", "data", "company_sub_yield.json"))   # I3: earlier runs' per-subreddit yield
 PENDING = ("queued", "partial", "reading", "first_pass", "subs_done", "reading_ticker_search")
 REDDIT_DONE = ("done", "no_subs", "partial", "taken_by_loop", "first_pass", "subs_done", "reading_ticker_search")   # own subs had a first pass
@@ -277,7 +277,7 @@ def read_company(c, r, st, stats, a, reg_path, found, checked, out, save, mode="
         c["status"] = "partial" if c.get("discovery_incomplete") else ("no_subs" if a.no_ticker_search else "subs_done")
         return
     for sub in subs:
-        if mode == "first" and a.first_pass_requests > 0 and first_read_requests >= a.company_first_pass_requests:
+        if mode == "first" and a.first_pass_requests > 0 and a.company_first_pass_requests > 0 and first_read_requests >= a.company_first_pass_requests:
             paused = True
             break
         ss = c["subs"].setdefault(sub, {"status": None, "check_reused": None, "posts": 0, "requests": 0, "rate_limited": 0, "blocked": 0})
@@ -314,7 +314,8 @@ def read_company(c, r, st, stats, a, reg_path, found, checked, out, save, mode="
             ok = reddit_depth.read_sub(sub, st["after"], ds, stats, a.spacing,
                                        lambda kind, x: collect._reddit_rec(kind, x, r, f"sub:{sub}", stats, w, seen), save,
                                        full_max=a.full_max, max_trees=a.max_trees,
-                                       first_pass_requests=min(a.first_pass_requests, a.company_first_pass_requests - first_read_requests) if first else 0)
+                                       first_pass_requests=(min(a.first_pass_requests, a.company_first_pass_requests - first_read_requests)
+                                                            if first and a.company_first_pass_requests > 0 else a.first_pass_requests if first else 0))
         finally:
             for k in ("requests", "rate_limited", "blocked"):
                 ss[k] += stats.get(k, 0) - snap[k]
@@ -737,8 +738,8 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if a.cmd == "run":
         a.spacing = max(1.5, a.spacing)
-        if a.company_first_pass_requests < 1:
-            ap.error("--company-first-pass-requests must be positive")
+        if a.company_first_pass_requests < 0:
+            ap.error("--company-first-pass-requests must be nonnegative")
         run(a)
     elif a.cmd == "drain":
         print(json.dumps(drain(a.run, a.loop)))

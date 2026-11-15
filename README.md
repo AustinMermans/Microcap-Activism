@@ -2,7 +2,7 @@
 
 ## Install the lead-finding plugin
 
-The maintained plugin package is [`plugin/microcap-leads`](plugin/microcap-leads/README.md), version 0.14.5. For Claude Code 2.1.275 or later, run `/plugin install microcap-leads --marketplace AustinMermans/Microcap-Activism`. For Codex, run `codex plugin marketplace add AustinMermans/Microcap-Activism`, then install `microcap-leads` from the `microcap-activism` marketplace. See the plugin README for prerequisites, run outputs, and validation limits.
+The maintained plugin package is [`plugin/microcap-leads`](plugin/microcap-leads/README.md), version 0.14.6. For Claude Code 2.1.275 or later, run `/plugin install microcap-leads --marketplace AustinMermans/Microcap-Activism`. For Codex, run `codex plugin marketplace add AustinMermans/Microcap-Activism`, then install `microcap-leads` from the `microcap-activism` marketplace. See the plugin README for prerequisites, run outputs, and validation limits.
 
 The earlier requirements draft below is historical context. The plugin's current qualification rule requires a separate concrete management or board grievance; reverse split and dilution alone do not qualify. The latest release has synthetic checks but no matched live performance validation yet.
 
