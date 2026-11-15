@@ -12,7 +12,8 @@ Venues (all public, no login, honest User-Agent; a block is recorded and skipped
   bluesky     Bluesky public AppView cashtag search: app.bsky.feed.searchPosts?q=$T&sort=latest&since=... Live copy: app.bsky.feed.getPosts.
   stockhouse  Stockhouse bullboards (U.S. symbols are plain lower-case tickers; page must show NDAQ:/NYSE:/AMEX: + ticker). First page
               (about 10 newest posts). Live copy: /companies/bullboard?symbol=t&postid=N. Dates are shown without a zone; read as Vancouver time.
-              Fetched with curl (Python's TLS client gets a Cloudflare challenge on every request; curl is served).
+              Fetched with curl (Python's TLS client gets a Cloudflare challenge on every request; curl is served). Collection makes
+              one attempt per ticker and cools the venue after two blocked probes with no successful page.
   bluesky note: only the newest 100 posts per cashtag inside the window; cursor paging answers 403 without login and is not worked around.
 Probed and NOT usable: Yahoo Finance conversations (OpenWeb/spot.im API answers 403 Forbidden to plain clients, including the guest
 authenticate call), Investing.com (Cloudflare challenge), Seeking Alpha comments (403), ADVFN share-chat for U.S. symbols (404),
@@ -432,7 +433,9 @@ def _sh_us(page, t):
 def stockhouse(rows, write, cutoff, pages, stats, log=None):
     for row in rows:
         t = row["ticker"].upper()
-        code, page = fetch(f"{SH}/companies/bullboard?symbol={urllib.parse.quote(t.lower())}", "stockhouse", stats, curl=True)
+        # A challenge is a source block, not a reason to spend the collection
+        # window retrying the same page. A later ticker is the one spare probe.
+        code, page = fetch(f"{SH}/companies/bullboard?symbol={urllib.parse.quote(t.lower())}", "stockhouse", stats, retries=1, curl=True)
         _bump(stats, "tickers")
         if code != 200 or not _sh_us(page, t):
             _bump(stats, "no_board")

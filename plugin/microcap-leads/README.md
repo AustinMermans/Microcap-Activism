@@ -1,6 +1,6 @@
 # microcap-leads plugin
 
-Version 0.14.6 packages the state-graph workflow for Claude Code and Codex. It targets 100 **independently model-QA-accepted new people**, subject to a 25-minute default run budget. A shorter result is reported as a shortfall. Human Good/Bad and Contact Yes/No are separate labels and must not be inferred from model QA.
+Version 0.14.7 packages the state-graph workflow for Claude Code and Codex. It targets 100 **independently model-QA-accepted new people**, subject to a 25-minute default run budget. A shorter result is reported as a shortfall. Human Good/Bad and Contact Yes/No are separate labels and must not be inferred from model QA.
 
 ## Install
 
@@ -27,5 +27,7 @@ Start in a writable work directory and invoke the `microcap-leads` skill (Claude
 The workflow uses delegated reviewers for collection, judging, and independent QA. Use models available in the host; log their actual names, effort, tokens, and seconds. The original calibration used Claude Haiku and Opus, so another model mix needs its own quality validation. If independent QA cannot be run, do not deliver leads or count the run as complete.
 
 Each prefilter writes a lossless `person_packets.jsonl` shadow index of same-site handle/ticker groups; the index removes no posts. An optional `snowball.py run --company-first-pass-requests 40` scout cap gives more issuers an early turn and defers sibling communities to the rest pass. It is off by default because the frozen replay showed that it would delay a productive sibling community.
+
+Stockhouse collection cools that venue for the loop after two blocked probes with no served page. The collector continues the other sites and records `venue_blocked`; a later loop already omits a venue with a high block rate. This prevents a challenged page from consuming the collection window through repeated requests.
 
 This release passed synthetic stage, scheduler, and delivery-history tests. It has **not** had a matched live run proving its 100-person yield, speed, or human contact quality. The last completed run used an earlier build; its human contact labels remain pending.

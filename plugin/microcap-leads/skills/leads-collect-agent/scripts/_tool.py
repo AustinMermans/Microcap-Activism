@@ -110,6 +110,11 @@ class Ctx:
     def left(self):
         if self.deadline and time.time() >= self.deadline:
             return "deadline"
+        # Stockhouse sometimes challenges every request. Two independent
+        # blocked probes with no served page are enough to cool this venue for
+        # the loop; other venue threads continue normally.
+        if self.site == "stockhouse" and self.stats.get("blocked", 0) >= 2 and not self.stats.get("ok", 0):
+            return "venue_blocked"
         if self.req_cap_site and self.stats.get("requests", 0) >= self.req_cap_site:
             return "site_request_budget"
         if self.req_cap_call and self.stats.get("requests", 0) - self.call_start_requests >= self.req_cap_call:
