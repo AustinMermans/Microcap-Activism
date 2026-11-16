@@ -23,12 +23,13 @@ Gates (all must pass; failures are recorded with reasons for the stage-survival 
 Live copies: StockTwits API; Reddit comments and submissions from the Arctic Shift archive (labelled); iHub, TradingView, Bluesky and Stockhouse
 through boards.live_copy (the same text extraction as their collectors, so verbatim quotes survive). I2: Substack (reader/comment API for Notes
 and comments, posts/<slug> for posts), change.org (the petition page's inline JSON) and wallstreet-online.de (the 500-post thread page that
-holds the post) through snowvenues.live_copy, robots.txt checked for every re-fetch; gate logic unchanged.
+holds the post) through snowvenues.live_copy, robots.txt checked for every re-fetch; optional X candidates through official Post lookup
+with X_BEARER_TOKEN. All other gates are unchanged.
 Rubric v1: owner_evidence (explicit|implied|weak), strength (1-3) and sincerity (1-2) come from the judge; the tier is recomputed here from
 requirements.md (A: explicit and strength >= 2; B: implied and strength >= 2, or explicit and strength 1; C: the rest); the judge's tier is kept too.
 
 usage: python verify_leads.py --judged judged.jsonl --universe universe.json --out-dir DIR [--max-leads 100] [--days 90] [--cap-max 3e8]
-                             [--activism LIST] [--non-us LIST]
+                             [--activism LIST] [--non-us LIST] [--x-lookup-max-usd 0]
 Writes DIR/leads.json, DIR/gate_results.jsonl, DIR/verify_stats.json.
 """
 import argparse, json, os, sys, time, urllib.error, urllib.request
@@ -40,6 +41,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "leads-universe", "scripts"))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "leads-collect", "scripts"))
 import boards  # noqa: E402
 import snowvenues  # noqa: E402  (I2: Substack, change.org, wallstreet-online.de live copies)
+import x_api  # noqa: E402  (opt-in X API original-post re-fetch; fails closed without a token)
 from gates import cap_in_range, date_in_window, quote_in_text, ticker_in_universe, normalize  # noqa: E402
 from match_company import match_company, other_cashtags  # noqa: E402
 from cap_check import check as cap_check  # noqa: E402
@@ -85,6 +87,8 @@ def live_copy(rec):
         if d and d.get("message"):
             m = d["message"]
             return m["body"], m["created_at"], m["user"]["username"], "live: StockTwits API"
+    elif venue == "x":
+        return x_api.live_copy(rec)
     elif venue == "reddit_archive" and pid.startswith("t3_"):   # a submission (snowball): title + body, the same text the collector stored
         d = _get(f"https://arctic-shift.photon-reddit.com/api/posts/ids?ids={pid[3:]}", UA_SCRIPT)
         rows = (d or {}).get("data") or []
@@ -181,7 +185,10 @@ def main():
     ap.add_argument("--activism", default="", help="activism list (leads-activism output); default <plugin>/data/activism.json; cannot be skipped (missing list stops the run)")
     ap.add_argument("--non-us", default="", help="gate 6 list of non-U.S. companies; default <plugin>/data/non_us.json (cannot be skipped)")
     ap.add_argument("--edgar-cache", default="", help="G1: cache for the live gate-5 EDGAR check (default: RUN/edgar_gate5_cache when --out-dir is a loop of a run, else OUT/edgar_gate5_cache)")
+    ap.add_argument("--x-lookup-max-usd", type=float, default=0.0, help="explicit additional estimated X Post-lookup cap; default zero fails closed")
     a = ap.parse_args()
+    if a.x_lookup_max_usd < 0:
+        ap.error("x-lookup-max-usd must be nonnegative")
     act_src, activist = load_activism(a.activism)
     run_dir = os.path.dirname(os.path.abspath(a.out_dir))
     ecache = a.edgar_cache or os.path.join(run_dir if os.path.exists(os.path.join(run_dir, "run.json")) else os.path.abspath(a.out_dir), "edgar_gate5_cache")
@@ -192,9 +199,10 @@ def main():
     uni_doc = json.load(open(a.universe, encoding="utf-8"))
     uni = {r["ticker"].upper(): r for r in uni_doc["rows"]}
     now = datetime.now(timezone.utc)
-    stats = {"in": 0, "gate_fail": {"universe": 0, "activism": 0, "us_hq": 0, "cap": 0, "live_fetch": 0, "window": 0, "quote": 0, "company": 0},
+    stats = {"in": 0, "gate_fail": {"universe": 0, "activism": 0, "us_hq": 0, "cap": 0, "live_fetch": 0, "x_lookup_budget": 0, "window": 0, "quote": 0, "company": 0},
              "two_companies_flagged": 0, "routes": {}, "activism_list": act_src, "activist_companies": len(activist),
-             "non_us_list": nus_src, "non_us_companies": len(non_us), "us_hq_sources": {}}
+             "non_us_list": nus_src, "non_us_companies": len(non_us), "us_hq_sources": {},
+             "x_api_lookup_attempts": 0, "x_api_lookup_estimated_max_usd": 0.0}
     leads, results = [], []
     cap_cache = {}
     for line in open(a.judged, encoding="utf-8"):
@@ -223,6 +231,15 @@ def main():
             ok1, why1 = cap_in_range(c.get("market_cap_usd"), 0.0, a.cap_max)
             if not ok1 or not c["ok"]:
                 res["failures"].append(f"cap: {why1}"); stats["gate_fail"]["cap"] += 1
+        if not res["failures"] and r.get("venue") == "x":
+            if not os.environ.get("X_BEARER_TOKEN"):
+                res["failures"].append("live: X API token missing")
+                stats["gate_fail"]["live_fetch"] += 1
+            elif not x_api.permitted_lookup(stats["x_api_lookup_attempts"], a.x_lookup_max_usd):
+                res["failures"].append("live: X lookup budget not authorized or exhausted")
+                stats["gate_fail"]["x_lookup_budget"] += 1
+            else:
+                stats["x_api_lookup_attempts"] += 1
         live = live_copy(r) if not res["failures"] else None
         if not res["failures"] and live is None:
             res["failures"].append("live: post could not be re-fetched"); stats["gate_fail"]["live_fetch"] += 1
@@ -272,6 +289,7 @@ def main():
         stats["us_hq_sources"][k] = stats["us_hq_sources"].get(k, 0) + 1
     stats["gate5_live"] = {k: g5.stats[k] for k in ("checked", "failed_contest", "failed_new_13d", "edgar_errors", "requests", "throttled", "failed_tickers")}
     stats["gate5_live"]["snapshot_asof"] = g5.asof
+    stats["x_api_lookup_estimated_max_usd"] = round(stats["x_api_lookup_attempts"] * x_api.LOOKUP_RESERVE_USD, 4)
     stats.update({"gates_passed": len(leads), "distinct_people": len(best), "delivered": len(final), "companies": len({l["ticker"] for l in final}),
                   "tiers": {k: sum(1 for l in final if l["tier"] == k) for k in "ABC"},
                   "sites": {v: sum(1 for l in final if l["venue"] == v) for v in sorted({l["venue"] for l in final})}})

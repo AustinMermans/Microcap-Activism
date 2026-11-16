@@ -12,7 +12,7 @@ In a state-graph run (V1) the collectors are `leads-collect-agent` subagents tha
 Bulk gathering is code, not a model. Run the scripts; do not browse venues by hand or paste posts into the conversation. Normally the orchestrator calls `microcap-leads/scripts/search.py`, which runs every venue at once (one thread each) and then the free screen; the scripts here are its building blocks.
 
 ## Venues
-All public, no login, honest User-Agent. A block (HTTP 403, a Cloudflare challenge, a captcha) is counted as `blocked` and skipped, never bypassed.
+The default venues are public and require no login; use an honest User-Agent. A block (HTTP 403, a Cloudflare challenge, a captcha) is counted as `blocked` and skipped, never bypassed. Optional X search uses the official paid API and a bearer token.
 
 | Venue (record `venue`) | Route | Seed search | Snowball |
 |---|---|---|---|
@@ -27,6 +27,7 @@ All public, no login, honest User-Agent. A block (HTTP 403, a Cloudflare challen
 | `changeorg` (I2) | petition pages `/p/<slug>` only (inline JSON: petition and supporter comments); discovery: `/topic/wallstreet-en-us` and the orchestrator's web search | - | background snowball |
 | `wallstreet_online` (I2) | wallstreet-online.de company thread (stock page `/aktien/<name>-aktie` must show the ticker), newest page + 500-post pages back to the window start; German complaint keywords as the cheap filter | - | background snowball |
 | `bluesky` (I2, collector `bluesky_filtered`) | the same search for `$TICKER` and the name, kept only with `$TICKER` in the text; authors with 4+ hits across tickers dropped | - | background snowball |
+| `x` (opt-in, experimental) | official X API search over screened issuer cashtags and exact multiword names; only after a local bearer token and an explicit search spend cap are supplied | optional recent 7-day search | optional full archive with eligible access |
 
 Probed and not usable: Yahoo Finance conversations (403), Investing.com (Cloudflare challenge), Seeking Alpha comments (403). PullPush (cross-subreddit Reddit search) was removed in C1: slow and rate limited; Arctic Shift full-text search needs a subreddit and answered 500/422 when probed.
 
@@ -37,6 +38,7 @@ Probed and not usable: Yahoo Finance conversations (403), Investing.com (Cloudfl
 
 Scripts:
 - `scripts/collect.py --venue stocktwits|reddit_archive|company_subs --universe u.json --out candidates.jsonl --cache DIR [--pages N]` appends records and prints a stats line.
+- `scripts/x_search.py --plan LOOP/plan.json --universe RUN/universe.json --out LOOP/cand_x.jsonl --stats-out LOOP/collect_stats/x.json --max-usd SEARCH_CAP --execute` is optional. Dry-run by omitting `--execute`. Set `X_BEARER_TOKEN` locally; never put it in a command argument, file, or chat. Choose a search cap that leaves a separate approved allowance for post-ID lookups at the verification gate. The script does not qualify or deliver people. No live X yield has been measured yet.
 - `scripts/snowvenues.py` (I2): Substack, change.org, wallstreet-online.de and filtered Bluesky collectors plus `live_copy(rec)` for the first three; every request checks the host's robots.txt first (`scripts/robots.py`, RFC 9309; a disallowed URL is never requested and is counted `robots_disallowed`).
 - `scripts/robots.py` (I3, as O6/E3): `collect.get_json` (StockTwits, Arctic Shift) and `boards.fetch` (iHub, Stockhouse, TradingView, Bluesky) check robots.txt before every request in every collection process (`robots.enforce(RUN)`: collector tools, autocollect, batch search, the background snowball and sweep); a disallowed URL is never requested (`robots_disallowed`). `TEAM_EXCEPTIONS` covers only the StockTwits API's public symbol streams and single messages. iHub's board search (`/*?searchstr=`) is disallowed, so boards come from `ihub.py --board URL`.
 - Arctic Shift pacing (I3, `collect.as_pace`): one machine-wide stream at 1.5 s (`MICROCAP_AS_GAP` raises it), doubled for every process after HTTP 429 or the API's timeout answer, recovered after 20 quiet seconds (`as_feedback`; stats `as_slowdowns`, `as_gap_max`).

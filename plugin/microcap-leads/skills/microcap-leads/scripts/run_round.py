@@ -86,13 +86,14 @@ def finish(a):
         grade_out = {"graded": len(rows), "removed": n_rm, "kept": len(rows) - n_rm}
         json.dump({**json.load(open(os.path.join(R, "stages", "grade.json"))), "applied": grade_out}, open(os.path.join(R, "stages", "grade.json"), "w"), indent=1)
     run("leads-verify/scripts/verify_leads.py", "--judged", f"{R}/judged.jsonl", "--universe", f"{R}/universe.json", "--out-dir", R, "--max-leads", a.target, "--cap-max", a.cap_max, "--days", a.days,
-        "--activism", a.activism, "--non-us", a.non_us)
+        "--activism", a.activism, "--non-us", a.non_us, "--x-lookup-max-usd", a.x_lookup_max_usd)
     os.replace(f"{R}/verify_stats.json", f"{R}/stages/verify_stats.json")
     run("leads-review/scripts/metrics.py", "--round-dir", R)
     v = json.load(open(f"{R}/stages/verify_stats.json"))
     out = {"judged": jl["judged"], "kept": jl["kept"], "grade": grade_out, "gates_passed": v["gates_passed"], "gate_fail": v["gate_fail"], "distinct_people": v["distinct_people"], "delivered": v["delivered"], "companies": v["companies"],
            "tiers": v.get("tiers"), "sites": v.get("sites"), "activism_gate": v.get("activism_list"), "gate5_live": {k: (v.get("gate5_live") or {}).get(k) for k in ("checked", "failed_contest", "failed_new_13d", "edgar_errors")},
-           "us_hq_gate": v.get("non_us_list"), "us_hq_sources": v.get("us_hq_sources")}
+           "us_hq_gate": v.get("non_us_list"), "us_hq_sources": v.get("us_hq_sources"),
+           "x_api_lookup_attempts": v.get("x_api_lookup_attempts"), "x_api_lookup_estimated_max_usd": v.get("x_api_lookup_estimated_max_usd")}
     if v["delivered"] < a.target:
         out["short_by"] = a.target - v["delivered"]
         out["hint"] = "widen once: another slice, more pages (--pages), or another venue; stop if the last widening added little"
@@ -107,5 +108,6 @@ if __name__ == "__main__":
     f = sp.add_parser("finish"); f.add_argument("--round", required=True); f.add_argument("--target", type=int, default=100); f.add_argument("--cap-max", type=float, default=3e8); f.add_argument("--days", type=int, default=90); f.add_argument("--accept-low-yield", action="store_true")
     f.add_argument("--activism", default="", help="activism list for gate 5; default <plugin>/data/activism.json; cannot be skipped (missing list stops the run)")
     f.add_argument("--non-us", default="", help="non-U.S. list for gate 6; default <plugin>/data/non_us.json")
+    f.add_argument("--x-lookup-max-usd", type=float, default=0.0, help="additional estimated X Post lookup budget; zero prevents paid X verification")
     a = ap.parse_args()
     (prep if a.cmd == "prep" else finish)(a)
