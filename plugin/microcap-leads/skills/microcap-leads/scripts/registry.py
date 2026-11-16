@@ -208,6 +208,18 @@ def allocate(reg, total_pages, seed, max_pages_per_sub=60):
             pages[e["name"]] = pages.get(e["name"], 0) + per
             explore.append(e["name"])
     pages = {s: min(max_pages_per_sub, p) for s, p in pages.items() if p > 0}
+    # Minimums and rounding can oversubscribe small exploratory budgets.
+    while sum(pages.values()) > total_pages:
+        shrinkable = [s for s, p in pages.items() if p > MIN_PAGES]
+        if shrinkable:
+            s = max(shrinkable, key=lambda name: (pages[name], -samples[name]))
+            pages[s] -= 1
+        else:
+            removable = [s for s in pages if s not in explore] or list(pages)
+            s = min(removable, key=lambda name: samples[name])
+            del pages[s]
+            if s in explore:
+                explore.remove(s)
     return dict(sorted(pages.items(), key=lambda kv: -kv[1])), explore, {k: round(v, 4) for k, v in samples.items()}
 
 

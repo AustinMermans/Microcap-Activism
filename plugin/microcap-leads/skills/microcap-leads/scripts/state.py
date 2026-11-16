@@ -64,11 +64,12 @@ agents and reads these one-line outputs; code does every fact.
            role, else the latest loop), for the stop rule and the report.
   status   python state.py status --run RUN
            Runs final.py over every loop (one lead per person, ranked, site shares) and prints delivered, sites, non-StockTwits share,
-           elapsed seconds, tokens per loop and the projected tokens per lead of the next loop, and stop: true/false with the reason:
+           elapsed seconds, noted tokens per loop and the projected tokens per lead when agent usage was reported, and stop: true/false with the reason:
              target met (>= target independently QA-accepted new people, >= 2 sites, >= 20 percent non-StockTwits); or the time budget leaves no room for a loop;
              or two completed loops used >=500 collector-reported requests for <=1 new QA-accepted person (source pivot required);
              or at least 2 loops ran and the next loop's projected tokens per new lead exceed --tpl-stop (40k): projection = the last
-             loop's noted tokens + ORCH_LOOP_TOKENS (the main session's own share, not noted) divided by the leads that loop added;
+             loop's noted tokens + ORCH_LOOP_TOKENS (an orchestration estimate) divided by the leads that loop added; when no agent
+             usage was reported, token cost is unavailable and this particular stop test is skipped;
              or the token ceiling (backstop only) or max loops.
 """
 import argparse, glob, hashlib, json, math, os, random, re, subprocess, sys, time
@@ -115,7 +116,15 @@ PREJUDGE_PER_POST, JUDGE_PER_POST, GRADER_TOKENS = 135, 230, 45000
 PREJUDGE_CHUNK, JUDGE_CHUNK = 600, 150
 T0_KEEP_AFTER_RANK = 0.45      # tier-0 keep rate on the ranked top part (V1: 77 percent of 288 keeps in the top 30 percent of 1575)
 ORCH_LOOP_TOKENS = 40000       # the main session's own tokens per loop (not noted by state.py note; V1: 74k for one loop incl. inline grading)
-REDDIT_PAGE_BUDGET = 400       # O0: market-subreddit pages per loop, split over subreddits by the source register (V11: 10 subs x 40 pages)
+REDDIT_PAGE_BUDGET = 400       # Max market-subreddit pages per loop when this source has demonstrated qualified-lead yield.
+REDDIT_EXPLORATION_PAGES = 20  # Generic subs got zero judge keeps in 513 requests across eight saved pilot loops.
+REDDIT_PAGES_PER_LEAD = 80     # Expand only from independent-QA-accepted people in the source register.
+
+
+def reddit_page_budget(reg):
+    """Keep low-yield generic Reddit exploratory; scale up if it actually produces qualified people."""
+    leads = sum(max(0, int(e.get("leads") or 0)) for e in registry.market_subs(reg))
+    return min(REDDIT_PAGE_BUDGET, REDDIT_EXPLORATION_PAGES + REDDIT_PAGES_PER_LEAD * leads)
 
 
 def judge_tokens(shortlist):
@@ -302,9 +311,11 @@ def pick(a):
         if v["sec"] is None:   # whole market subreddits, matched to the universe locally
             # O0: subreddits and pages from the source register (Thompson sampling + 20 percent exploration; registry.allocate)
             reg, _ = registry.load_register(cfg.get("sources") or os.path.join(os.path.dirname(R), registry.SOURCES_DEFAULT))
-            pbs, explore_subs, samples = registry.allocate(reg, REDDIT_PAGE_BUDGET, f"{cfg.get('run_id') or cfg['started_iso']}-{n}")
+            page_budget = reddit_page_budget(reg)
+            pbs, explore_subs, samples = registry.allocate(reg, page_budget, f"{cfg.get('run_id') or cfg['started_iso']}-{n}")
             plan_sites[s] = {"family": v["family"], "pages": v["pages"], "subs": list(pbs), "pages_by_sub": pbs, "explore_subs": explore_subs,
-                             "allocation": registry.METHOD, "samples": samples, "tickers": [], "deep": [], "max_requests": 0}
+                             "allocation": registry.METHOD, "samples": samples, "page_budget": page_budget,
+                             "tickers": [], "deep": [], "max_requests": 0}
             continue
         weight = {"candidate": 1.0, "trial": 1.0, "active": 1.0 + min(1.0, st["yield"] * 5), "cooling": 0.3}[st["state"]]
         if boost_non_st and s != "stocktwits":
@@ -907,17 +918,18 @@ def status(a):
     non_st = fin.get("non_stocktwits_share") or 0.0
     ls = loops(R)
     source_yield = recent_source_yield(R, ls)
-    # V2 budget-aware stop: what would the next loop cost per new lead? Projection = the last loop's noted tokens plus the main
-    # session's own share (ORCH_LOOP_TOKENS, not noted) over the delivered leads that loop added.
+    # V2 budget-aware stop: use noted agent tokens plus an orchestration estimate, but never report a token cost from zero usage notes.
     by_loop = tokens_by_loop(R)
     found = fin.get("found_by") or {}
     per_loop = []
     for m in ls:
         t = by_loop.get(m, 0)
         new = int(found.get(f"loop_{m}", 0))
-        per_loop.append({"loop": m, "tokens_noted": t, "new_leads": new, "tokens_per_lead": round((t + ORCH_LOOP_TOKENS) / new) if new else None})
+        per_loop.append({"loop": m, "tokens_noted": t, "new_leads": new,
+                         "tokens_per_lead": round((t + ORCH_LOOP_TOKENS) / new) if t > 0 and new else None,
+                         "token_coverage": "partial_or_unverified" if t > 0 else "unavailable"})
     last = per_loop[-1] if per_loop else None
-    projected = last["tokens_per_lead"] if last else None          # None = the last loop added no lead (infinite cost per lead)
+    projected = last["tokens_per_lead"] if last else None
     tpl_stop = int(cfg.get("tpl_stop") or 40000)
     stop, why = False, ""
     if n >= cfg["target"] and sites_n >= 2 and non_st >= 0.2:
@@ -928,9 +940,10 @@ def status(a):
         stop, why = True, (f"source-yield checkpoint: {source_yield['new_people']} new independent-QA-accepted people across "
                            f"{source_yield['collector_reported_requests']} collector-reported requests in two loops; "
                            "pivot to a new permitted source or saved-author evidence before extending")
-    elif len(ls) >= 2 and (projected is None or projected > tpl_stop):
-        stop, why = True, (f"next loop projected at {projected} tokens per lead (> {tpl_stop}) after {len(ls)} loops" if projected is not None
-                           else f"loop {ls[-1]} added no lead after {len(ls)} loops (projected cost per lead unbounded)")
+    elif len(ls) >= 2 and last and last["new_leads"] == 0:
+        stop, why = True, f"loop {ls[-1]} added no lead after {len(ls)} loops (projected cost per lead unbounded)"
+    elif len(ls) >= 2 and projected is not None and projected > tpl_stop:
+        stop, why = True, f"next loop projected at {projected} noted-plus-estimated tokens per lead (> {tpl_stop}) after {len(ls)} loops"
     elif tok >= token_ceiling(cfg) - 4 * SUBAGENT_FIXED:
         stop, why = True, "token ceiling reached (backstop)"
     elif ls and ls[-1] >= cfg.get("max_loops", 5):
@@ -938,7 +951,8 @@ def status(a):
     out = {"loops": len(ls), "delivered": n, "model": cfg.get("model"), "effort": cfg.get("effort"),
            "sites": fin.get("sites"), "non_stocktwits_share": fin.get("non_stocktwits_share"), "needs_widening": fin.get("needs_widening"),
            "widening_why": fin.get("widening_why"), "companies_with_2plus": fin.get("companies_with_2plus"), "elapsed_s": round(elapsed), "time_budget_s": cfg["time_budget_s"],
-           "tokens_noted": tok, "per_loop": per_loop, "projected_tokens_per_lead": projected, "tpl_stop": tpl_stop, "token_ceiling": token_ceiling(cfg),
+           "tokens_noted": tok, "token_coverage": "partial_or_unverified" if tok > 0 else "unavailable",
+           "per_loop": per_loop, "projected_tokens_per_lead": projected, "tpl_stop": tpl_stop, "token_ceiling": token_ceiling(cfg),
            "source_yield_checkpoint": source_yield,
            "stop": stop, "why": why,
            "next": f"deliver.py --run {R}" if stop else f"state.py pick --run {R} (next loop)"}

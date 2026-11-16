@@ -1,6 +1,8 @@
 # microcap-leads plugin
 
-Version 0.14.17 packages the state-graph workflow for Claude Code and Codex. It targets 100 **independently model-QA-accepted new people**, subject to a 25-minute default run budget. A shorter result is reported as a shortfall. Human Good/Bad and Contact Yes/No are separate labels and must not be inferred from model QA.
+Version 0.14.18 packages the state-graph workflow for Claude Code and Codex. It targets 100 **independently model-QA-accepted new people**, subject to a 25-minute default run budget. A shorter result is reported as a shortfall. Human Good/Bad and Contact Yes/No are separate labels and must not be inferred from model QA.
+
+Generic market-subreddit scans begin with 20 exploratory archive pages per loop and expand only if they produce independently accepted leads. Company-community scans retain their separate budget. The source allocator honors its page cap, and run status reports token cost as unavailable when no agent token usage was recorded.
 
 ## Install
 
