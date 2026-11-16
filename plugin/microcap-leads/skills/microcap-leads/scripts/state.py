@@ -9,9 +9,9 @@ agents and reads these one-line outputs; code does every fact.
   pick     python state.py pick --run RUN
            Next loop's batch -> RUN/loop_<n>/plan.json: per site the companies to pull, pages, a request budget, and per collector
            family a deadline and a mode (agent or code).
-           Loop 1 (seed): the best unseen companies (about 20 percent exploring at random) on StockTwits, Reddit, iHub, Stockhouse and
-           TradingView; Bluesky is not used for seeds (V1: 960 posts, no holders). Sized so the loop costs about 300k tokens (see
-           prefilter's loop-1 ranker cap).
+           Loop 1 (seed): StockTwits scans one page across up to 250 unseen companies, then two more pages for up to 50 issuers
+           selected from current-run first-page cues; --no-stocktwits-scout restores the earlier three-page plan. Reddit, iHub,
+           Stockhouse and TradingView run concurrently. Bluesky is not used for seeds. The judge's StockTwits cap remains 150 posts.
            Loop 2+ with any judge keep (snowball, V3): every company that produced a lead (2+ leads first) gets deep pulls on every site
            that is not retired: StockTwits read back to the 90-day window, up to 25 pages in all per company (plan pages_by_ticker;
            streams whose cursor already reached the window are left out), iHub board pages, Stockhouse, TradingView, Bluesky, company
@@ -261,6 +261,7 @@ def pick(a):
     left = cfg["time_budget_s"] - elapsed
     done = loops(R)
     n = (done[-1] + 1) if done else 1
+    stocktwits_scout = bool(a.stocktwits_scout and n == 1)
     if done and not os.path.exists(os.path.join(R, f"loop_{done[-1]}", "stages", "state_update.json")):
         raise SystemExit(f"loop_{done[-1]} is not finished: run its judging, run_round.py finish and state.py update first")
     # O2: the EVENTS step (events.py scan) runs before loop 1, so loop 1 can search the companies with fresh SEC events first
@@ -312,6 +313,12 @@ def pick(a):
         if s == "stocktwits":
             st_left = max(0, ST_COLLECT_REQUESTS - cfg.get("st_requests_used", 0))
             k = min(k, int(min(st_left, 350) / v["pages"]))
+            if stocktwits_scout:
+                # Experimental two-pass scan: up to 250 issuers get one page,
+                # then up to 50 current-signal issuers get two more pages.
+                # The first 140-issuer pilot finished its entire StockTwits
+                # work in 116 s and left ample collection time unused.
+                k = min(250, int(collect_s * 0.6 / 0.65), max(0, st_left - 100))
         if st["state"] == "candidate" and v.get("trial_cap"):
             k = min(k, v["trial_cap"])
         if k <= 0:
@@ -363,6 +370,8 @@ def pick(a):
         if s == "stocktwits":
             deep_req = sum(pages_by.get(t, v["deep"]) for t in deep)
             mr = min(max(0, ST_COLLECT_REQUESTS - cfg.get("st_requests_used", 0)), deep_req + (len(tick) - len(deep)) * v["pages"] + 40)
+            if stocktwits_scout:
+                mr = min(st_left, 350, len(tick) + 2 * 50)
         if s == "company_subs":    # O0: company subreddits the register retired (name collisions, no keeps) are not read again
             reg, _ = registry.load_register(cfg.get("sources") or os.path.join(os.path.dirname(R), registry.SOURCES_DEFAULT))
             skip_subs = sorted(e["name"] for e in reg["sources"].values() if e["kind"] == "subsite" and e["site"] == "company_subs" and e["state"] == "retired")
@@ -406,6 +415,8 @@ def pick(a):
         fams[p["family"]].append(s)
     # V2: a family runs in code (no agent) when its deep-pull judgement adds little: the reddit family, unless a Reddit site is active
     fmode = {f: ("code" if f in CODE_FAMILIES and not any(sites[s]["state"] == "active" for s in ss) else "agent") for f, ss in fams.items()}
+    if stocktwits_scout and "stocktwits" in fmode:
+        fmode["stocktwits"] = "code"
     # cost discipline: each collector agent costs ~COLLECTOR_TOKENS; judging needs ~4 agents a loop
     agents_affordable = int(max(0, tok_left - 4 * (SUBAGENT_FIXED + 15000)) // (COLLECTOR_TOKENS + 12000))
     mode = "agents" if agents_affordable >= sum(1 for m in fmode.values() if m == "agent") else "code"
@@ -420,6 +431,7 @@ def pick(a):
     by_loop = tokens_by_loop(R)
     last_real = (by_loop.get(done[-1], 0) + ORCH_LOOP_TOKENS) if done and by_loop.get(done[-1]) else None
     plan = {"loop": n, "created": now, "collect_seconds": collect_s, "deadline": now + collect_s, "families": families, "sites": plan_sites,
+            "stocktwits_scout": stocktwits_scout,
             "mode": mode, "snowball_loop": snowball_loop, "boost_non_stocktwits": boost_non_st, "snowball_companies": [c["ticker"] for c in snow][:40],
             "lead_companies": [c["ticker"] for c in lead_cos], "token_estimate_max": est, "last_loop_real_tokens_plus_orch": last_real,
             "event_companies": sorted({t for p in plan_sites.values() for t in p.get("event_companies") or []}, key=lambda t: -ev_score(t)),
@@ -952,6 +964,10 @@ if __name__ == "__main__":
     p.add_argument("--probe", default="", help="O0: optional subreddit probe file whose subreddits seed the register as candidates")
     p.add_argument("--no-events", action="store_true", help="O2: skip the EVENTS step (SEC filings); loop 1 then picks companies as O0 did")
     p = sp.add_parser("pick"); p.add_argument("--run", required=True)
+    p.add_argument("--stocktwits-scout", dest="stocktwits_scout", action="store_true", default=True,
+                   help="first-loop breadth-first StockTwits collection (default)")
+    p.add_argument("--no-stocktwits-scout", dest="stocktwits_scout", action="store_false",
+                   help="use the earlier three-pages-per-issuer StockTwits plan")
     p = sp.add_parser("prefilter"); p.add_argument("--run", required=True); p.add_argument("--loop", type=int, default=0)
     # V3: the free ranker already cuts the shortlist to at most 420-700 posts, so the Haiku first pass is skipped by default and the
     # judge reads the ranked posts directly (V2: the first pass cost 297k of 794k tokens; the judge reading ~150 more posts costs ~100k)

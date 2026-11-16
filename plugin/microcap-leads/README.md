@@ -1,6 +1,6 @@
 # microcap-leads plugin
 
-Version 0.14.8 packages the state-graph workflow for Claude Code and Codex. It targets 100 **independently model-QA-accepted new people**, subject to a 25-minute default run budget. A shorter result is reported as a shortfall. Human Good/Bad and Contact Yes/No are separate labels and must not be inferred from model QA.
+Version 0.14.9 packages the state-graph workflow for Claude Code and Codex. It targets 100 **independently model-QA-accepted new people**, subject to a 25-minute default run budget. A shorter result is reported as a shortfall. Human Good/Bad and Contact Yes/No are separate labels and must not be inferred from model QA.
 
 ## Install
 
@@ -30,6 +30,10 @@ Each prefilter writes a lossless `person_packets.jsonl` shadow index of same-sit
 
 Stockhouse collection cools that venue for the loop after two blocked probes with no served page. The collector continues the other sites and records `venue_blocked`; a later loop already omits a venue with a high block rate. This prevents a challenged page from consuming the collection window through repeated requests.
 
+The first StockTwits loop now scans one public page for up to 250 eligible issuers, then reads two deeper pages for up to 50 issuers chosen from those first-page posts. This uses current-run data only and consumes at most 350 of the run's 600 StockTwits collection requests. The original three-pages-per-issuer plan is available with `state.py pick --no-stocktwits-scout`. In a fresh 245-issuer pilot, StockTwits finished in 163.5 seconds with 322 requests; six people passed independent QA, including three from issuers beyond position 100 in the plan. A separate fresh 140-issuer pilot accepted four people, all within the first 100. These are different universe slices, not a matched yield comparison; human contact value is unreviewed.
+
+Arctic Shift HTTP 422 responses now retry the identical public request within the existing retry count and deadline. In a pilot before this fix, 18 of 77 broad-Reddit requests returned 422 and were incorrectly treated as empty pages. Repeating one affected query returned a normal page. The fix has a regression test; its effect on accepted Reddit people has not yet been measured.
+
 An experimental `autocollect.py --reddit-scout` mode for a history-free first run spends about 90 seconds sampling the existing market-subreddit plan, then scouts checked company communities for seven issuers selected from distinct authors' current-run StockTwits posts. It resumes the market scan with any remaining time. This changes source order only; it does not qualify a post, hard-delete any candidate, or use prior person labels. The scout selection and request counts are logged in each loop. It is off by default: the first fresh-slice pivot yielded one independently QA-accepted Reddit person, while a second fresh-slice trial collected 94 community posts but yielded no judge keep from them. That is insufficient evidence to replace the normal source order.
 
-This release passed synthetic stage, scheduler, and delivery-history tests. It has **not** had a matched live run proving its 100-person yield, speed, or human contact quality. The last completed run used an earlier build; its human contact labels remain pending.
+This release passed focused collector and qualification checks. It has **not** had a matched live run proving its 100-person yield, end-to-end speed, or human contact quality. The last official run used an earlier build; its human contact labels remain pending.

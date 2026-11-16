@@ -220,12 +220,21 @@ def get_json(url, ua, retries=3, stats=None, sleep429=20):
                 stats["requests"] = stats.get("requests", 0) + 1
                 budget.bump(stats, f"http_{e.code}")
                 stats["last_http_error"] = e.code
+            e.close()
             if e.code == 429:
                 n429 += 1
                 if is_as:
                     as_feedback(False, stats)        # I3: every process slows down together
                 if not budget.backoff_429(stats, n429):
                     return None
+            elif e.code == 422 and is_as:
+                # Arctic Shift sometimes returns 422 for an otherwise valid
+                # query and serves the same request on retry. Treating it as
+                # an empty page falsely marks a subreddit stream complete.
+                # Retry the identical public query; the normal retry count
+                # and venue deadline still apply.
+                budget.bump(stats, "as_422_retries")
+                nap(2, stats)
             elif e.code in (403, 404, 422):
                 if stats is not None and e.code == 403:
                     stats["blocked"] = stats.get("blocked", 0) + 1
