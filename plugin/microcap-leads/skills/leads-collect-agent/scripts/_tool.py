@@ -310,6 +310,7 @@ def pull_company_subs(ctx, r, pages, from_start):
     if full and done.get(t):
         ctx.mark(t, 0, False, "ticker subreddits already read over the window in this run"); return
     checked, found = ctx.cursors.setdefault("checked", {}), ctx.cursors.setdefault("found", {})
+    depth_state = ctx.cursors.setdefault("depth", {})
     # H1: subreddit lists and collision checks resolved by earlier runs (or by this run's background snowball) come from the
     # source register, so they cost no request; new results go back into it
     reg_path = (jload(os.path.join(ctx.run, "run.json"), {}) or {}).get("sources")
@@ -323,18 +324,25 @@ def pull_company_subs(ctx, r, pages, from_start):
                 checked.setdefault(k, v)
         except Exception:
             reg_path = None
+    failed_checks_before = len((ctx.stats.get("subs_check_failed") or {}).get(t) or [])
+    failed_discovery_before = len(ctx.stats.get("subs_discovery_incomplete") or [])
     collect.company_subs([r], ctx.line_writer(), ctx.days, ctx.stats, pages, skip=ctx.site_plan.get("skip_subs") or (),   # O0: retired in the register
-                         checked=checked, full=full, found=found)
+                         checked=checked, full=full, found=found, depth_state=depth_state if full else None)
     if reg_path:
         try:
             registry.merge_sub_cache(reg_path, {t: found[t]} if t in found else {}, {k: v for k, v in checked.items() if v.get("ticker") == t})
         except Exception:
             pass
-    if full:
+    read_subs = (ctx.stats.get("subs_read") or {}).get(t) or []
+    incomplete = (len((ctx.stats.get("subs_check_failed") or {}).get(t) or []) > failed_checks_before
+                  or len(ctx.stats.get("subs_discovery_incomplete") or []) > failed_discovery_before
+                  or any(not (depth_state.get(sub) or {}).get("complete") for sub in read_subs))
+    if full and not incomplete:
         done[t] = collect.now_iso()
         ctx.stats.setdefault("snowball_full_done", []).append(t)
-    subs = (ctx.stats.get("subs_read") or {}).get(t) or []
-    ctx.mark(t, collect.FULL_COMMENT_PAGES if full else pages, None, None if subs else ("no company subreddit" if not (ctx.stats.get("subs") or {}).get(t) else "only name-collision subreddits"))
+    note = "company subreddit read incomplete; resume next pull" if full and incomplete else (
+        None if read_subs else ("no company subreddit" if not (ctx.stats.get("subs") or {}).get(t) else "only name-collision subreddits"))
+    ctx.mark(t, collect.FULL_COMMENT_PAGES if full else pages, incomplete if full else None, note)
 
 
 def pull_reddit_subs(ctx, subs, pages_per_sub, from_start):

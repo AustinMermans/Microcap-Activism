@@ -358,6 +358,10 @@ def _reddit_sub_pages(sub, npages, before, sub_end, after, by_name, by_ticker, o
                 break
             url = f"https://arctic-shift.photon-reddit.com/api/comments/search?subreddit={sub}&after={after}&limit=100&sort=desc" + (f"&before={before}" if before else "")
             d = get_json(url, UA_SCRIPT, stats=stats, sleep429=20)
+            if d is None:
+                stats.setdefault("subs_fetch_failed", []).append({"sub": sub, "kind": "comment", "before": before,
+                                                                  "error": stats.get("last_http_error")})
+                break
             data = (d or {}).get("data") or []
             if not data:
                 break
@@ -531,7 +535,7 @@ def discover_subs(r, stats):
 FULL_COMMENT_PAGES, FULL_POST_PAGES = 60, 20     # G1 snowball: up to 6,000 comments and 2,000 posts per subreddit (the window ends it first)
 
 
-def company_subs(rows, out, days, stats, pages, skip=None, checked=None, full=False, found=None):
+def company_subs(rows, out, days, stats, pages, skip=None, checked=None, full=False, found=None, depth_state=None):
     """Company subreddits (r/<TICKER>, r/<TICKER>stock, r/<Name>) found through Arctic Shift, read back to the window start.
     O0: subreddits in skip (retired in the source register, e.g. name collisions) are not read; per-sub requests and posts in
     stats per_sub_stats for the register.
@@ -585,7 +589,7 @@ def company_subs(rows, out, days, stats, pages, skip=None, checked=None, full=Fa
             try:
                 if full:      # I1: the depth recipe (all posts; every comment, or keyword searches + hot thread trees when large)
                     import reddit_depth
-                    ds = reddit_depth.new_state()
+                    ds = depth_state.setdefault(sub, reddit_depth.new_state()) if depth_state is not None else reddit_depth.new_state()
                     try:
                         reddit_depth.read_sub(sub, after_ts, ds, stats, AS_SPACING,
                                               lambda kind, c, sub=sub: _reddit_rec(kind, c, r, f"sub:{sub}", stats, out, seen))
@@ -605,6 +609,10 @@ def _company_sub_pages(sub, pages, after, r, stats, out, seen, post_pages=None):
                 before = None
                 for _ in range(npages):
                     d = get_json(f"{AS}/{ep}/search?subreddit={sub}&after={after}&limit=100&sort=desc" + (f"&before={before}" if before else ""), UA_SCRIPT, stats=stats, sleep429=20, retries=3)
+                    if d is None:
+                        stats.setdefault("subs_fetch_failed", []).append({"sub": sub, "kind": kind, "before": before,
+                                                                          "error": stats.get("last_http_error")})
+                        break
                     data = (d or {}).get("data") or []
                     for c in data:
                         _reddit_rec(kind, c, r, f"sub:{sub}", stats, out, seen)
