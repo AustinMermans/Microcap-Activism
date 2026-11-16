@@ -286,14 +286,15 @@ def read_company(c, r, st, stats, a, reg_path, found, checked, out, save, mode="
         if mode == "rest" and ss["status"] not in ("first_pass", None):
             continue
         ck = checked.get(sub.lower())
-        if ck is None:
+        if ck is None or (ck.get("ok") and int(ck.get("v") or 1) < collect.COLLISION_CHECK_VERSION):
             ok, hits, read = collect.collision_check(sub, r, stats)
             if ok is None:
                 ss["check_error"] = stats.get("last_http_error") or "network/5xx/429"
                 ss["status"] = "check_failed_twice" if ss["status"] == "check_failed" else "check_failed"
                 stalled = stalled or ss["status"] == "check_failed"
                 continue
-            ck = checked[sub.lower()] = {"ok": ok, "hits": hits, "read": read, "ticker": t, "sub": sub}
+            ck = checked[sub.lower()] = {"ok": ok, "hits": hits, "read": read, "ticker": t, "sub": sub,
+                                         "v": collect.COLLISION_CHECK_VERSION}
             registry.merge_sub_cache(reg_path, None, {sub.lower(): ck})
             ss["check_reused"] = False
         elif ss["check_reused"] is None:

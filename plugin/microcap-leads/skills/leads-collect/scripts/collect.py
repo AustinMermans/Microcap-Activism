@@ -412,6 +412,8 @@ def _reddit_rec(kind, c, r, search, stats, out, seen):
 
 LEGAL = re.compile(r"\b(inc|incorporated|corp|corporation|co|company|ltd|limited|plc|llc|l\.?p|n\.?v|s\.?a|class [a-z]|common stock)\b\.?", re.I)
 STOCK_CONTEXT = re.compile(r"\b(stock|stocks|shares?|shareholders?|investors?|ticker|earnings|offering|dilution|reverse split|ceo|board|nasdaq|nyse|otc|market cap|sec filing)\b", re.I)
+FINANCE_CONTEXT = re.compile(r"\b(stock|stocks|shares?|shareholders?|investors?|ticker|earnings|offering|dilution|reverse split|ceo|nasdaq|nyse|otc|market cap|sec filing)\b", re.I)
+COLLISION_CHECK_VERSION = 2  # Bare ticker mentions in sibling subs now require finance context.
 AS_SPACING = 1.5      # G1: Arctic Shift wants 1-4 s between requests; 429 backs off (budget.backoff_429). I3: as_pace holds the spacing
 
 
@@ -430,7 +432,13 @@ def mentions_company(text, r, sub):
     if re.search(r"\$" + re.escape(t) + r"\b", text, re.I):
         return True
     if t not in COMMON and len(t) >= 2 and re.search(r"(?<![A-Za-z0-9$])" + re.escape(t) + r"(?![A-Za-z0-9])", text):
-        return True
+        # A capitalized place or name can collide with a ticker in a sibling
+        # subreddit (e.g. MAIA in r/Maia_City). An exact ticker/stock sub is
+        # strong context; other subreddits need a finance word nearby.
+        sub_l = (sub or "").lower()
+        direct = sub_l in (t.lower(), t.lower() + "stock", t.lower() + "stocks")
+        if direct or FINANCE_CONTEXT.search(text):
+            return True
     fn = full_name(r["name"])
     if len(fn) >= 4 and re.search(r"(?<![A-Za-z0-9])" + re.escape(fn) + r"(?![A-Za-z0-9])", text, re.I):
         same_as_sub = re.sub(r"[^a-z0-9]", "", fn.lower()) == re.sub(r"[^a-z0-9]", "", (sub or "").lower())
@@ -553,12 +561,13 @@ def company_subs(rows, out, days, stats, pages, skip=None, checked=None, full=Fa
         seen = set()
         for sub in [x for x in subs if x.lower() not in skip]:
             ck = checked.get(sub.lower())
-            if ck is None:
+            if ck is None or (ck.get("ok") and int(ck.get("v") or 1) < COLLISION_CHECK_VERSION):
                 ok, hits, read = collision_check(sub, r, stats)
                 if ok is None:
                     stats.setdefault("subs_check_failed", {}).setdefault(t, []).append(sub)
                     continue
-                ck = checked[sub.lower()] = {"ok": ok, "hits": hits, "read": read, "ticker": t, "sub": sub}
+                ck = checked[sub.lower()] = {"ok": ok, "hits": hits, "read": read, "ticker": t, "sub": sub,
+                                             "v": COLLISION_CHECK_VERSION}
             elif ck.get("cached") and ck["ok"]:      # H1: accepted by an earlier run (source register), no check request
                 ru = stats.setdefault("subs_reused_from_register", {}).setdefault(t, [])
                 if sub not in ru:

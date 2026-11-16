@@ -296,6 +296,7 @@ def locked(path, timeout=30, stale=60):
 DISCOVERY_TTL_DAYS = 30     # H1: a company's subreddit list found by Arctic Shift's subreddit search is reused for 30 days
 DISCOVERY_VERSION = 2       # I1: lists found before sibling-subreddit discovery (no "v") are not reused
 CHECK_TTL_DAYS = 60         # H1: an accepted collision check is reused for 60 days (a rejected subreddit stays retired)
+COLLISION_CHECK_VERSION = 2  # Match collect.py: changed bare-ticker collision evidence.
 
 
 def _age_days(iso):
@@ -317,9 +318,9 @@ def sub_cache(reg):
             continue
         ck = e.get("check") or {}
         if e.get("state") == "retired":
-            checked[e["name"].lower()] = {"ok": False, "hits": ck.get("hits", 0), "read": ck.get("read", 0), "ticker": ck.get("ticker"), "sub": e["name"], "cached": True}
-        elif ck.get("ok") and _age_days(ck.get("at") or "") <= CHECK_TTL_DAYS:
-            checked[e["name"].lower()] = {"ok": True, "hits": ck.get("hits", 0), "read": ck.get("read", 0), "ticker": ck.get("ticker"), "sub": e["name"], "cached": True}
+            checked[e["name"].lower()] = {"ok": False, "hits": ck.get("hits", 0), "read": ck.get("read", 0), "ticker": ck.get("ticker"), "sub": e["name"], "cached": True, "v": ck.get("v", 1)}
+        elif ck.get("ok") and _age_days(ck.get("at") or "") <= CHECK_TTL_DAYS and int(ck.get("v") or 1) >= COLLISION_CHECK_VERSION:
+            checked[e["name"].lower()] = {"ok": True, "hits": ck.get("hits", 0), "read": ck.get("read", 0), "ticker": ck.get("ticker"), "sub": e["name"], "cached": True, "v": ck.get("v")}
     return found, checked
 
 
@@ -342,9 +343,9 @@ def merge_sub_cache(path, found=None, checked=None):
             k, _ = add_source(reg, "company_subs", ck.get("sub") or sl, "pivot")
             e = reg["sources"][k]
             old = e.get("check") or {}
-            if old.get("ok") == ck["ok"] and _age_days(old.get("at") or "") <= CHECK_TTL_DAYS:
+            if old.get("ok") == ck["ok"] and _age_days(old.get("at") or "") <= CHECK_TTL_DAYS and int(old.get("v") or 1) >= COLLISION_CHECK_VERSION:
                 continue
-            e["check"] = {"ok": bool(ck["ok"]), "hits": ck.get("hits", 0), "read": ck.get("read", 0), "ticker": ck.get("ticker"), "at": now_iso()}
+            e["check"] = {"ok": bool(ck["ok"]), "hits": ck.get("hits", 0), "read": ck.get("read", 0), "ticker": ck.get("ticker"), "at": now_iso(), "v": COLLISION_CHECK_VERSION}
             if not ck["ok"] and e["state"] != "retired":
                 e["state"] = "retired"
                 e["retired_why"] = f"name collision: {ck.get('hits', 0)} of {ck.get('read', 0)} newest posts/comments mention {ck.get('ticker')} or its full name (< 2)"

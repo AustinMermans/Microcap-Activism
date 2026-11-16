@@ -29,7 +29,7 @@ class SchedulerTest(unittest.TestCase):
         args = SimpleNamespace(first_pass_requests=40, company_first_pass_requests=0,
                                spacing=1.5, full_max=2000, max_trees=12, no_ticker_search=True)
         found = {"TEST": ["TEST", "TEST_stock"]}
-        checked = {s.lower(): {"ok": True} for s in found["TEST"]}
+        checked = {s.lower(): {"ok": True, "v": snowball.collect.COLLISION_CHECK_VERSION} for s in found["TEST"]}
         with patch.object(snowball.reddit_depth, "read_sub", read_sub):
             snowball.read_company(company, row, state, stats, args, "unused", found, checked, io.StringIO(), lambda: None)
         self.assertEqual(calls, [("TEST", 40), ("TEST_stock", 40)])
@@ -52,7 +52,7 @@ class SchedulerTest(unittest.TestCase):
         args = SimpleNamespace(first_pass_requests=40, company_first_pass_requests=24,
                                spacing=1.5, full_max=2000, max_trees=12, no_ticker_search=True)
         found = {"TEST": ["TEST", "TEST_stock"]}
-        checked = {s.lower(): {"ok": True} for s in found["TEST"]}
+        checked = {s.lower(): {"ok": True, "v": snowball.collect.COLLISION_CHECK_VERSION} for s in found["TEST"]}
         with patch.object(snowball.reddit_depth, "read_sub", read_sub):
             snowball.read_company(company, row, state, stats, args, "unused", found, checked, io.StringIO(), lambda: None)
             self.assertEqual(calls, [("TEST", 24)])
