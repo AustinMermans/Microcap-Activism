@@ -1,6 +1,6 @@
 # microcap-leads plugin
 
-Version 0.14.16 packages the state-graph workflow for Claude Code and Codex. It targets 100 **independently model-QA-accepted new people**, subject to a 25-minute default run budget. A shorter result is reported as a shortfall. Human Good/Bad and Contact Yes/No are separate labels and must not be inferred from model QA.
+Version 0.14.17 packages the state-graph workflow for Claude Code and Codex. It targets 100 **independently model-QA-accepted new people**, subject to a 25-minute default run budget. A shorter result is reported as a shortfall. Human Good/Bad and Contact Yes/No are separate labels and must not be inferred from model QA.
 
 ## Install
 

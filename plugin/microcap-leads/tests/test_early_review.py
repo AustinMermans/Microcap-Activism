@@ -51,6 +51,7 @@ class EarlyReviewTest(unittest.TestCase):
                 early_review.reconcile(SimpleNamespace(run=str(run), loop=1, chunk_size=150))
             summary = json.loads((preview / "reconcile.json").read_text(encoding="utf-8"))
             self.assertEqual((summary["final_posts"], summary["reused"], summary["remaining_to_judge"]), (3, 1, 2))
+            self.assertEqual(summary["remaining_chunk_sizes"], [2])
             self.assertTrue(summary["final_post_ids_preserved"])
             self.assertEqual(len(list(chunks.glob("chunk_*.json"))), 2)
             reused_verdict = json.loads((chunks / "verdict_1.json").read_text(encoding="utf-8"))

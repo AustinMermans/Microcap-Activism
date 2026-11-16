@@ -196,7 +196,8 @@ def reconcile(args):
     remaining = preview / "final_remaining.jsonl"
     write_jsonl(remaining, fresh)
     if fresh:
-        judge_chunks.split(SimpleNamespace(inp=str(remaining), outdir=str(chunks), size=args.chunk_size, trim=0))
+        judge_chunks.split(SimpleNamespace(inp=str(remaining), outdir=str(chunks),
+                                          size=search.even_size(len(fresh), args.chunk_size), trim=0))
     if reused:
         number = len(list(chunks.glob("chunk_*.json")))
         (chunks / f"chunk_{number}.json").write_text(json.dumps([
@@ -205,8 +206,12 @@ def reconcile(args):
         write_jsonl(chunks / f"chunk_{number}_full.jsonl", reused)
         (chunks / f"verdict_{number}.json").write_text(json.dumps({"n": len(reused), "keeps": [
             {**item, "i": i} for i, item in reused_keeps], "by": "early_review_exact_reuse"}, ensure_ascii=False), encoding="utf-8")
+    remaining_sizes = [len(jsonl(chunks / f"{file.stem}_full.jsonl")) for file in sorted(chunks.glob("chunk_*.json"))
+                       if re.fullmatch(r"chunk_\d+\.json", file.name)
+                       and not (chunks / f"verdict_{file.stem.removeprefix('chunk_')}.json").exists()]
     summary = {"final_posts": len(final), "reused": len(reused), "reused_keeps": len(reused_keeps),
                "remaining_to_judge": len(fresh), "preview_extra": len(decisions) - len(reused),
+               "remaining_chunk_sizes": remaining_sizes,
                "final_post_ids_preserved": len(final) == len(reused) + len(fresh),
                "normal_gates_and_qa_required": True}
     (preview / "reconcile.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
