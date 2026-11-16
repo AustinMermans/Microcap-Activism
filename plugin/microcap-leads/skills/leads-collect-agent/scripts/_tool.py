@@ -296,9 +296,14 @@ def pull_board_once(ctx, r, fn, note_empty):
     done = ctx.cursors.setdefault("done", {})
     if done.get(t):
         ctx.mark(t, 0, False, "already read (no deeper pages without login)"); return
+    terminal = ("ok", "http_400", "http_404", "http_410")
+    before = {key: ctx.stats.get(key, 0) for key in terminal}
     fn([r], ctx.write, ctx.cutoff, 1, ctx.stats)
-    done[t] = collect.now_iso()
-    ctx.mark(t, 1, False, None if ctx.tick(t)["fetched"] else note_empty)
+    served_or_absent = any(ctx.stats.get(key, 0) > before[key] for key in terminal)
+    if served_or_absent:
+        done[t] = collect.now_iso()
+    ctx.mark(t, 1, not served_or_absent,
+             (None if ctx.tick(t)["fetched"] else note_empty) if served_or_absent else "board page not served; retry later")
 
 
 def pull_company_subs(ctx, r, pages, from_start):

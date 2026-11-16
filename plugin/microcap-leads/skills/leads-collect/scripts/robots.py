@@ -5,14 +5,14 @@ I3: enforced for the older venues too, as in O6/E3: collect.get_json (StockTwits
 TradingView, Bluesky) call check() in every collection process (collector tools, autocollect, batch search, the background snowball
 and sweep); TEAM_EXCEPTIONS stays limited to the StockTwits API's public symbol streams and single messages.
 
-Before the first automated fetch of a host, its /robots.txt is read (once per run: in-process cache plus RUN/robots_cache.json, valid
-24 h) and a URL is fetched only when BOTH the group for our product token ("microcap-leads", the token in every User-Agent this plugin
+Before the first automated fetch of a host, its /robots.txt is read (in-process cache plus RUN/robots_cache.json, valid
+24 h for a served policy and 60 s for an unreachable policy) and a URL is fetched only when BOTH the group for our product token ("microcap-leads", the token in every User-Agent this plugin
 sends) and the '*' group allow it. Matching follows RFC 9309 (Google's syntax): '*' matches any run of characters, a trailing '$' anchors
 the end, the longest matching rule wins and Allow wins a tie; an empty Disallow allows everything. The path tested is path + '?query'.
   robots.txt 2xx            parsed
   404 / 410 (and other 4xx) no rules: everything allowed (RFC 9309)
   401 / 403                 treated as "disallow all" (we never work around access controls)
-  5xx / unreachable         treated as "disallow all" (RFC 9309 'unreachable'), retried in the next run
+  5xx / unreachable         treated as "disallow all" (RFC 9309 'unreachable'), robots.txt retried after 60 s
 The check is enforced only in collection processes (collector tools, analyst tools, batch search: robots.enforce(run_dir)); the hard gates'
 re-fetch of an already collected post is verification and keeps its own code (gates are never changed).
 
@@ -31,10 +31,16 @@ TOKEN = "microcap-leads"
 UA = "script:microcap-leads:v0.4 (research; contact: amermans@ucsd.edu)"
 CURL = shutil.which("curl") or shutil.which("curl.exe")
 TTL = 24 * 3600
+UNREACHABLE_TTL = 60  # Fail closed, but retry a transient robots fetch within the same run.
 ENFORCE = False
 _cache: dict = {}
 _cache_path = None
 _lock = threading.Lock()
+
+
+def _fresh(entry):
+    ttl = UNREACHABLE_TTL if entry.get("robots") == "unreachable" else TTL
+    return time.time() - float(entry.get("at", 0)) < ttl
 
 
 def enforce(run_dir=None):
@@ -46,7 +52,7 @@ def enforce(run_dir=None):
         try:
             disk = json.load(open(_cache_path, encoding="utf-8"))
             for k, v in disk.items():
-                if time.time() - float(v.get("at", 0)) < TTL:
+                if _fresh(v):
                     _cache.setdefault(k, v)
         except Exception:
             pass
@@ -158,7 +164,7 @@ def _fetch_robots(base):
 def _entry(base):
     with _lock:
         e = _cache.get(base)
-        if e and time.time() - float(e.get("at", 0)) < TTL:
+        if e and _fresh(e):
             return e
     kind, text = _fetch_robots(base)
     e = {"at": time.time(), "robots": kind, "groups": parse(text) if kind == "found" else []}
