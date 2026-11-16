@@ -21,6 +21,15 @@ class CompanySubCollisionTest(unittest.TestCase):
         self.assertTrue(collect.mentions_company("MAIA Biotechnology announced results.", row, "Maia_City"))
         self.assertTrue(collect.mentions_company("MAIA holders are discussing the vote.", row, "MAIA"))
 
+    def test_exact_ticker_subreddit_can_be_a_profession(self):
+        row = {"ticker": "CISO", "name": "CISO Global Inc."}
+        self.assertFalse(collect.mentions_company("The CISO role reports to the CEO.", row, "ciso"))
+        self.assertFalse(collect.mentions_company("CISO certification paths", row, "ciso"))
+        self.assertFalse(collect.mentions_company("The CISO shares experience with the team.", row, "ciso"))
+        self.assertTrue(collect.mentions_company("$CISO shareholders voted no.", row, "ciso"))
+        self.assertTrue(collect.mentions_company("CISO shares fell after earnings.", row, "ciso"))
+        self.assertTrue(collect.mentions_company("CISO Global announced results.", row, "ciso"))
+
     def test_old_accepted_cache_rechecks_and_new_rejection_persists(self):
         with tempfile.TemporaryDirectory() as td:
             path = str(Path(td) / "sources.json")

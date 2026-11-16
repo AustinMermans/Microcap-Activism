@@ -416,8 +416,8 @@ def _reddit_rec(kind, c, r, search, stats, out, seen):
 
 LEGAL = re.compile(r"\b(inc|incorporated|corp|corporation|co|company|ltd|limited|plc|llc|l\.?p|n\.?v|s\.?a|class [a-z]|common stock)\b\.?", re.I)
 STOCK_CONTEXT = re.compile(r"\b(stock|stocks|shares?|shareholders?|investors?|ticker|earnings|offering|dilution|reverse split|ceo|board|nasdaq|nyse|otc|market cap|sec filing)\b", re.I)
-FINANCE_CONTEXT = re.compile(r"\b(stock|stocks|shares?|shareholders?|investors?|ticker|earnings|offering|dilution|reverse split|ceo|nasdaq|nyse|otc|market cap|sec filing)\b", re.I)
-COLLISION_CHECK_VERSION = 2  # Bare ticker mentions in sibling subs now require finance context.
+FINANCE_CONTEXT = re.compile(r"\b(stock|stocks|shareholders?|holders?|investors?|ticker|earnings|offering|dilution|reverse split|nasdaq|nyse|otc|market cap|sec filing)\b", re.I)
+COLLISION_CHECK_VERSION = 3  # Bare ticker mentions require finance context, including in an exact-name subreddit.
 AS_SPACING = 1.5      # G1: Arctic Shift wants 1-4 s between requests; 429 backs off (budget.backoff_429). I3: as_pace holds the spacing
 
 
@@ -436,12 +436,10 @@ def mentions_company(text, r, sub):
     if re.search(r"\$" + re.escape(t) + r"\b", text, re.I):
         return True
     if t not in COMMON and len(t) >= 2 and re.search(r"(?<![A-Za-z0-9$])" + re.escape(t) + r"(?![A-Za-z0-9])", text):
-        # A capitalized place or name can collide with a ticker in a sibling
-        # subreddit (e.g. MAIA in r/Maia_City). An exact ticker/stock sub is
-        # strong context; other subreddits need a finance word nearby.
-        sub_l = (sub or "").lower()
-        direct = sub_l in (t.lower(), t.lower() + "stock", t.lower() + "stocks")
-        if direct or FINANCE_CONTEXT.search(text):
+        # A capitalized place, role, or acronym can collide with a ticker even
+        # in an exact-name subreddit (e.g. CISO in r/ciso). Cashtags and full
+        # company names are handled separately above/below.
+        if FINANCE_CONTEXT.search(text):
             return True
     fn = full_name(r["name"])
     if len(fn) >= 4 and re.search(r"(?<![A-Za-z0-9])" + re.escape(fn) + r"(?![A-Za-z0-9])", text, re.I):

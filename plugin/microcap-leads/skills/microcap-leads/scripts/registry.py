@@ -296,7 +296,7 @@ def locked(path, timeout=30, stale=60):
 DISCOVERY_TTL_DAYS = 30     # H1: a company's subreddit list found by Arctic Shift's subreddit search is reused for 30 days
 DISCOVERY_VERSION = 2       # I1: lists found before sibling-subreddit discovery (no "v") are not reused
 CHECK_TTL_DAYS = 60         # H1: an accepted collision check is reused for 60 days (a rejected subreddit stays retired)
-COLLISION_CHECK_VERSION = 2  # Match collect.py: changed bare-ticker collision evidence.
+COLLISION_CHECK_VERSION = 3  # Match collect.py: exact-name subreddits also need finance evidence.
 
 
 def _age_days(iso):
