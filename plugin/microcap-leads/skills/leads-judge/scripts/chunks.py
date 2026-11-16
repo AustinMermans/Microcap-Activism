@@ -18,12 +18,14 @@ FIELDS = ("quote", "owner_evidence", "strength", "sincerity", "tier", "companies
 
 def split(a):
     os.makedirs(a.outdir, exist_ok=True)
-    rows = [json.loads(l) for l in open(a.inp, encoding="utf-8")]
+    with open(a.inp, encoding="utf-8") as source:
+        rows = [json.loads(l) for l in source]
     for k in range(0, len(rows), a.size):
         part = rows[k:k + a.size]
         n = k // a.size
-        json.dump([{"i": i, "ticker": r["ticker_hint"], "company": r.get("name_hint"), "text": r["text"][:a.trim] if a.trim > 0 else r["text"]} for i, r in enumerate(part)],
-                  open(os.path.join(a.outdir, f"chunk_{n}.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        with open(os.path.join(a.outdir, f"chunk_{n}.json"), "w", encoding="utf-8") as chunk_file:
+            json.dump([{"i": i, "ticker": r["ticker_hint"], "company": r.get("name_hint"), "text": r["text"][:a.trim] if a.trim > 0 else r["text"]} for i, r in enumerate(part)],
+                      chunk_file, ensure_ascii=False)
         with open(os.path.join(a.outdir, f"chunk_{n}_full.jsonl"), "w", encoding="utf-8") as f:
             for r in part:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")

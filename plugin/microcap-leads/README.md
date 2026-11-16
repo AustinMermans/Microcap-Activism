@@ -1,6 +1,6 @@
 # microcap-leads plugin
 
-Version 0.14.15 packages the state-graph workflow for Claude Code and Codex. It targets 100 **independently model-QA-accepted new people**, subject to a 25-minute default run budget. A shorter result is reported as a shortfall. Human Good/Bad and Contact Yes/No are separate labels and must not be inferred from model QA.
+Version 0.14.16 packages the state-graph workflow for Claude Code and Codex. It targets 100 **independently model-QA-accepted new people**, subject to a 25-minute default run budget. A shorter result is reported as a shortfall. Human Good/Bad and Contact Yes/No are separate labels and must not be inferred from model QA.
 
 ## Install
 
@@ -25,6 +25,8 @@ The repo catalog is `.agents/plugins/marketplace.json`; the portable package is 
 Start in a writable work directory and invoke the `microcap-leads` skill (Claude: `/microcap-leads:microcap-leads`; Codex: select the installed skill). Use Python 3.11+, `curl`, network access, and `python -m pip install -r <plugin>/requirements.txt`. The skill creates `microcap-leads-run/`, `microcap-leads-history.jsonl`, and `microcap-leads-sources.json` in the current directory. Keep these files between runs for novelty and source-yield learning. The run writes `leads.json`, `run_report.json`, `run_metrics.json`, and `run_metrics.md` among its outputs.
 
 The workflow uses delegated reviewers for collection, judging, and independent QA. Use models available in the host; log their actual names, effort, tokens, and seconds. The original calibration used Claude Haiku and Opus, so another model mix needs its own quality validation. If independent QA cannot be run, do not deliver leads or count the run as complete.
+
+When collection and judging can overlap, the main skill now starts a bounded early judge preview about three minutes into a loop. `early_review.py prepare` snapshots complete collector lines, applies the ordinary free screen, and selects at most 75 ranked and 75 other-source posts. After collection, the normal full shortlist remains authoritative; `early_review.py reconcile` reuses an early verdict only for an exact unchanged source post and sends every other final post to the judge. The final grader, live gates and independent QA are unchanged. A saved-pilot replay reused 794 of 860 early reads across seven loops, with 66 extra reads; the two-loop integration replay preserved all 15 original judge keeps. Live wall-time and token savings, and the 100-person target, remain unproven. `run_metrics.json` reports the extra preview reads separately.
 
 Optional X search is experimental and off by default. With an approved X developer app, set `X_BEARER_TOKEN` locally and approve a total API spend. After `state.py pick`, `skills/leads-collect/scripts/x_search.py` can write `LOOP/cand_x.jsonl` from that loop's screened issuer plan and universe with an explicit `--max-usd` search cap; `--execute` is required for any API request. `run_round.py finish --x-lookup-max-usd LOOKUP_CAP` provides a separate cap for original Post-ID re-fetches. The two caps must fit the approved total. With no token or lookup cap, X candidates fail closed at the live gate. No live X yield or contact-quality gain has been measured; the public-source workflow remains the default.
 

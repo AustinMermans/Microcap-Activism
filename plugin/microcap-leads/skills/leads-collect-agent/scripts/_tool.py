@@ -143,6 +143,10 @@ class Ctx:
         self.seen.add(key)
         self.fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
         self.stats["written"] = self.stats.get("written", 0) + 1
+        # Let a read-only early-review snapshot see complete batches while
+        # this collector continues. Each venue still owns its output file.
+        if self.stats["written"] % 30 == 0:
+            self.fh.flush()
         p["new"] += 1
         if signal(rec.get("text")):
             p["sig"] += 1

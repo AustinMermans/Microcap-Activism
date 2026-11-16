@@ -162,6 +162,27 @@ def standard_funnel(run):
     }
 
 
+def early_review_counts(run):
+    prepared = []
+    reconciled = []
+    for loop in loop_dirs(run):
+        summary = read_json(loop / "early_review" / "summary.json")
+        if isinstance(summary, dict):
+            prepared.append((loop, summary))
+            merged = read_json(loop / "early_review" / "reconcile.json")
+            if isinstance(merged, dict):
+                reconciled.append(merged)
+    if not prepared:
+        return {"status": "not_used", "preview_reads": 0, "reused_final_reads": 0, "extra_reads": 0,
+                "coverage": "0 loops"}
+    complete = len(prepared) == len(reconciled)
+    return {"status": "complete" if complete else "incomplete",
+            "preview_reads": sum(x.get("selected", 0) for _, x in prepared),
+            "reused_final_reads": sum(x.get("reused", 0) for x in reconciled) if complete else None,
+            "extra_reads": sum(x.get("preview_extra", 0) for x in reconciled) if complete else None,
+            "coverage": f"{len(reconciled)} of {len(prepared)} prepared loops reconciled"}
+
+
 def repeated_judge_reads(run, accepted_ids):
     """Count completed judge reads of a post ID already judged in this run.
 
@@ -438,13 +459,14 @@ def build(run, human_labels=None, leads_path=None, priority_path=None, report_pa
     else:
         unassigned = {}
     loop_rows = loop_yield(run)
+    early = early_review_counts(run)
     result = {
         "run_id": summary.get("run_id") or (read_json(run / "run.json", {}) or {}).get("run_id"),
         "model": summary.get("model") or run_cfg.get("model"),
         "effort": summary.get("effort") or run_cfg.get("effort"),
         "count_semantics": {"collection": "candidate post occurrences entering prefilter, not all raw fetched items",
                             "distinct": "unique source post IDs across collected candidates",
-                            "judge": "completed judge verdict reads; repeats across loops count again",
+                            "judge": "completed final judge verdict reads; early preview extras appear separately in review_overlap",
                             "qualified": "people in the measured lead list; standard I9 delivery requires independent qualification QA, while older runs need separate evidence",
                             "contact": "model high priority and human approved are separate; null means not measured"},
         "funnel": {**funnel, "qualified_new_people": len(accepted),
@@ -484,6 +506,7 @@ def build(run, human_labels=None, leads_path=None, priority_path=None, report_pa
         "venue_yield": venue_yield(source, accepted),
         "venue_yield_note": "Published-post venue is matched to collector request families; mixed and research calls are separate. Rates are directional because supporting requests may be outside the ledger.",
         "loop_yield": loop_rows,
+        "review_overlap": early,
         "repeat_review": repeat_review,
         "pivot_checkpoints": pivot_checkpoints(loop_rows),
         "human_label_run_id": review_run_id if human_labels else None,
@@ -498,6 +521,10 @@ def build(run, human_labels=None, leads_path=None, priority_path=None, report_pa
         "distinct_candidate_post_ids": funnel.get("unique_collected_post_ids"),
         "shortlist_occurrences": funnel.get("shortlist_occurrences"),
         "judge_read_occurrences": funnel.get("judge_read_occurrences"),
+        "early_preview_extra_reads": early["extra_reads"],
+        "judge_reads_including_preview_extras": (funnel["judge_read_occurrences"] + early["extra_reads"]
+                                                 if isinstance(funnel.get("judge_read_occurrences"), int)
+                                                 and isinstance(early["extra_reads"], int) else None),
         "distinct_judged_post_ids": funnel.get("unique_judge_read_post_ids"),
         "repeat_judge_reads": repeat_review["repeat_judge_read_occurrences"],
         "qualified_new_people": len(accepted),
@@ -530,6 +557,11 @@ def render_scorecard(result):
         ("Human Good people", score["human_good_people_observed"], score["human_label_coverage"]),
         ("Human-approved contacts (final)", score["human_approved_contacts_final"], score["human_contact_count_status"]),
     ]
+    if result["review_overlap"]["status"] != "not_used":
+        rows[5:5] = [("Early preview extra reads", score["early_preview_extra_reads"],
+                      result["review_overlap"]["coverage"]),
+                     ("Judge reads including preview extras", score["judge_reads_including_preview_extras"],
+                      "final judge reads plus early posts outside the final shortlist")]
     lines = [f"# Run scorecard: {result.get('run_id') or 'unknown run'}", "",
              f"Model: {result.get('model') or 'Unknown'}; effort: {result.get('effort') or 'Unknown'}.", "",
              "| Stage | Count | Basis / coverage |", "| --- | ---: | --- |"]
