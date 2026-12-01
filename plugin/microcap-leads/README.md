@@ -5,12 +5,14 @@ Version 0.14.18. Finds and checks public posts from current holders of U.S.-head
 ## Install
 
 - Claude Code 2.1.275+: `/plugin install microcap-leads --marketplace AustinMermans/Microcap-Activism`, or `claude --plugin-dir ./plugin/microcap-leads` from a checkout.
-- Codex: `codex plugin marketplace add AustinMermans/Microcap-Activism`, then install `microcap-leads` from the `microcap-activism` marketplace.
-- Grok Bot: use the repository's [SETUP.md](../../SETUP.md) and clean ZIP.
+- Codex: `codex plugin marketplace add AustinMermans/Microcap-Activism`, then install `microcap-leads` from the `microcap-activism` marketplace in the Plugins Directory.
+- Grok Bot: use the repository's [SETUP.md](../../SETUP.md) and clean ZIP. Grok reads the skill as a runbook rather than installing the Claude/Codex plugin.
 
 ## Run
 
 Use the `skills/microcap-leads/SKILL.md` orchestrator. Read its `references/requirements.md` first. The host needs Python 3.11+, `curl`, network access, and the packages in `requirements.txt`. Run in a writable directory and retain `microcap-leads-history.jsonl` and `microcap-leads-sources.json` between runs. The code writes `leads.json`, `leads.csv`, `checks.json`, `run_report.json`, `run_metrics.json`, and `run_metrics.md`.
+
+For the project's shared Google workbook, use [`references/sheet_map.md`](skills/microcap-leads/references/sheet_map.md) and `scripts/prepare_sheet_rows.py` from the main skill. Connect Google Drive/Sheets with Editor access, append by live header name, and read back the written rows. The plugin can still produce local files when no Sheets connection is available; report that the workbook has not been updated.
 
 The default target is 100 independently QA-accepted **new** people within a 25-minute budget. The pipeline may stop below 100; report the actual number, source coverage, and stop reason. The independent QA reviewer must have a separate context from the judge and grader. If that reviewer is unavailable, do not deliver leads. Human Good/Bad and Contact Yes/No are separate decisions and remain blank until a person reviews them.
 

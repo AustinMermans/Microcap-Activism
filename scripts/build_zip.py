@@ -32,7 +32,7 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as temp:
         root = Path(temp) / "microcap-leads"
         root.mkdir()
-        for relative in ("SETUP.md", "SHEET_MAP.md", "scripts/bootstrap.py", "scripts/prepare_sheet_rows.py"):
+        for relative in ("SETUP.md", "scripts/bootstrap.py"):
             source = REPO / relative
             dest = root / relative
             dest.parent.mkdir(parents=True, exist_ok=True)
