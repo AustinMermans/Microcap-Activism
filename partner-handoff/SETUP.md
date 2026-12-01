@@ -4,10 +4,10 @@ This kit runs the public-source shareholder-leads workflow and records the actua
 
 ## What the human does
 
-1. Open **Grok Bot** (the desktop product), create/sign in to a Grok Bot account, attach the ZIP, and paste the single line from `PASTE_IN_GROK_BOT.txt`.
+1. Open **Grok Bot** (the desktop product), complete its account sign-in flow, attach the ZIP, and paste the single line from `PASTE_IN_GROK_BOT.txt`. If access comes through a Grok subscription, follow its account-linking prompt.
 2. When Grok Bot asks, connect **Google Drive and Google Sheets** using the Google account that has **Editor** access to [the shared workbook](https://docs.google.com/spreadsheets/d/1KXbhO6XB0Yu6eIqMZ48jS6v0Qn4ul7vyxiLSQ37TPlI/edit). If the account has only Viewer access, ask the workbook owner to grant Editor access. No GitHub account, X account, X API key, paid data feed, or additional service login is required for the default run. Do not turn on optional X collection.
 
-If the ZIP attachment is visible in chat but cannot be read as a file, ask Grok Bot to show its file handoff instructions and place the **same ZIP** in its persistent `/workspace` folder. The Bot should then unzip it. Do not copy source files by hand or use a different repository version.
+If the ZIP attachment is visible in chat but cannot be read as a file, upload the **same ZIP** to the connected Google Drive account. Ask Grok Bot to bring that Drive file onto its computer and unzip it in `/workspace`. This uses the same Google sign-in. Do not copy source files by hand or use a different repository version.
 
 ## What Grok Bot does, in order
 
@@ -45,7 +45,7 @@ If the ZIP attachment is visible in chat but cannot be read as a file, ask Grok 
 
 | Symptom | Action |
 | --- | --- |
-| ZIP cannot be opened from the attachment | Use Grok Bot's file handoff to place it in `/workspace`; unzip there. Stop if the archive is still inaccessible. |
+| ZIP cannot be opened from the attachment | Upload the same ZIP to the connected Google Drive; ask Grok Bot to move it to `/workspace` and unzip it. Stop if the archive is still inaccessible. |
 | Manifest mismatch | Reattach the original ZIP and extract into an empty kit folder. Do not execute a modified kit. |
 | Python, `curl`, or package install missing | Install Python 3.11+ or `curl` with the normal package manager; rerun `python3 bootstrap.py`. If a site or package index is down, report the error and retry later. |
 | Google file not found or view-only | Connect Drive/Sheets with the intended account; open the exact workbook link; ask the owner for Editor access if needed. Do not create a substitute workbook. |
