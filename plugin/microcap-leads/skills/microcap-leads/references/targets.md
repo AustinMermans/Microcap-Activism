@@ -23,7 +23,7 @@ planned per loop and gated leads at event companies per loop, leads_from_event_c
 Each lead at an event company carries event_type, event_label, event_form, event_date, event_url, event_score, event_types.
 
 ## Metrics per round
-tokens per lead, seconds per lead, quality (share of leads the reviewer grades good against the baseline; hand labels override it), gate pass rate, stage survival with drop reasons, distinct people, leads per company.
+tokens per lead, seconds per lead, independently QA-accepted leads, current-rule human Good/Bad and Contact Yes/No decisions when available, gate pass rate, stage survival with drop reasons, distinct people, leads per company. Missing human labels remain unmeasured.
 
 ## Run directory (V1/V2 state graph, `state.py`)
 ```

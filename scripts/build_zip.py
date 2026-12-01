@@ -1,4 +1,4 @@
-"""Build a self-contained ZIP from this clean published repo checkout."""
+"""Build the minimal runtime ZIP from this repository."""
 
 from __future__ import annotations
 
@@ -15,19 +15,11 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 PLUGIN = REPO / "plugin/microcap-leads"
 DIST = REPO / "dist"
-EXCLUDED = {
-    "data/baseline_labels.jsonl",  # historical labels use an older definition
-    "data/build_baseline.py",
-    "data/build_sub_yield.py",
-    "skills/leads-judge/references/baseline_digest.md",  # derived from old labels
-}
-
-
 def include(relative: Path) -> bool:
     parts = relative.parts
     if not parts or any(p in {"__pycache__", "evals", "tests"} for p in parts):
         return False
-    if relative.as_posix() in EXCLUDED or relative.suffix in {".pyc", ".pyo"}:
+    if relative.suffix in {".pyc", ".pyo"}:
         return False
     return True
 
@@ -38,11 +30,13 @@ def main() -> None:
     DIST.mkdir(exist_ok=True)
     target = DIST / f"microcap-leads-grokbot-v{version}.zip"
     with tempfile.TemporaryDirectory() as temp:
-        root = Path(temp) / "microcap-leads-partner"
+        root = Path(temp) / "microcap-leads"
         root.mkdir()
-        for file in HERE.iterdir():
-            if file.is_file() and file.name != "build_bundle.py":
-                shutil.copy2(file, root / file.name)
+        for relative in ("SETUP.md", "SHEET_MAP.md", "scripts/bootstrap.py", "scripts/prepare_sheet_rows.py"):
+            source = REPO / relative
+            dest = root / relative
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, dest)
         for file in PLUGIN.rglob("*"):
             if file.is_file():
                 relative = file.relative_to(PLUGIN)

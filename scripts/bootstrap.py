@@ -1,4 +1,4 @@
-"""Verify and install the partner kit. Run from the extracted ZIP root."""
+"""Verify and install the runtime kit. Run from the extracted ZIP root."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import venv
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def main() -> None:

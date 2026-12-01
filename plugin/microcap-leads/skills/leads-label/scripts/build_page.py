@@ -1,7 +1,7 @@
 """Build the hand-labeling page: one self-contained HTML file with Good/Bad buttons, filters and CSV export.
 
-  python build_page.py --out DIR --leads round1=path/leads.json [--leads round2=path/graded.json ...] [--baseline baseline_labels.jsonl]
-Existing baseline labels are pre-filled, so only unlabeled leads need attention. A reviewer prediction (graded.json) is shown in the 'why' line.
+  python build_page.py --out DIR --leads round1=path/leads.json [--leads round2=path/graded.json ...]
+An optional reviewer prediction (graded.json) is shown in the 'why' line.
 Writes DIR/index.html and DIR/leads.json. Export from the page gives a CSV: feed it to ingest_labels.py.
 """
 import argparse, json, os
@@ -21,16 +21,13 @@ def convert(l, run):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", required=True); ap.add_argument("--leads", action="append", required=True); ap.add_argument("--baseline", default="")
+    ap.add_argument("--out", required=True); ap.add_argument("--leads", action="append", required=True)
     a = ap.parse_args()
     data = []
     for spec in a.leads:
         run, path = spec.split("=", 1)
         data += [convert(l, run) for l in json.load(open(path, encoding="utf-8"))]
     pre = {}
-    if a.baseline and os.path.exists(a.baseline):
-        for line in open(a.baseline, encoding="utf-8"):
-            b = json.loads(line); pre[b["id"]] = b["label"]
     os.makedirs(a.out, exist_ok=True)
     html = open(os.path.join(HERE, "..", "assets", "page_template.html"), encoding="utf-8").read()
     html = html.replace("/*DATA*/[]", json.dumps(data, ensure_ascii=True).replace("</", "<\\/")).replace("/*PRE*/{}", json.dumps(pre)).replace("microcap-leads-spike-v0", "microcap-leads-labels-v1")

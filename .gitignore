@@ -4,3 +4,9 @@ materials/
 __pycache__/
 *.pyc
 
+# Local runs and build output are never part of the plugin release.
+dist/
+.venv/
+.pytest_cache/
+plugin/microcap-leads-workspace/
+
