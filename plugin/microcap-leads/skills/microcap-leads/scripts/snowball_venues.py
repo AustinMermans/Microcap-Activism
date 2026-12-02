@@ -10,8 +10,7 @@ Per company (leads-collect/scripts/snowvenues.py has the fetch methods and the r
   substack           '$TICKER' and company-name searches (2 pages each), Notes, posts and post comments that name the company, in window
   wallstreet_online  the company's German thread (stock page found by name slug, ticker checked), newest page + up to two 500-post
                      pages back to the window start; only posts with a German or English complaint keyword
-  bluesky            '$TICKER' and name searches; only posts matching \\$TICKER\\b; authors with 4+ hits across tickers (and the probe's
-                     bot list) are dropped at hand-over (collector bluesky_filtered, venue bluesky)
+  bluesky            '$TICKER' and name searches; only posts matching \\$TICKER\\b; authors with 4+ hits across tickers are dropped at hand-over (collector bluesky_filtered, venue bluesky)
 Market-wide, once per run: change.org /topic/wallstreet-en-us petitions naming a universe company (cashtag or full name), plus petition
 URLs the orchestrator found with its web search (changeorg-add); each petition's starter text (when created in the window) and its
 in-window supporter comments are posts. For the companies read, the step suggests web-search queries (changeorg_queries, at most 10 a
@@ -296,7 +295,7 @@ def _run(a, R, D, sp, lock):
             save()
         while True:
             pend = queue(R, st, by_t, a)
-            elig = None   # I3 fix: the new venues use other hosts, so they no longer wait for a company's Reddit work (I2 live: 1 company read per venue); --no-wait-reddit kept for compatibility
+            elig = None   # I3 fix: the new venues use other hosts, so they no longer wait for a company's Reddit work; --no-wait-reddit kept for compatibility
             ready = [c for c in pend if (elig is None or c["ticker"] in elig) and not c.get("_tried")]
             if not ready:
                 waited = len(pend)
@@ -342,8 +341,7 @@ def summary(st):
 
 
 def drain(R, L):
-    """Hand new records to LOOP/cand_snowball_venues.jsonl (Bluesky posts by authors with 4+ hits across tickers, or on the probe's bot
-    list, are dropped here) and per-venue request deltas to LOOP/collect_stats/<collector>.json."""
+    """Hand new records to LOOP/cand_snowball_venues.jsonl (Bluesky posts by authors with 4+ hits across tickers are dropped here) and per-venue request deltas to LOOP/collect_stats/<collector>.json."""
     R, L = os.path.abspath(R), os.path.abspath(L)
     D = os.path.join(R, "venues")
     st = jload(os.path.join(D, "state.json"), {}) or {}
@@ -367,7 +365,7 @@ def drain(R, L):
                 r = json.loads(line)
                 if r.get("venue") == "bluesky":
                     au = (r.get("author") or "").lower()
-                    if au in sv.BOT_DENY or authors.get(au, 0) >= sv.BSKY_BOT_HITS:
+                    if authors.get(au, 0) >= sv.BSKY_BOT_HITS:
                         dropped_bots += 1
                         continue
                 f.write(line + "\n")

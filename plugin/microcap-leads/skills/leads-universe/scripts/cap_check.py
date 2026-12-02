@@ -1,6 +1,6 @@
 """Deterministic market-cap check for specific tickers, straight from yfinance, with source and timestamp. Used by leads-verify as hard gate 1.
 
-usage: python cap_check.py TNXP GEVO ... [--cap-max 3e8] [--cap-min 0] ; prints JSON lines.
+usage: python cap_check.py EXMP DEMO ... [--cap-max 3e8] [--cap-min 0] ; prints JSON lines.
 A ticker passes only if yfinance returns a positive number inside the band. Nothing here is model-written.
 """
 import argparse, json, sys, warnings

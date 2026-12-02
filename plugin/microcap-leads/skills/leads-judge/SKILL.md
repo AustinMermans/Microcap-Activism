@@ -28,7 +28,7 @@ Some posts are not in English (I2: German threads from wallstreet-online.de, Spa
   - Scores 1 or 2 for ownership describe posts you reject. Do not keep a post you would score below 3 for ownership; a management complaint alone cannot compensate for absent holding evidence.
 
 ## Procedure (S = the scripts folder next to this file; use the chunk's full path; Bash tool)
-Never open the chunk file itself (no Read, cat or Python on it): `judge.py show` is the only way you read posts. V10's judges each read the raw chunk first (about 57,000 characters, about 25k tokens) and then read the same posts again through show.
+Never open the chunk file itself (no Read, cat or Python on it): `judge.py show` is the only way you read posts. Read each batch through `show` once.
 
 1. **Show a slice**: `python -X utf8 S/judge.py show --chunk <path> --from 0 --to 100`. It prints one line per post, `i|TICKER|text` (full post, links as `<url>`), at most 100 posts. If its first line says `output cap`, the slice ended early: use the range it names.
 2. **Decide** every post of that slice against the three conditions, from its text alone. Do not re-print posts, open the chunk file, write your own code, or write notes or reasons.

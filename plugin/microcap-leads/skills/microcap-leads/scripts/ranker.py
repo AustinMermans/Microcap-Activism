@@ -64,7 +64,6 @@ def keep_count(n, keep=0.35, min_keep=150, max_keep=700):
 
 
 # V3: only the sites whose posts were useful and few are exempt from the cut; StockTwits and Bluesky are ranked and cut
-# (V2 run 1 loop 2: 347 exempt posts, most of them Bluesky and company-subreddit posts, pushed the shortlist to 661).
 EXEMPT = ("reddit_archive", "reddit_submission", "ihub", "stockhouse", "tradingview")
 EXEMPT_CAP = 150   # H1: at most this many exempt (non-StockTwits) posts per loop go to the judge uncut; beyond it they are ranked among themselves
 PRIORITY_WEIGHT = 0.4  # Current holder + independent-grievance cues; see blind tail audit and cross-run replay.

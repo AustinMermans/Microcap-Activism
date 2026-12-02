@@ -30,7 +30,7 @@ budget.Deadline).
                      that holds the post number.
   bluesky (filtered) api.bsky.app searchPosts for '$TICKER' and the company name (sort latest, since the window start, one page: cursor
                      paging answers 403 without login); a post is kept only if its text matches \\$TICKER\\b; authors with 4+ hits across
-                     tickers (bots: quant-hub, tapeboard, ...) are dropped when the snowball hands posts to a loop. Venue 'bluesky',
+                     tickers are dropped when the snowball hands posts to a loop. Venue 'bluesky',
                      collector 'bluesky_filtered'; live copy is the existing boards.bluesky_live route.
 
 Records use the standard candidate schema: id (<venue>:<pid>), venue, url, text, author, date, ticker_hint, name_hint, collector
@@ -52,8 +52,6 @@ VENUES = ("substack", "changeorg", "wallstreet_online")          # new venues: l
 COLLECTOR = {"substack": "substack", "changeorg": "changeorg", "wallstreet_online": "wallstreet_online", "bluesky": "bluesky_filtered"}
 COLLECTORS = tuple(COLLECTOR.values())
 boards.MIN_INTERVAL.update({"substack": 3.0, "changeorg": 3.0, "wallstreet_online": 2.0})     # probe spacing (3 s Substack)
-BOT_DENY = {"quant-hub.bsky.social", "tapeboard.bsky.social", "liquiditynews.bsky.social", "merlintrader.bsky.social",
-            "tickertap.bsky.social", "marketwire.bsky.social", "zackssmallcap.bsky.social", "secwatch.bsky.social"}
 BSKY_BOT_HITS = 4
 # German complaint keywords for wallstreet-online.de (the judge reads German; this only decides what is worth handing to a loop)
 DE_KW = re.compile(r"(verw[aä]sser\w*|kapitalerh[oö]h\w*|kapitalma[sß]nahme\w*|reverse[- ]?split|aktienzusammenlegung|zusammenlegung|"

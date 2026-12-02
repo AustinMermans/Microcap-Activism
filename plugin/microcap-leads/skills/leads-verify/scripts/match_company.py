@@ -1,8 +1,8 @@
 """Typo-aware check that a post is really about the company it was assigned to (hard gate 4).
 
 A post matches when it contains evidence for the right company in any of these forms, tried in order:
-  1. the cashtag  ($TNXP)
-  2. the bare ticker as a standalone uppercase word (TNXP), unless it is a common English word
+  1. the cashtag  ($EXMP)
+  2. the bare ticker as a standalone uppercase word (EXMP), unless it is a common English word
   3. a name variant (Tonix, Tonix Pharmaceuticals, Tonix Pharmaceuticals Holding) found exactly, case-insensitive
   4. a fuzzy name match: every distinctive name token appears within edit distance 1 (or 2 for long tokens), so 'Tonics' or 'Gevo's' pass
 Returns (matched, method, evidence). Pure code, no model. Also flags posts that name a DIFFERENT universe company more prominently.

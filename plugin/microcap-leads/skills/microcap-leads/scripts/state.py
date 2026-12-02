@@ -95,27 +95,26 @@ SITES = {
     "ihub":           {"family": "boards", "venue": "ihub", "sec": 6.5, "pages": 2, "deep": 8},
     "stockhouse":     {"family": "boards", "venue": "stockhouse", "sec": 3.0, "pages": 1, "deep": 1},
     "tradingview":    {"family": "boards", "venue": "tradingview", "sec": 2.5, "pages": 2, "deep": 8},
-    # V2: Bluesky only in snowball loops, only for companies with a lead or a judge keep (V1 seed: 960 posts, no holders)
+    # V2: Bluesky only in snowball loops, only for companies with a lead or a judge keep
     "bluesky":        {"family": "boards", "venue": "bluesky", "sec": 1.0, "pages": 1, "deep": 1, "snowball_deep_only": True},
 }
 PER_COMPANY = [s for s, v in SITES.items() if v["sec"]]
 ST_COLLECT_REQUESTS = 600      # StockTwits allows about 800 requests an hour; the rest is left for the gates' live re-fetch
 EXPLORE = 0.2
-SNOW_UNSEEN = 0.8              # V6: loop 2+ mostly fresh companies (V5 snowball loops cost 30-37k tokens per lead against about 12k for fresh seeds)
+SNOW_UNSEEN = 0.8              # V6: loop 2+ mostly fresh companies
 SNOW_ST_PAGES = 12             # V6: dense companies (2+ leads) get their StockTwits stream read up to 12 pages in all
 BLOCK_SKIP = {"ihub": 0.6, "stockhouse": 0.6}   # V3: skip these for the rest of the run once a loop's block rate exceeds this
 BLOCK_SKIP_MIN_REQUESTS = {"ihub": 5, "stockhouse": 2}  # stockhouse circuit probes twice, then stops
 STAGES = ("unseen", "probed", "active", "done", "parked")
-CODE_FAMILIES = ("reddit",)    # collected in code (autocollect) unless one of the family's sites is active: V1's reddit agent found nothing
+CODE_FAMILIES = ("reddit",)    # collected in code (autocollect) unless one of the family's sites is active
 
-# token model, from V1 run 1 (agents.jsonl): every subagent ~30k before it reads; prejudge ~135 tokens/post (3 x ~525 posts ->
-# 92k-106k each), judge ~230 tokens/post (3 x ~96 posts -> 50k-56k each), collector ~31k, grader (Opus) ~45k for one chunk.
+# Default token estimates for planning when measured counts are unavailable.
 SUBAGENT_FIXED = 30000
 COLLECTOR_TOKENS = 31000
 PREJUDGE_PER_POST, JUDGE_PER_POST, GRADER_TOKENS = 135, 230, 45000
 PREJUDGE_CHUNK, JUDGE_CHUNK = 600, 150
-T0_KEEP_AFTER_RANK = 0.45      # tier-0 keep rate on the ranked top part (V1: 77 percent of 288 keeps in the top 30 percent of 1575)
-ORCH_LOOP_TOKENS = 40000       # the main session's own tokens per loop (not noted by state.py note; V1: 74k for one loop incl. inline grading)
+T0_KEEP_AFTER_RANK = 0.45      # tier-0 keep rate on the ranked top part
+ORCH_LOOP_TOKENS = 40000       # the main session's own tokens per loop (not noted by state.py note)
 REDDIT_PAGE_BUDGET = 400       # Max market-subreddit pages per loop when this source has demonstrated qualified-lead yield.
 REDDIT_EXPLORATION_PAGES = 20
 REDDIT_PAGES_PER_LEAD = 80     # Expand only from independent-QA-accepted people in the source register.

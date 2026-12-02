@@ -86,7 +86,7 @@ def _bad(d):
 def page_back(sub, kind, cur, after, stats, spacing, on_item, save=None, extra="", max_pages=0, retries=3, stop=None):
     """Page one subreddit's posts (kind submission) or comments newest first through Arctic Shift, resuming at cur['before'], until
     an item at or before the window start `after` (epoch seconds) has been read. No `after` filter is sent, so reaching the window
-    start is proven by an item, not inferred from a short page. extra: more query parameters ("&body=dilution", "&query=MVIS").
+    start is proven by an item, not inferred from a short page. extra: more query parameters ("&body=dilution", "&query=EXMP").
     complete = the oldest item read is at or before the window start, or the archive has nothing older (exhausted). A failing page
     (HTTP error, 429 given up, the API's timeout answer) is retried `retries` times (15, 30, 45 s), then the stream is left
     incomplete (stalled) for the next start. max_pages > 0 stops after that many pages (capped, incomplete). Items inside the window

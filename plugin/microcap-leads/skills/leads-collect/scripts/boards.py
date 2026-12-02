@@ -31,7 +31,7 @@ from datetime import datetime, timedelta, timezone
 UA = "microcap-leads/1"
 CURL = shutil.which("curl") or shutil.which("curl.exe")
 VENUES = ("ihub", "tradingview", "bluesky", "stockhouse")
-# V2: >= 2 s between requests to iHub and to Stockhouse (V1 run 1: about 40 percent of their requests were challenged at 1.0-1.2 s)
+# Pace iHub and Stockhouse at two seconds or more between requests.
 MIN_INTERVAL = {"ihub": 2.0, "tradingview": 1.0, "bluesky": 0.35, "stockhouse": 2.0}
 # V2 per-host back-off: a 403/challenge or 429 cools THAT host only (other venues keep going): BACKOFF_BASE * 2**(level-1) seconds,
 # at most BACKOFF_MAX; a served request lowers the level again. Retry-After (seconds or an HTTP date) is always honoured: no request

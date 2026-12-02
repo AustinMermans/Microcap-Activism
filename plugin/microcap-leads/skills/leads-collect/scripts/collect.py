@@ -35,7 +35,7 @@ def now_iso():
 
 
 AS_HOST = "https://arctic-shift.photon-reddit.com/"
-AS_DEFAULT_GAP = 1.5      # I3: H1's spacing (H1 live: 0 rate limits at 1.5 s); I1's 5 s single stream starved the snowball (65 requests in 1,147 s)
+AS_DEFAULT_GAP = 1.5
 AS_FLOOR_GAP = 1.5        # never closer than this (Arctic Shift asks for 1-4 s between requests)
 AS_MAX_GAP = 12.0         # adaptive slow-down ceiling
 
@@ -487,7 +487,7 @@ def sibling_of(name, prefix):
 def discover_subs(r, stats):
     """r/<TICKER>, r/<TICKER>stock(s) and r/<Name> found through Arctic Shift's subreddit search (exact names), plus (I1) sibling
     subreddits on the ticker (3+ letters) and company-name prefixes (5+ letters): up to MAX_SIBLINGS matches a
-    company, in the search's order. Prefixes searched: the ticker, the short name ('Ocean Power' -> OceanPower, 'MicroVision') and
+    company, in the search's order. Prefixes searched: the ticker, the short name ('Ocean Power' -> ExamplePower, 'MicroVision') and
     the name's first word when it is distinctive (6+ letters, e.g. 'Ocugen', 'Tonix' is too short and is the short name already).
     Every subreddit found still has to pass the collision check before it is read."""
     from match_company import name_variants, COMMON
