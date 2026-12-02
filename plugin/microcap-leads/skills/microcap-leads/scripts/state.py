@@ -222,13 +222,24 @@ def init(a):
                     "prior": int(hashlib.md5((salt + t).encode()).hexdigest()[:8], 16) / 16 ** 8, "last_loop": 0}
     jsave(os.path.join(R, "companies.json"), comps)
     # O0: delivery history and source register, beside the run folder by default (the working folder), so later runs learn
-    base = os.path.dirname(R)
+    base = Path(R).parent
+    packaged_run = Path(R).name == "engine" and base.parent.name == "runs"
+    if packaged_run:
+        base = base.parent.parent
     hist = os.path.abspath(a.history) if a.history else os.path.join(base, registry.HISTORY_DEFAULT)
     srcp = os.path.abspath(a.sources) if a.sources else os.path.join(base, registry.SOURCES_DEFAULT)
+    if packaged_run and os.path.abspath(hist) == str(base / registry.HISTORY_DEFAULT):
+        registry.import_run_histories(base / "runs", hist)
     hrows, hkeys = registry.load_history(hist)
     open(os.path.join(R, "history_persons.txt"), "w", encoding="utf-8").write("\n".join(sorted(hkeys)) + ("\n" if hkeys else ""))
-    reg, reg_new = registry.load_register(srcp, a.probe or None)
-    registry.save_register(srcp, reg)
+    with registry.locked(srcp):
+        seed = srcp
+        if packaged_run and srcp == str(base / registry.SOURCES_DEFAULT) and not os.path.exists(srcp):
+            legacy = list((base / "runs").glob("*/" + registry.SOURCES_DEFAULT))
+            if legacy:
+                seed = str(max(legacy, key=lambda path: (path.stat().st_mtime_ns, str(path))))
+        reg, reg_new = registry.load_register(seed, a.probe or None)
+        registry.save_register(srcp, reg)
     sites = {s: {"site": s, "kind": "site", "venue": v["venue"], "family": v["family"], "searches": 0, "posts": 0, "keeps": 0, "leads": 0, "yield": 0.0,
                  "state": registry.site_state_for_run(reg["sources"].get(s, {})), "dry_loops": 0, "requests": 0, "blocked": 0, "history": [],
                  "register": {k: reg["sources"].get(s, {}).get(k) for k in ("state", "requests", "leads", "yield", "access_rating", "runs")}} for s, v in SITES.items()}

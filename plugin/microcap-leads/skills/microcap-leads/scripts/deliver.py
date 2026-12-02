@@ -210,7 +210,14 @@ def main():
     checks = json.loads(chk.stdout.strip().splitlines()[-1]) if chk.stdout.strip() else {"all_pass": False, "error": chk.stderr[-300:]}
     if not checks.get("all_pass"):
         raise SystemExit(f"Delivery checks failed; history unchanged: {json.dumps(checks)[-700:]}")
-    appended = registry.append_history(hist_path, leads, history_artifact)
+    try:
+        appended = registry.append_history(hist_path, leads, history_artifact,
+                                          exclude_repeats=not cfg.get("include_history_repeats"))
+    except (ValueError, TimeoutError) as error:
+        checks.update(all_pass=False, history_error=str(error))
+        with open(os.path.join(O, "checks.json"), "w", encoding="utf-8") as stream:
+            json.dump(checks, stream, indent=1)
+        raise SystemExit(str(error)) from error
     rep["history_appended"] = appended
     json.dump(rep, open(os.path.join(O, "run_report.json"), "w", encoding="utf-8"), indent=1)
     print(json.dumps({"leads": n, "good_lead_estimate": good, "new_people": new_p, "new_good_lead_estimate": new_good,

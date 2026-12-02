@@ -30,6 +30,7 @@
 """
 import contextlib, json, math, os, random, time
 from datetime import datetime, timezone
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.abspath(os.path.join(HERE, "..", "..", "..", "data"))
@@ -102,8 +103,41 @@ def load_history(path):
     return rows, keys
 
 
-def append_history(path, leads, delivered_in):
+def import_run_histories(runs, destination):
+    """Carry forward histories stored beside individual engines by older ZIPs."""
+    with locked(destination):
+        _, known = load_history(destination)
+        additions = []
+        for old in sorted(runs.glob("*/" + HISTORY_DEFAULT)):
+            rows, _ = load_history(old)
+            for row in rows:
+                key = person_key(row.get("venue"), row["author"], row.get("post_id"))
+                if key in known:
+                    continue
+                known.add(key)
+                origin = row.get("delivered_in")
+                if origin and not os.path.isabs(origin):
+                    row["delivered_in"] = os.path.relpath(old.parent / origin, Path(destination).parent)
+                additions.append(row)
+        if additions:
+            with open(destination, "a", encoding="utf-8") as stream:
+                for row in additions:
+                    stream.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def append_history(path, leads, delivered_in, *, exclude_repeats=False):
     """Append the leads' people not yet in the file. Returns the number appended."""
+    with locked(path):
+        if exclude_repeats:
+            rows, _ = load_history(path)
+            other_runs = {person_key(r.get("venue"), r["author"], r.get("post_id"))
+                          for r in rows if r.get("delivered_in") != delivered_in}
+            if any(person_key(l.get("venue"), l.get("author"), l.get("id")) in other_runs for l in leads):
+                raise ValueError("Another run already delivered a selected person. Refresh the run exclusions and repeat selection.")
+        return _append_new_history(path, leads, delivered_in)
+
+
+def _append_new_history(path, leads, delivered_in):
     _, have = load_history(path)
     n = 0
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
@@ -277,7 +311,7 @@ def site_state_for_run(e):
 @contextlib.contextmanager
 def locked(path, timeout=30, stale=60):
     """H1: the register is written by state.py update and, at the same time, by the background subreddit snowball; a lock file beside
-    it serialises load-modify-save. A lock older than `stale` seconds is taken over; after `timeout` seconds the caller goes on."""
+    it serialises load-modify-save. A lock older than `stale` seconds is taken over; a caller that times out must retry."""
     lock = os.path.abspath(path) + ".lock"
     os.makedirs(os.path.dirname(lock), exist_ok=True)
     fd, t_end = None, time.time() + timeout
@@ -294,6 +328,8 @@ def locked(path, timeout=30, stale=60):
             time.sleep(0.1)
         except OSError:
             break
+    if fd is None:
+        raise TimeoutError(f"Could not acquire the workspace lock: {lock}")
     try:
         yield
     finally:

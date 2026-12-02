@@ -41,6 +41,12 @@ def main() -> None:
     req = ROOT / "plugin/microcap-leads/requirements.txt"
     subprocess.run([str(python), "-m", "pip", "install", "-r", str(req)], check=True)
     subprocess.run([str(python), "-c", "import yfinance, pandas, sklearn, scipy, numpy, joblib"], check=True)
+    skills = ROOT / "plugin/microcap-leads/skills"
+    for folder, check in (
+        ("microcap-leads", "from ranker import score; assert 0 <= score(['setup check'])[0] <= 1"),
+        ("leads-collect", "from prefilter import rank_scores; assert 0 <= rank_scores([{'text':'setup check'}])[0] <= 1"),
+    ):
+        subprocess.run([str(python), "-c", check], cwd=skills / folder / "scripts", check=True)
     (ROOT / "work/runs").mkdir(parents=True, exist_ok=True)
     print(f"Ready. Use {python} for plugin commands. Persistent run folder: {ROOT / 'work'}")
 

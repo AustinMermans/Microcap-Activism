@@ -2,24 +2,19 @@
 
 This repository contains the `microcap-leads` plugin. It finds recent public posts from current holders of U.S. microcap companies who make a concrete complaint about management or the board. It checks the source post, company, market cap, recency, and activist exclusions, then requires an independent qualification review. The default target is **100 new people**; the workflow logs a shortfall instead of filling the list with weak or repeated leads.
 
-## Choose a host
+## Set up the agent
 
-| Host | Start here |
-| --- | --- |
-| Grok Bot | Send the clean ZIP below. Attach it in Grok Bot and paste the one-line instruction in [SETUP.md](SETUP.md). Grok follows the bundled runbook; it does not install a Claude or Codex marketplace plugin. |
-| Claude Code | In a session, run `/plugin install microcap-leads --marketplace AustinMermans/Microcap-Activism` (Claude Code 2.1.275+), then invoke `/microcap-leads:microcap-leads`. |
-| Codex | Run `codex plugin marketplace add AustinMermans/Microcap-Activism`, install `microcap-leads` from the `microcap-activism` source in the Plugins Directory, then invoke the `microcap-leads` skill. |
+Download the [v0.14.19 release ZIP](https://github.com/AustinMermans/Microcap-Activism/releases/download/v0.14.19/microcap-leads-v0.14.19.zip), attach it to your agent and paste the prompt in [SETUP.md](SETUP.md). The same kit works as a runbook on hosts with a persistent filesystem, Python 3.11+, curl, public network access and independent agent contexts. The wizard checks these prerequisites and guides the Google Sheets connection. A person with Editor access connects the shared workbook.
 
-Claude and Codex can also load the skills from a checkout of `plugin/microcap-leads`. Their plugin entry point is [`skills/microcap-leads/SKILL.md`](plugin/microcap-leads/skills/microcap-leads/SKILL.md). The Grok setup adds the exact shared-workbook logging instructions. All three hosts need an independent qualification reviewer before delivery.
+Claude Code and Codex also support native installation from this repository:
 
-## Send the ZIP
+- **Claude Code:** run `/plugin install microcap-leads --marketplace AustinMermans/Microcap-Activism`, then invoke `/microcap-leads:microcap-leads`.
+- **Codex:** run `codex plugin marketplace add AustinMermans/Microcap-Activism`, then `codex plugin add microcap-leads@microcap-activism` and invoke the `microcap-leads` skill.
 
-Build the clean ZIP with `python scripts/build_zip.py`. Send the resulting `dist/microcap-leads-grokbot-v0.14.18.zip`; the recipient attaches it in Grok Bot and pastes the one-line instruction at the top of [SETUP.md](SETUP.md). The archive contains only setup, the sheet map, runtime scripts, plugin code, and required data. It contains no run history, research workspace, old hand labels, tests, or credentials.
+For recurring runs, retain the same work directory. Each run has its own evidence folder and shares the account history and source register with later runs. The [qualification rules](plugin/microcap-leads/skills/microcap-leads/references/requirements.md) and [workbook map](plugin/microcap-leads/skills/microcap-leads/references/sheet_map.md) ship inside the kit. Public-source collection needs no source-site sign-in.
 
-The recipient needs Grok Bot access and Editor access to the specified Google workbook through Google Drive/Sheets. The default workflow requires no source-site login or X API key. The setup explains persistent run files, logging, recovery, and the independent QA requirement. The [sheet map](plugin/microcap-leads/skills/microcap-leads/references/sheet_map.md) and row-preparation script live inside the plugin so Claude and Codex can use the same logging structure.
+To reproduce the archive from a checkout, run `python scripts/build_zip.py`. The builder uses the committed files at HEAD and records the commit and SHA-256 checksums. The release asset excludes research history and credentials.
 
-Python 3.11+, `curl`, and the packages in [`requirements.txt`](plugin/microcap-leads/requirements.txt) are required. The qualification rule is [`references/requirements.md`](plugin/microcap-leads/skills/microcap-leads/references/requirements.md).
+## What has been measured
 
-## Current validation limit
-
-Version 0.14.18 has collection, ranking, and QA improvements, but its fresh 25-minute end-to-end pilot produced **6 independently accepted new people**, not 100. Human contact-quality labels for the latest run remain pending. Do not report the target or a model's QA decision as human-approved contacts.
+The 25-minute v0.14.18 development pilot delivered six independently accepted new accounts against a target of 100. Human contact-quality labels for that pilot remain pending. Version 0.14.19 updates setup, packaging and repeat-run handling.

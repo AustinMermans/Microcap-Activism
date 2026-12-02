@@ -1,12 +1,12 @@
 # microcap-leads plugin
 
-Version 0.14.18. Finds and checks public posts from current holders of U.S.-headquartered companies with market caps at or below $300M. A lead must include a separate, concrete management or board grievance. A reverse split or dilution alone does not qualify. The run excludes previously delivered site/handle identities by default and requires independent qualification QA before delivery.
+Version 0.14.19. Finds and checks public posts from current holders of U.S.-headquartered companies with market caps at or below $300M. A lead must include a separate, concrete management or board grievance. A reverse split or dilution alone does not qualify. The run excludes previously delivered site/handle identities by default and requires independent qualification QA before delivery.
 
 ## Install
 
 - Claude Code 2.1.275+: `/plugin install microcap-leads --marketplace AustinMermans/Microcap-Activism`, or `claude --plugin-dir ./plugin/microcap-leads` from a checkout.
 - Codex: `codex plugin marketplace add AustinMermans/Microcap-Activism`, then install `microcap-leads` from the `microcap-activism` marketplace in the Plugins Directory.
-- Grok Bot: use the repository's [SETUP.md](../../SETUP.md) and clean ZIP. Grok reads the skill as a runbook rather than installing the Claude/Codex plugin.
+- Grok Bot and other agent hosts: open the [portable ZIP instructions](../../SETUP.md). The same instructions also work with file-capable Claude Code and Codex sessions.
 
 ## Run
 
