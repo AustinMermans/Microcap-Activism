@@ -1,20 +1,25 @@
-# Microcap shareholder leads
+# Attach the [ZIP](https://github.com/AustinMermans/Microcap-Activism/releases/download/v0.14.20/microcap-leads-v0.14.20.zip) and give your agent this line
 
-This repository contains the `microcap-leads` plugin. It finds recent public posts from current holders of U.S. microcap companies who make a concrete complaint about management or the board. It checks the source post, company, market cap, recency, and activist exclusions, then requires an independent qualification review. The default target is **100 new people**; the workflow logs a shortfall instead of filling the list with weak or repeated leads.
+> Open this kit, follow SETUP.md, run the weekly shareholder search, and show me the results in our shared spreadsheet.
 
-## Set up the agent
+## Which instructions should the agent open?
 
-Download the [v0.14.19 release ZIP](https://github.com/AustinMermans/Microcap-Activism/releases/download/v0.14.19/microcap-leads-v0.14.19.zip), attach it to your agent and paste the prompt in [SETUP.md](SETUP.md). The same kit works as a runbook on hosts with a persistent filesystem, Python 3.11+, curl, public network access and independent agent contexts. The wizard checks these prerequisites and guides the Google Sheets connection. A person with Editor access connects the shared workbook.
+| If you are the agent and you need to… | Open this |
+| --- | --- |
+| Start from the ZIP or set up a new work folder | [Setup guide](SETUP.md). Start here for Grok Bot or any agent that can open the files. |
+| Install the plugin in Claude Code or Codex | [Install guide](plugin/microcap-leads/README.md#install). Then follow the setup guide to connect the spreadsheet. |
+| Run the search | [Search instructions](plugin/microcap-leads/skills/microcap-leads/SKILL.md). Use the [lead rules](plugin/microcap-leads/skills/microcap-leads/references/requirements.md) to decide who counts. |
+| Save the results | Read the **Agent Instructions** tab in the [shared spreadsheet](https://docs.google.com/spreadsheets/d/1KXbhO6XB0Yu6eIqMZ48jS6v0Qn4ul7vyxiLSQ37TPlI/edit), then use the [sheet guide](plugin/microcap-leads/skills/microcap-leads/references/sheet_map.md) to find the right columns. |
 
-Claude Code and Codex also support native installation from this repository:
+## What the agent does, in order
 
-- **Claude Code:** run `/plugin install microcap-leads --marketplace AustinMermans/Microcap-Activism`, then invoke `/microcap-leads:microcap-leads`.
-- **Codex:** run `codex plugin marketplace add AustinMermans/Microcap-Activism`, then `codex plugin add microcap-leads@microcap-activism` and invoke the `microcap-leads` skill.
+1. **Get ready.** Open the kit, check the tools, and make sure a second agent can review the results independently.
+2. **Open the shared spreadsheet.** Ask you to sign in if needed. Check that the agent can add rows.
+3. **Check earlier runs.** Reuse the same work folder and read the list of accounts the team has already received.
+4. **Choose companies.** Look for U.S.-based public companies worth up to $300 million. Check recent filings and skip companies that already have an activist.
+5. **Find public posts.** Look back 90 days for shareholders who describe a specific problem with management or the board.
+6. **Check the evidence.** Read the post, match the quote, and check the company, date, and evidence that the author still owns shares.
+7. **Get a second opinion.** A fresh agent reviews each candidate. Only approved, new accounts go on the list.
+8. **Save and report.** Add the accounts to **Plugin Leads** and the run summary to **Plugin Runs**. Read the rows back and tell you how many were found, where they are, and why the search stopped.
 
-For recurring runs, retain the same work directory. Each run has its own evidence folder and shares the account history and source register with later runs. The [qualification rules](plugin/microcap-leads/skills/microcap-leads/references/requirements.md) and [workbook map](plugin/microcap-leads/skills/microcap-leads/references/sheet_map.md) ship inside the kit. Public-source collection needs no source-site sign-in.
-
-To reproduce the archive from a checkout, run `python scripts/build_zip.py`. The builder uses the committed files at HEAD and records the commit and SHA-256 checksums. The release asset excludes research history and credentials.
-
-## What has been measured
-
-The 25-minute v0.14.18 development pilot delivered six independently accepted new accounts against a target of 100. Human contact-quality labels for that pilot remain pending. Version 0.14.19 updates setup, packaging and repeat-run handling.
+The default search aims for 100 new accounts in 25 minutes. If it finds six, it reports six. The team records its own contact decisions in **Lead Review**.

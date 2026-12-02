@@ -4,7 +4,7 @@
 
 Attach the release ZIP to your agent, or extract it in a persistent folder the agent can access. In Grok Bot, Claude Code, Codex or another tool-enabled host, paste this:
 
-> Read SETUP.md in this ZIP. Check what your host can do, help me connect the shared workbook, and keep the same work folder every week. Run the default search only when you can verify sources and dispatch a fresh independent reviewer. Log the actual outcome and any shortfall.
+> Open this kit, follow SETUP.md, run the weekly shareholder search, and show me the results in our shared spreadsheet.
 
 ### 1. Check the host and prepare the files
 

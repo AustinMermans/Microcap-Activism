@@ -1,6 +1,6 @@
 # microcap-leads plugin
 
-Version 0.14.19. Finds and checks public posts from current holders of U.S.-headquartered companies with market caps at or below $300M. A lead must include a separate, concrete management or board grievance. A reverse split or dilution alone does not qualify. The run excludes previously delivered site/handle identities by default and requires independent qualification QA before delivery.
+Version 0.14.20. Finds and checks public posts from current holders of U.S.-headquartered companies with market caps at or below $300M. A lead must include a separate, concrete management or board grievance. A reverse split or dilution alone does not qualify. The run excludes previously delivered site/handle identities by default and requires independent qualification QA before delivery.
 
 ## Install
 
