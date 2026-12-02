@@ -122,6 +122,16 @@ with tempfile.TemporaryDirectory() as tmp:
     assert final_metrics["funnel"]["independent_qualification_qa"] == 2
     history = (Path(tmp) / "microcap-leads-history.jsonl").read_text(encoding="utf-8")
     assert "holder_one" in history and "holder_three" in history and "holder_two" not in history
+    # A quota block during a later loop preserves approved leads but cannot deliver unfinished QA.
+    config = json.loads((run / "run.json").read_text(encoding="utf-8"))
+    write(run / "run.json", {**config, "target": 3})
+    write(run / "loop_3" / "leads.json", [{**good, "author": "awaiting_review", "id": "post-4"}])
+    partial = call(STATE, "status", "--run", run, "--weekly-quota-exhausted")
+    assert partial["stop"] and partial["weekly_quota_exhausted"] and partial["delivered"] == 2
+    assert partial["pending_qa_rounds"] == ["loop_3"]
+    call(DELIVER, "--run", run, "--out-dir", good_output)
+    result = json.loads((good_output / "run_report.json").read_text(encoding="utf-8"))
+    assert result["leads"] == 2 and result["target"] == 3 and result["pending_qa_rounds"] == ["loop_3"]
     revised = [{**good, "text": good["text"] + " More detail."}, bad]
     write(loop / "leads.json", revised)
     call(FINAL, "--round", run, "--target", 2, ok=False)

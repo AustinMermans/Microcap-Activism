@@ -28,7 +28,8 @@ tokens per lead, seconds per lead, independently QA-accepted leads, current-rule
 ## Run directory (V1/V2 state graph, `state.py`)
 ```
 RUN/
-  run.json          start time, target (50), time budget (1500 s), tokens-per-lead stop (40k), token ceiling (1.3M backstop), lists, StockTwits requests used
+  run.json          start time, requested target (100 by default), explicit limits if supplied, lists, StockTwits requests used
+  weekly_quota_exhausted.json   recorded only when the host reports its weekly model quota is exhausted
   universe.json     live yfinance universe minus activist and non-U.S. companies
   companies.json    per company: stage unseen/probed/active/done/parked, hits (judge keeps), leads, posts, searches and pages per site
   sites.json        per site: searches, posts, keeps, leads, yield, state candidate/trial/active/cooling/retired, history per loop
@@ -46,9 +47,7 @@ RUN/
   delivered.json    final.py over every loop; stages/final.json, status.json
 OUT (current directory): leads.json  leads.csv  label/index.html  run_report.json  leads_sample.md  checks.json
 ```
-Stop rule (V2): >= 50 delivered leads with >= 2 sites and >= 20 percent from sites other than StockTwits; or 25 minutes (no room for a loop);
-or at least 2 loops ran and the next loop's projected tokens per lead exceed 40k (last loop's noted tokens + 40k orchestrator share, over the
-leads it added). Loop 2 is the snowball. Delivered leads are ranked by the judge's crit_score, then owner_score (1-5 each).
+Stop at the requested count of qualified new accounts across at least two sites, or when the host reports its weekly model quota is exhausted. Cost and source yield guide planning and reporting. Batch deadlines and source access limits still apply.
 
 ## Round directory
 ```

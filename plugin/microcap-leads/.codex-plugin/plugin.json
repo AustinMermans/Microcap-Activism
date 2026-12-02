@@ -1,6 +1,6 @@
 {
   "name": "microcap-leads",
-  "version": "0.14.22",
+  "version": "0.14.23",
   "description": "Find public shareholder complaints, verify eligibility and record independent qualification review.",
   "author": { "name": "Microcap Leads maintainers" },
   "license": "MIT",

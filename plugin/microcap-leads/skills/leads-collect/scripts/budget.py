@@ -7,6 +7,7 @@ collector stops by raising Deadline, which search.py catches: the records writte
 HTTP 429 (rate limited): wait at most BACKOFF_429 seconds, at most TRIES_429 tries per request, then give up on that request and
 count it ("rate_limited" per 429 answer, "rate_limit_gave_up" per abandoned request). Never worked around.
 """
+import os
 import time
 
 BACKOFF_429 = 20      # seconds, upper bound per wait
@@ -41,12 +42,14 @@ def bump(stats, k, n=1):
 
 def check(stats):
     dl = (stats or {}).get("_deadline")
-    if dl and time.time() >= dl:
+    stop_file = os.environ.get("MICROCAP_RUN_STOP_FILE")
+    if (dl and time.time() >= dl) or (stop_file and os.path.isfile(stop_file)):
         raise Deadline()
 
 
 def nap(sec, stats=None):
     """Sleep, but never past the deadline; raise Deadline if it has passed."""
+    check(stats)
     dl = (stats or {}).get("_deadline")
     if dl:
         sec = min(sec, max(0.0, dl - time.time()))

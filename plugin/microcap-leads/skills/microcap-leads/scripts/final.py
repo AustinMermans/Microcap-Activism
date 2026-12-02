@@ -4,7 +4,7 @@
 
 1. merge     DIR/leads.json, DIR/expand/leads.json and (V1) every DIR/loop_<n>/leads.json (any may be missing).
              When RUN/run.json requires qualification QA, every nonempty round must have a complete, current independent
-             review ledger; only its Good leads enter selection and delivery history.
+             review ledger. After a confirmed weekly quota stop, unreviewed rounds can be left out. Only approved leads enter delivery.
 2. lists     drop leads at activist=true companies and at non-U.S. companies again (cheap; a list may have been refreshed between the
              finishes). Defaults: the plugin's snapshots <plugin>/data/activism.json and non_us.json; a missing activism list or --activism none stops (gate 5 fails closed).
 2b. history  (O0) people in RUN/history_persons.txt (the delivery history loaded by state.py init) are dropped, unless the run was
@@ -118,15 +118,20 @@ def main():
     ap.add_argument("--round", required=True); ap.add_argument("--target", type=int, default=100)
     ap.add_argument("--max-share", type=float, default=0.6); ap.add_argument("--min-non-stocktwits", type=float, default=0.2)
     ap.add_argument("--activism", default=""); ap.add_argument("--non-us", default="")
+    ap.add_argument("--allow-incomplete-qa", action="store_true", help="Skip unreviewed batches after a confirmed weekly quota stop")
     a = ap.parse_args()
     R = os.path.abspath(a.round)
     cfg = load(os.path.join(R, "run.json")) or {}
     qa_required = bool(isinstance(cfg, dict) and cfg.get("qualification_qa_required"))
     qa_counts = Counter()
+    pending_qa_rounds = []
     def round_leads(d):
         raw = load(os.path.join(d, "leads.json"))
         if not qa_required or not raw:
             return raw
+        if a.allow_incomplete_qa and not all(Path(d, name).is_file() for name in ("qa/decisions.json", "qualified_leads.json")):
+            pending_qa_rounds.append(os.path.relpath(d, R))
+            return []
         import qualification_qa
         try:
             accepted, counts = qualification_qa.accepted_at(Path(d))
@@ -206,6 +211,7 @@ def main():
     n = len(final)
     out = {"delivered": n, "sites": per_site, "site_shares": {s: round(c / n, 3) for s, c in per_site.items()} if n else {},
            "qualification_qa_required": qa_required, "qualification_qa": dict(qa_counts) if qa_required else None,
+           "pending_qa_rounds": pending_qa_rounds,
            "tiers": tiers, "crit_scores": dict(sorted(Counter(l.get("crit_score") or 0 for l in final).items())),
            "owner_scores": dict(sorted(Counter(l.get("owner_score") or 0 for l in final).items())), "quality_ab_share": round((tiers["A"] + tiers["B"]) / n, 3) if n else None, "a_share": round(tiers["A"] / n, 3) if n else None,
            "single_site": single, "needs_widening": need, "widening_why": why,

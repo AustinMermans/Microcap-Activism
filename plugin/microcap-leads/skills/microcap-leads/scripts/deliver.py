@@ -1,6 +1,6 @@
 """Deliver a run (V1): the final list and run files, all written by code from leads that passed the gates.
 
-  python deliver.py --run RUN [--out-dir .] [--target 100]
+  python deliver.py --run RUN [--out-dir .] [--target N]
 
 1. final.py over every loop (one lead per person, ranked, site shares, needs_widening); never deletes a lead for a share
 2. OUT/leads.json   one object per lead: rank, ticker, company, market cap (USD, source, as-of date), site, author, post date, link,
@@ -49,7 +49,7 @@ COLS = ["rank", "ticker", "company", "market_cap_usd", "market_cap_source", "mar
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run", required=True); ap.add_argument("--out-dir", default="."); ap.add_argument("--target", type=int, default=100)
+    ap.add_argument("--run", required=True); ap.add_argument("--out-dir", default="."); ap.add_argument("--target", type=int)
     a = ap.parse_args()
     R, O = os.path.abspath(a.run), os.path.abspath(a.out_dir)
     os.makedirs(O, exist_ok=True)
@@ -129,6 +129,7 @@ def main():
            "good_lead_estimate": good,
            "qualification_qa_required": fin.get("qualification_qa_required"),
            "qualification_qa": fin.get("qualification_qa"),
+           "pending_qa_rounds": fin.get("pending_qa_rounds", []),
            "good_lead_basis": "unavailable until current-policy human labels; older 0.93 qualification precision is not contact quality",
            "tokens": tok or None, "tokens_note": "sum of subagent usage noted from task notifications (state.py note); the main session's own tokens are not included" if tok else "not measured (no subagent usage noted)",
            "tokens_per_good_lead": round(tok / good) if tok and good else None,
@@ -140,7 +141,9 @@ def main():
                                              if any(f.get("tier0_avg_chars") for f in funnel) else None),
            "loops": len(ls), "funnel": funnel, "gate_failures": dict(gate_fail), "venues": {k: {**dict(v), "block_rate": round(v["blocked"] / v["requests"], 3) if v.get("requests") else 0.0} for k, v in venues.items()},
            "site_states": {s: x.get("state") for s, x in sites_json.items()}, "company_stages": dict(Counter(c["stage"] for c in comps.values())),
-           "agents": len(agents), "budgets": {"time_s": cfg["time_budget_s"], "tokens_per_lead_stop": cfg.get("tpl_stop"), "token_ceiling": state.token_ceiling(cfg)},
+           "agents": len(agents), "budgets": {"time_s": cfg.get("time_budget_s") or None, "tokens_per_lead_stop": cfg.get("tpl_stop") or None,
+                                             "token_ceiling": state.token_ceiling(cfg) or None},
+           "weekly_quota_exhausted": state.weekly_quota_exhausted(R),
            "stop_reason": (state.jload(os.path.join(R, "status.json"), {}) or {}).get("why"),
            "shortfall": None}
     short = []

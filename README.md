@@ -1,4 +1,4 @@
-# Attach the [ZIP](https://github.com/AustinMermans/Microcap-Activism/releases/download/v0.14.22/microcap-leads-v0.14.22.zip) and give your agent this line
+# Attach the [ZIP](https://github.com/AustinMermans/Microcap-Activism/releases/download/v0.14.23/microcap-leads-v0.14.23.zip) and give your agent this line
 
 > Open this kit, follow SETUP.md, set up my Google Sheet, and run the weekly shareholder search.
 
@@ -22,4 +22,4 @@
 7. **Get a second opinion.** A fresh agent reviews each candidate. Only approved, new accounts go on the list.
 8. **Save and report.** Add the accounts to **Plugin Leads** and the run summary to **Plugin Runs**. Read the rows back and tell you how many were found, where they are, and why the search stopped.
 
-The default search aims for 100 new accounts in 25 minutes. If it finds six, it reports six. You record your contact decisions in **Lead Review**.
+The search runs until it finds the requested number of qualified new accounts (100 by default) or the host runs out of weekly model quota. If quota runs out first, the agent saves its work and reports the shortfall. You record your contact decisions in **Lead Review**.

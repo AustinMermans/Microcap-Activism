@@ -1,6 +1,6 @@
 # microcap-leads plugin
 
-Version 0.14.22. Finds and checks public posts from current holders of U.S.-headquartered companies with market caps at or below $300M. A lead must include a separate, concrete management or board grievance. A reverse split or dilution alone does not qualify. The run excludes previously delivered site/handle identities by default and requires independent qualification QA before delivery.
+Version 0.14.23. Finds and checks public posts from current holders of U.S.-headquartered companies with market caps at or below $300M. A lead must include a separate, concrete management or board grievance. A reverse split or dilution alone does not qualify. The run excludes previously delivered site/handle identities by default and requires independent qualification QA before delivery.
 
 ## Install
 
@@ -13,6 +13,6 @@ Use the `skills/microcap-leads/SKILL.md` orchestrator. Read its `references/requ
 
 Set `MICROCAP_SEC_CONTACT` to an approved work email before live SEC requests. For Google Sheets, follow [the setup guide](../../SETUP.md) to create or connect the operator's workbook. Use [the sheet guide](skills/microcap-leads/references/sheet_map.md) and `scripts/prepare_sheet_rows.py` from the main skill to append by header name and read back the rows. The plugin can produce local files without a Sheets connection.
 
-The default target is 100 independently QA-accepted **new** people within a 25-minute budget. The pipeline may stop below 100; report the actual number, source coverage, and stop reason. The independent QA reviewer must have a separate context from the judge and grader. If that reviewer is unavailable, do not deliver leads. Human Good/Bad and Contact Yes/No are separate decisions and remain blank until a person reviews them.
+The weekly run aims for the requested number of independently QA-accepted **new** people across at least two sources (100 by default). It stops when it meets that target or the host reports that the weekly model quota is exhausted. Report the actual count, source coverage, and stop reason. The independent QA reviewer must have a separate context from the judge and grader. If that reviewer is unavailable, do not deliver leads. Human Good/Bad and Contact Yes/No are separate decisions and remain blank until a person reviews them.
 
 Optional X API collection is off by default and requires separately approved credentials and spending. The default public-source run needs no X login.

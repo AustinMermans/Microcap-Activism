@@ -1,7 +1,7 @@
 """State graph of a run (V2): two state files and the code steps of each loop. The orchestrator (main session) only dispatches
 agents and reads these one-line outputs; code does every fact.
 
-  init     python state.py init --run RUN [--slice 0/1] [--target 100] [--time-budget 1500] [--tpl-stop 40000] [--token-ceiling 1300000]
+  init     python state.py init --run RUN [--slice 0/1] [--target 100]
                                  [--model MODEL] [--effort EFFORT]
                                  [--days 90] [--activism LIST] [--non-us LIST] [--exclude-authors f] [--exclude-ids f] [--max-companies 0]
            Live universe (yfinance screener, cap <= $300M, U.S. exchanges) minus activist and non-U.S. companies (shipped snapshots by
@@ -18,7 +18,7 @@ agents and reads these one-line outputs; code does every fact.
            subreddits, Reddit when up; then the companies with judge keeps; unseen companies take at most 10 percent of a site's slots.
            iHub and Stockhouse are skipped for the rest of the run once a loop's block rate exceeds 60 percent (state.py update).
            Prints the families to dispatch, which of them run in code (the reddit family always, unless a Reddit site is active),
-           and a token estimate for the loop. Refuses (stop: true) when the time left cannot fit a loop.
+           and a token estimate for the loop. Reports a stop when no permitted source work remains.
   prefilter python state.py prefilter --run RUN [--loop N] [--tier0-min 120] [--chunk-size 600]
                                      [--rank-keep 0.35] [--rank-min 150] [--rank-max 700] [--rank-max-first 420] [--no-rank]
            Merges the loop's cand_<site>.jsonl, then the free screen + cheap code filter (search.screen_and_chunk), then the free ranker
@@ -61,16 +61,14 @@ agents and reads these one-line outputs; code does every fact.
   note     python state.py note --run RUN --role judge-1-0 --tokens 41000 [--seconds 95] [--loop N]
                                  [--model ACTUAL_AGENT_MODEL] [--effort ACTUAL_AGENT_EFFORT]
            Records one subagent's usage (from its task notification) in RUN/agents.jsonl with its loop (default: the loop number in the
-           role, else the latest loop), for the stop rule and the report.
-  status   python state.py status --run RUN
+           role, else the latest loop), for planning and reporting.
+  status   python state.py status --run RUN [--weekly-quota-exhausted]
            Runs final.py over every loop (one lead per person, ranked, site shares) and prints delivered, sites, non-StockTwits share,
            elapsed seconds, noted tokens per loop and the projected tokens per lead when agent usage was reported, and stop: true/false with the reason:
-             target met (>= target independently QA-accepted new people, >= 2 sites, >= 20 percent non-StockTwits); or the time budget leaves no room for a loop;
-             or two completed loops used >=500 collector-reported requests for <=1 new QA-accepted person (source pivot required);
-             or at least 2 loops ran and the next loop's projected tokens per new lead exceed --tpl-stop (40k): projection = the last
-             loop's noted tokens + ORCH_LOOP_TOKENS (an orchestration estimate) divided by the leads that loop added; when no agent
-             usage was reported, token cost is unavailable and this particular stop test is skipped;
-             or the token ceiling (backstop only) or max loops.
+             target met (requested number of independently QA-accepted new people across at least two sites);
+             weekly quota exhausted (record this flag only when the host confirms its weekly model limit);
+             no permitted source work remains, or an explicitly supplied run limit is reached.
+           The source-yield checkpoint reports when to try a different source.
 """
 import argparse, glob, hashlib, json, math, os, random, re, subprocess, sys, time
 from collections import Counter, defaultdict
@@ -174,6 +172,7 @@ def tokens_used(R):
 
 
 ROLE_LOOP = re.compile(r"(?:collect-[a-z_]+|prejudge|judge|grade)-(\d+)")
+QUOTA_STOP_FILE = "weekly_quota_exhausted.json"
 
 
 def loop_of_role(role):
@@ -190,7 +189,20 @@ def tokens_by_loop(R):
 
 
 def token_ceiling(cfg):
-    return int(cfg.get("token_ceiling") or cfg.get("token_budget") or 1000000)
+    return int(cfg.get("token_ceiling") or cfg.get("token_budget") or 0)
+
+
+def time_remaining(cfg):
+    budget = cfg.get("time_budget_s")
+    return budget - (time.time() - cfg["started"]) if budget else None
+
+
+def weekly_quota_exhausted(R):
+    return os.path.isfile(os.path.join(R, QUOTA_STOP_FILE))
+
+
+def met_target(cfg, fin):
+    return fin.get("delivered", 0) >= cfg["target"] and len(fin.get("sites") or {}) >= 2
 
 
 # ---------------------------------------------------------------- init
@@ -254,7 +266,7 @@ def init(a):
            "model": a.model or None, "effort": a.effort or None,
            "token_budget": a.token_ceiling, "token_ceiling": a.token_ceiling, "tpl_stop": a.tpl_stop, "days": a.days, "slice": a.slice, "activism": a.activism or "", "non_us": a.non_us or "",
            "exclude_authors": os.path.abspath(a.exclude_authors) if a.exclude_authors else "", "exclude_ids": os.path.abspath(a.exclude_ids) if a.exclude_ids else "",
-           "max_loops": max(a.max_loops, 6), "st_requests_used": 0,
+           "max_loops": a.max_loops, "st_requests_used": 0,
            "run_id": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + hashlib.md5(R.encode()).hexdigest()[:6],
            "history": hist, "history_people_at_start": len(hkeys), "include_history_repeats": bool(a.include_history_repeats),
            "sources": srcp, "sources_created": reg_new, "events": not a.no_events,
@@ -276,8 +288,14 @@ def last_final(R):
 def pick(a):
     R = os.path.abspath(a.run)
     cfg, comps, sites = jload(os.path.join(R, "run.json")), jload(os.path.join(R, "companies.json")), jload(os.path.join(R, "sites.json"))
-    elapsed = time.time() - cfg["started"]
-    left = cfg["time_budget_s"] - elapsed
+    left = time_remaining(cfg)
+    if weekly_quota_exhausted(R):
+        status(a)
+        return
+    previous = jload(os.path.join(R, "status.json"), {}) or {}
+    if previous.get("stop"):
+        print(json.dumps(previous))
+        return
     done = loops(R)
     n = (done[-1] + 1) if done else 1
     stocktwits_scout = bool(a.stocktwits_scout and n == 1)
@@ -290,19 +308,19 @@ def pick(a):
     evmap = (jload(ev_path, {}) or {}).get("events") or {}
     ev_score = lambda t: (evmap.get(t) or {}).get("score", 0.0)
     reserve = 420 if n == 1 else 360       # judging + grader + gates after collection
-    if left < reserve + 120 or n > cfg.get("max_loops", 5):
-        print(json.dumps({"stop": True, "why": "time budget cannot fit another loop" if left < reserve + 120 else "max loops reached",
-                          "seconds_left": round(left), "next": f"deliver.py --run {R}"}))
+    fin = last_final(R) if previous.get("loops") == len(done) else final(R) if done else {}
+    if met_target(cfg, fin) or (left is not None and left < reserve + 120) or (cfg.get("max_loops") and n > cfg["max_loops"]):
+        status(a)
         return
-    collect_s = int(max(120, min(300 if n == 1 else 240, left - reserve)))   # V8: shorter loops; the judge reads only the top 150 anyway
-    tok_left = token_ceiling(cfg) - tokens_used(R)
-    fin = last_final(R)
+    collect_s = 300 if n == 1 else 240
+    if left is not None:
+        collect_s = min(collect_s, int(left - reserve))
+    optional_ceiling = token_ceiling(cfg)
     non_st = fin.get("non_stocktwits_share")
     boost_non_st = n > 1 and (non_st is None or non_st < 0.2)
     now = time.time()
     rng = random.Random(f"{cfg['started_iso']}-{n}")
     L = os.path.join(R, f"loop_{n}")
-    search.prepare(L)
 
     # V6: the snowball is kept only for dense companies (2+ leads); other lead and hit companies are not re-read
     snow = sorted([c for c in comps.values() if c["leads"] >= 2 and c["stage"] != "parked"],
@@ -323,7 +341,8 @@ def pick(a):
             reg, _ = registry.load_register(cfg.get("sources") or os.path.join(os.path.dirname(R), registry.SOURCES_DEFAULT))
             page_budget = reddit_page_budget(reg)
             pbs, explore_subs, samples = registry.allocate(reg, page_budget, f"{cfg.get('run_id') or cfg['started_iso']}-{n}")
-            plan_sites[s] = {"family": v["family"], "pages": v["pages"], "subs": list(pbs), "pages_by_sub": pbs, "explore_subs": explore_subs,
+            if pbs:
+                plan_sites[s] = {"family": v["family"], "pages": v["pages"], "subs": list(pbs), "pages_by_sub": pbs, "explore_subs": explore_subs,
                              "allocation": registry.METHOD, "samples": samples, "page_budget": page_budget,
                              "tickers": [], "deep": [], "max_requests": 0}
             continue
@@ -436,8 +455,12 @@ def pick(a):
     if stocktwits_scout and "stocktwits" in fmode:
         fmode["stocktwits"] = "code"
     # cost discipline: each collector agent costs ~COLLECTOR_TOKENS; judging needs ~4 agents a loop
-    agents_affordable = int(max(0, tok_left - 4 * (SUBAGENT_FIXED + 15000)) // (COLLECTOR_TOKENS + 12000))
-    mode = "agents" if agents_affordable >= sum(1 for m in fmode.values() if m == "agent") else "code"
+    mode = "agents"
+    if optional_ceiling:
+        tok_left = optional_ceiling - tokens_used(R)
+        agents_affordable = max(0, tok_left - 4 * (SUBAGENT_FIXED + 15000)) // (COLLECTOR_TOKENS + 12000)
+        if agents_affordable < sum(m == "agent" for m in fmode.values()):
+            mode = "code"
     if mode == "code":
         fmode = {f: "code" for f in fmode}
     families = {f: {"sites": ss, "deadline": now + collect_s, "mode": fmode[f]} for f, ss in fams.items()}
@@ -454,13 +477,21 @@ def pick(a):
             "lead_companies": [c["ticker"] for c in lead_cos], "token_estimate_max": est, "last_loop_real_tokens_plus_orch": last_real,
             "event_companies": sorted({t for p in plan_sites.values() for t in p.get("event_companies") or []}, key=lambda t: -ev_score(t)),
             "events_scanned": os.path.exists(ev_path), "company_subs_snowball": snow_subs}
-    jsave(os.path.join(L, "plan.json"), plan)
-    bg = ensure_background(R, cfg)      # H1: (re)start the r/pennystocks sweep and the history snowball while they have work left
+    if families:
+        search.prepare(L)
+        jsave(os.path.join(L, "plan.json"), plan)
+    bg = ensure_background(R, cfg)
     try:                                # I2: change.org web searches the new-venue step asks the orchestrator to run
         import snowball_venues
         co_q = snowball_venues.pending_queries(R)[:5]
     except Exception:
         co_q = []
+    if not families:
+        if not co_q and not any(s in {"started", "resumed", "running"} for s in bg.values()):
+            status(a, no_sources=True)
+            return
+        search.prepare(L)
+        jsave(os.path.join(L, "plan.json"), plan)
     nxt = []
     if agent_f:
         nxt.append(f"one leads-collect-agent subagent (model haiku) per agent family {agent_f}, in parallel")
@@ -473,12 +504,12 @@ def pick(a):
                       "reddit_pages_by_sub": (plan_sites.get("reddit_archive") or {}).get("pages_by_sub"),
                       "reddit_explore_subs": (plan_sites.get("reddit_archive") or {}).get("explore_subs"),
                       "lead_companies": len(lead_cos), "snowball": len(snow), "company_subs_snowball": len(snow_subs),
-                      "event_companies_in_plan": len(plan["event_companies"]), "event_companies_left_unseen": sum(1 for t in evmap if t in comps and not comps[t]["searches"]), "boost_non_stocktwits": boost_non_st, "seconds_left": round(left),
+                      "event_companies_in_plan": len(plan["event_companies"]), "event_companies_left_unseen": sum(1 for t in evmap if t in comps and not comps[t]["searches"]), "boost_non_stocktwits": boost_non_st, "seconds_left": round(left) if left is not None else None,
                       "tokens_noted": tokens_used(R), "loop_token_estimate_max": est, "last_loop_real_tokens_plus_orch": last_real,
                       "skipped_sites": sorted(x for x, y in sites.items() if y["state"] == "retired" and y.get("kind") != "subsite"),
                       "background": bg,
                       **({"changeorg_queries": co_q, "changeorg_add": f"python \"{os.path.join(HERE, 'snowball_venues.py')}\" changeorg-add --run \"{R}\" --query Q [--url URL ...]"} if co_q else {}),
-                      "next": "; ".join(nxt) + f"; then state.py prefilter --run {R}"}))
+                      "next": ("; ".join(nxt) if nxt else "let the background collectors finish") + f"; then state.py prefilter --run {R}"}))
 
 
 def ensure_background(R, cfg):
@@ -488,7 +519,7 @@ def ensure_background(R, cfg):
     output in RUN/<step>/log.txt. Returns {step: started|running|complete|...}."""
     import sweep
     out = {}
-    left = cfg["time_budget_s"] - (time.time() - cfg["started"])
+    left = time_remaining(cfg)
     # I2: + venues (snowball_venues.py: Substack, change.org, wallstreet-online.de, filtered Bluesky; its own 600 s budget)
     for step, script in (("sweep", "sweep.py"), ("snowball", "snowball.py"), ("venues", "snowball_venues.py")):
         D = os.path.join(R, step)
@@ -498,18 +529,18 @@ def ensure_background(R, cfg):
         if step == "sweep":
             if st and st.get("complete"):
                 out[step] = "complete"; continue
-            if left < 480 + 90:
+            if left is not None and left < 480 + 90:
                 out[step] = "no time left" if st else "not started (no time left)"; continue
         else:
             if st and (st.get("budget_s", 600) - st.get("seconds", 0) < 20):
                 out[step] = "budget spent"; continue
             if st and not st.get("pending") and not st.get("stopped") and not (step == "venues" and snowball_venues_new_urls(R)):
                 out[step] = "complete"; continue
-            if left < 300 + 60:
+            if left is not None and left < 300 + 60:
                 out[step] = "no time left"; continue
         os.makedirs(D, exist_ok=True)
         kw = {"stdin": subprocess.DEVNULL, "stdout": open(os.path.join(D, "log.txt"), "a", encoding="utf-8"), "stderr": subprocess.STDOUT,
-              "env": ENV, "close_fds": True}
+              "env": {**ENV, "MICROCAP_RUN_STOP_FILE": os.path.join(R, QUOTA_STOP_FILE)}, "close_fds": True}
         if os.name == "nt":
             kw["creationflags"] = 0x00000008 | 0x00000200      # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP
         else:
@@ -873,9 +904,11 @@ def note(a):
     print(json.dumps({"loop": n, "tokens_noted": tokens_used(R), "loop_tokens": tokens_by_loop(R).get(n, 0), "token_ceiling": token_ceiling(cfg)}))
 
 
-def final(R, target=100):
+def final(R, target=None):
     cfg = jload(os.path.join(R, "run.json"))
-    cmd = [sys.executable, os.path.join(HERE, "final.py"), "--round", R, "--target", str(target)]
+    cmd = [sys.executable, os.path.join(HERE, "final.py"), "--round", R, "--target", str(target if target is not None else cfg["target"])]
+    if weekly_quota_exhausted(R):
+        cmd.append("--allow-incomplete-qa")
     if cfg.get("activism"):
         cmd += ["--activism", cfg["activism"]]
     if cfg.get("non_us"):
@@ -914,11 +947,15 @@ def recent_source_yield(R, ls, min_requests=500, max_new_people=1):
             "coverage": "collector stats only; not all background and live-gate requests"}
 
 
-def status(a):
+def status(a, no_sources=False):
     R = os.path.abspath(a.run)
     cfg = jload(os.path.join(R, "run.json"))
-    fin = final(R, a.final_target)
+    if getattr(a, "weekly_quota_exhausted", False) and not weekly_quota_exhausted(R):
+        jsave(os.path.join(R, QUOTA_STOP_FILE), {"recorded_at": datetime.now(timezone.utc).isoformat()})
+    exhausted = weekly_quota_exhausted(R)
+    fin = final(R, getattr(a, "final_target", None))
     elapsed = time.time() - cfg["started"]
+    left = time_remaining(cfg)
     tok = tokens_used(R)
     n = fin.get("delivered", 0)
     sites_n = len(fin.get("sites") or {})
@@ -937,30 +974,35 @@ def status(a):
                          "token_coverage": "partial_or_unverified" if t > 0 else "unavailable"})
     last = per_loop[-1] if per_loop else None
     projected = last["tokens_per_lead"] if last else None
-    tpl_stop = int(cfg.get("tpl_stop") or 40000)
+    tpl_stop = int(cfg.get("tpl_stop") or 0)
+    ceiling = token_ceiling(cfg)
+    max_loops = cfg.get("max_loops") or 0
     stop, why = False, ""
-    if n >= cfg["target"] and sites_n >= 2 and non_st >= 0.2:
+    if met_target(cfg, fin):
         stop, why = True, f"target met: {n} leads, {sites_n} sites, {non_st:.0%} not StockTwits"
-    elif elapsed >= cfg["time_budget_s"] - 480:
-        stop, why = True, "time budget spent (no room for another loop)"
-    elif source_yield and source_yield["pivot_required"]:
-        stop, why = True, (f"source-yield checkpoint: {source_yield['new_people']} new independent-QA-accepted people across "
-                           f"{source_yield['collector_reported_requests']} collector-reported requests in two loops; "
-                           "pivot to a new permitted source or saved-author evidence before extending")
-    elif len(ls) >= 2 and last and last["new_leads"] == 0:
-        stop, why = True, f"loop {ls[-1]} added no lead after {len(ls)} loops (projected cost per lead unbounded)"
-    elif len(ls) >= 2 and projected is not None and projected > tpl_stop:
+    elif exhausted:
+        stop, why = True, "host reported weekly model quota exhausted"
+    elif no_sources or (jload(os.path.join(R, "status.json"), {}) or {}).get("source_work_unavailable"):
+        stop, why = True, "no permitted source work remains in the current run"
+        no_sources = True
+    elif left is not None and left < (480 if ls else 540):
+        stop, why = True, "explicit time limit cannot fit another loop"
+    elif tpl_stop and len(ls) >= 2 and last["new_leads"] == 0:
+        stop, why = True, "zero leads in the last loop under an explicit cost-per-lead stop"
+    elif tpl_stop and len(ls) >= 2 and projected is not None and projected > tpl_stop:
         stop, why = True, f"next loop projected at {projected} noted-plus-estimated tokens per lead (> {tpl_stop}) after {len(ls)} loops"
-    elif tok >= token_ceiling(cfg) - 4 * SUBAGENT_FIXED:
-        stop, why = True, "token ceiling reached (backstop)"
-    elif ls and ls[-1] >= cfg.get("max_loops", 5):
-        stop, why = True, "max loops reached"
+    elif ceiling and tok >= ceiling:
+        stop, why = True, "explicit run token ceiling reached"
+    elif max_loops and ls and ls[-1] >= max_loops:
+        stop, why = True, "explicit loop limit reached"
     out = {"loops": len(ls), "delivered": n, "model": cfg.get("model"), "effort": cfg.get("effort"),
            "sites": fin.get("sites"), "non_stocktwits_share": fin.get("non_stocktwits_share"), "needs_widening": fin.get("needs_widening"),
-           "widening_why": fin.get("widening_why"), "companies_with_2plus": fin.get("companies_with_2plus"), "elapsed_s": round(elapsed), "time_budget_s": cfg["time_budget_s"],
+           "widening_why": fin.get("widening_why"), "companies_with_2plus": fin.get("companies_with_2plus"), "elapsed_s": round(elapsed), "time_budget_s": cfg.get("time_budget_s") or None,
            "tokens_noted": tok, "token_coverage": "partial_or_unverified" if tok > 0 else "unavailable",
-           "per_loop": per_loop, "projected_tokens_per_lead": projected, "tpl_stop": tpl_stop, "token_ceiling": token_ceiling(cfg),
+           "per_loop": per_loop, "projected_tokens_per_lead": projected, "tpl_stop": tpl_stop or None, "token_ceiling": ceiling or None,
            "source_yield_checkpoint": source_yield,
+           "weekly_quota_exhausted": exhausted, "source_work_unavailable": no_sources,
+           "pending_qa_rounds": fin.get("pending_qa_rounds", []),
            "stop": stop, "why": why,
            "next": f"deliver.py --run {R}" if stop else f"state.py pick --run {R} (next loop)"}
     if stop and (n < cfg["target"] or fin.get("needs_widening")):
@@ -974,11 +1016,11 @@ if __name__ == "__main__":
     p = sp.add_parser("init"); p.add_argument("--run", required=True); p.add_argument("--slice", default="0/1"); p.add_argument("--target", type=int, default=100)
     p.add_argument("--model", default="", help="main run model, recorded verbatim for the run log")
     p.add_argument("--effort", default="", help="main run reasoning effort, recorded verbatim for the run log")
-    p.add_argument("--time-budget", type=int, default=1500); p.add_argument("--days", type=int, default=90)
-    p.add_argument("--tpl-stop", type=int, default=40000, help="stop (after >= 2 loops) when the next loop's projected tokens per lead exceed this")
-    p.add_argument("--token-ceiling", "--token-budget", dest="token_ceiling", type=int, default=1300000, help="backstop only; the stop rule is --tpl-stop")
+    p.add_argument("--time-budget", type=int, default=0, help="Optional time limit in seconds"); p.add_argument("--days", type=int, default=90)
+    p.add_argument("--tpl-stop", type=int, default=0, help="Optional projected tokens-per-lead stop after at least two loops")
+    p.add_argument("--token-ceiling", "--token-budget", dest="token_ceiling", type=int, default=0, help="Optional limit on reported run tokens")
     p.add_argument("--activism", default=""); p.add_argument("--non-us", default=""); p.add_argument("--exclude-authors", default=""); p.add_argument("--exclude-ids", default="")
-    p.add_argument("--max-companies", type=int, default=0); p.add_argument("--max-loops", type=int, default=5)
+    p.add_argument("--max-companies", type=int, default=0); p.add_argument("--max-loops", type=int, default=0)
     p.add_argument("--history", default="", help="O0: delivery history (default: microcap-leads-history.jsonl beside the run folder)")
     p.add_argument("--include-history-repeats", action="store_true", help="O0: let people delivered by earlier runs be delivered again")
     p.add_argument("--sources", default="", help="O0: source register (default: microcap-leads-sources.json beside the run folder)")
@@ -1003,6 +1045,7 @@ if __name__ == "__main__":
     p.add_argument("--seconds", type=float, default=None); p.add_argument("--loop", type=int, default=0)
     p.add_argument("--model", default="", help="actual model used by this agent")
     p.add_argument("--effort", default="", help="actual reasoning effort used by this agent")
-    p = sp.add_parser("status"); p.add_argument("--run", required=True); p.add_argument("--final-target", type=int, default=100)
+    p = sp.add_parser("status"); p.add_argument("--run", required=True); p.add_argument("--final-target", type=int)
+    p.add_argument("--weekly-quota-exhausted", action="store_true", help="Record the host's confirmed weekly model quota stop")
     a = ap.parse_args()
     {"init": init, "pick": pick, "prefilter": prefilter, "update": update, "note": note, "status": status}[a.cmd](a)

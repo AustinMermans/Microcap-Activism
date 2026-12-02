@@ -188,7 +188,9 @@ def run(a):
     os.makedirs(D, exist_ok=True)
     cfg = jload(os.path.join(R, "run.json"), {}) or {}
     days = a.days or int(cfg.get("days", 90))
-    max_s = a.max_seconds or int(max(60, min(900, (cfg.get("time_budget_s") or 1500) - 480 - (time.time() - cfg.get("started", time.time())))))
+    max_s = a.max_seconds or 900
+    if not a.max_seconds and cfg.get("time_budget_s"):
+        max_s = int(max(60, min(max_s, cfg["time_budget_s"] - 480 - (time.time() - cfg["started"]))))
     rows = (jload(os.path.join(R, "universe.json"), {"rows": []}) or {}).get("rows") or []
     by_t = {r["ticker"].upper(): r for r in rows}
     sp = os.path.join(D, "state.json")
