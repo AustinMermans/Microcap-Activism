@@ -421,7 +421,7 @@ AS_SPACING = 1.5      # G1: Arctic Shift wants 1-4 s between requests; 429 backs
 
 
 def full_name(name):
-    """The company name without legal suffixes only ('Coffee Holding', 'Tonix Pharmaceuticals Holding', 'Ocugen')."""
+    """The company name without legal suffixes only ('Example Holdings', 'Example Pharmaceuticals Holding', 'Example Bio')."""
     s = re.sub(r"[,()]", " ", name or "")
     s = LEGAL.sub(" ", s)
     return re.sub(r"\s+", " ", s).strip(" .")
@@ -429,7 +429,7 @@ def full_name(name):
 
 def mentions_company(text, r, sub):
     """G1 collision check unit: does this text mention the ticker (cashtag or standalone uppercase) or the full company name? A name that
-    is just the subreddit's own name (r/Ocugen for 'Ocugen') counts only next to a stock word; r/Coffee needs 'Coffee Holding'."""
+    is just the subreddit's own name (r/Example Bio for 'Example Bio') counts only next to a stock word; r/Coffee needs 'Example Holdings'."""
     from match_company import COMMON
     t = r["ticker"].upper()
     if re.search(r"\$" + re.escape(t) + r"\b", text, re.I):
@@ -487,15 +487,15 @@ def sibling_of(name, prefix):
 def discover_subs(r, stats):
     """r/<TICKER>, r/<TICKER>stock(s) and r/<Name> found through Arctic Shift's subreddit search (exact names), plus (I1) sibling
     subreddits on the ticker (3+ letters) and company-name prefixes (5+ letters): up to MAX_SIBLINGS matches a
-    company, in the search's order. Prefixes searched: the ticker, the short name ('Ocean Power' -> ExamplePower, 'MicroVision') and
-    the name's first word when it is distinctive (6+ letters, e.g. 'Ocugen', 'Tonix' is too short and is the short name already).
+    company, in the search's order. Prefixes searched: the ticker, the short name ('Example Power' -> ExamplePower, 'Example Vision') and
+    the name's first word when it is distinctive (6+ letters, e.g. 'Example Bio', 'Example' is too short and is the short name already).
     Every subreddit found still has to pass the collision check before it is read."""
     from match_company import name_variants, COMMON
     t = r["ticker"].upper()
     v = name_variants(r["name"])
     names = {re.sub(r"[^a-z0-9]", "", x.lower()) for x in ([v[1]] if len(v) > 1 else []) + [full_name(r["name"])]}
     want = {t.lower(), t.lower() + "stock", t.lower() + "stocks"} | {x for x in names if len(x) >= 3}
-    want |= {x + s for x in names if len(x) >= 4 for s in ("stock", "stocks")}       # H1: r/OcugenStock-style names too
+    want |= {x + s for x in names if len(x) >= 4 for s in ("stock", "stocks")}       # H1: r/Example BioStock-style names too
     first = re.sub(r"[^A-Za-z0-9]", "", (full_name(r["name"]).split() or [""])[0])
     prefixes = {t} | {re.sub(r"[^A-Za-z0-9]", "", x) for x in ([v[1]] if len(v) > 1 else [])}
     if len(first) >= 6 and first.lower() not in GENERIC:

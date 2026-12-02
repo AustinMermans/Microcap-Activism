@@ -117,13 +117,13 @@ def _rec(venue, pid, url, text, author, date_iso, row, **extra):
 
 
 def core_name(name):
-    """'Tonix Pharmaceuticals Holding Corp.' -> 'Tonix'; 'Ocean Power Technologies, Inc.' -> 'Ocean Power'."""
+    """'Example Pharmaceuticals Holding Corp.' -> 'Example'; 'Example Power Technologies, Inc.' -> 'Example Power'."""
     base = re.sub(r"\s+", " ", re.sub(r"[,().]", " ", name or "")).strip()
     return re.sub(r"\s+", " ", SUFFIX.sub(" ", base)).strip() or base
 
 
 def relevant(text, ticker, name):
-    """Cashtag, or the company name: a name variant of 2+ words, or the one-word core name ('Ocugen', 'MicroVision') when the
+    """Cashtag, or the company name: a name variant of 2+ words, or the one-word core name ('Example Bio', 'Example Vision') when the
     name has no second word. A bare ticker or a lone first word ('Ocean') is not enough."""
     text = text or ""
     if re.search(r"\$" + re.escape(ticker.upper()) + r"\b", text, re.I):
