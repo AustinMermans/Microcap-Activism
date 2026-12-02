@@ -1,6 +1,6 @@
 """Hard gates. Pure code: no models, no network. Each gate returns (passed, reason).
 
-Adapted from Ruben's src_capstone/gates.py and text.py, made standalone so the plugin does not need the package installed.
+These checks can run directly from the plugin.
 """
 from __future__ import annotations
 import math, re, unicodedata

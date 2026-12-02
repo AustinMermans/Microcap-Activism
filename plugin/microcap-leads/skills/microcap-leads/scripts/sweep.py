@@ -1,8 +1,8 @@
 """G1: R/PENNYSTOCKS DATE SWEEP. Once per run, page whole market subreddits (default r/pennystocks and r/smallcapstocks) by date
 through the Arctic Shift archive API (posts, then comments; newest first, after/before, limit 100) over the run's window and keep
-every item that mentions a universe company: a cashtag ($OPTT), or a standalone uppercase ticker (OPTT) with company-name support
+every item that mentions a universe company: a cashtag or a standalone uppercase ticker with company-name support
 in the same text (match_company finds the name once the ticker is taken out). Arctic Shift's full-text search times out on big
-subreddits; date paging plus local matching works (manual sweep: r/pennystocks about 1,600 posts in 90 days).
+subreddits. Page by date and match companies locally.
 
   run    python sweep.py run --run RUN [--days 90] [--max-seconds 900] [--subs pennystocks,smallcapstocks] [--spacing 1.5]
          Run it in the background right after the EVENTS step; it stops at --max-seconds (default: the run's time budget minus 8

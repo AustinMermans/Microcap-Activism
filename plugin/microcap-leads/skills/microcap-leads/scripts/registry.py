@@ -26,7 +26,7 @@
    H1 cache: "company_subs_discovery" {TICKER: {subs, at}} keeps each company's subreddit search result (30 days) and each company
    subreddit entry keeps its collision check under "check" {ok, hits, read, ticker, at} (accepted: 60 days; rejected: retired), so a
    later run reads known subreddits at once (sub_cache, merge_sub_cache). Writers take the register lock (locked).
-   I1: discovery entries carry "v" (DISCOVERY_VERSION 2 = with sibling subreddits such as r/MVIS2_0); older lists are searched again.
+   I1: discovery entries carry "v" (DISCOVERY_VERSION 2 supports sibling subreddits); older lists are searched again.
 """
 import contextlib, json, math, os, random, time
 from datetime import datetime, timezone

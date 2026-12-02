@@ -1,8 +1,7 @@
 """H1: REDDIT SNOWBALL OVER HISTORY. In the background, from before loop 1, read the ticker and company subreddits (r/<TICKER>,
 r/<TICKER>stock(s), r/<Name>; found through Arctic Shift's subreddit search) of every company that had a delivered lead in an earlier
 run, over the whole 90-day window (posts and comments), so a company whose holders talk in its own subreddit is read even when this
-run's judge has not kept a post for it yet (G2: r/OPTT, r/TNXP and r/Ocugen held 8 verified hand-found leads and were never read,
-because the in-loop snowball only follows this run's judge keeps).
+run's judge has not kept a post for it yet.
 
 Companies, in this order (re-ranked after every company):
   1. the tickers in the delivery history file the run already uses (run.json history; ./microcap-leads-history.jsonl), and the
@@ -19,32 +18,28 @@ full company name; result cached in the register: accepted 60 days, rejected = r
 window start, posts then comments (sweep.page_back: complete only when the oldest item read is at or before the window start).
 Records keep the G1/G2 company-subreddit form (collector company_subs, search sub:<sub>, sub_checked) plus snowball: history|run.
 
-I1 REDDIT DEPTH (reddit_depth.py; H1 read r/MVIS comments only back to 2026-08-24 in its 600 s, and 16 of its 18 non-StockTwits
-leads came from there): each accepted subreddit is read by the depth recipe instead of paging every comment:
+Read each accepted subreddit using the depth rules in reddit_depth.py:
   all posts in the window; then, if the posts' num_comments sum is under 2,000, every comment (method full), else in-subreddit
   comment body searches for about a dozen complaint keywords, each back to the window start, plus the comment trees (link_id) of the
   threads with >= 3 keyword hits and of financing/vote-day threads (method keyword).
-  Sibling subreddits (r/MVIS2_0 next to r/MVIS) come from the subreddit search (collect.discover_subs) and pass the collision check.
+  Sibling subreddits come from the subreddit search (collect.discover_subs) and pass the collision check.
   After a company's own subreddits: company-driven ticker searches in r/pennystocks, r/Shortsqueeze and r/smallcapstocks (posts
   query=, comments body=; records collector reddit_ticker_search, company evidence required, not sub_checked).
   Per subreddit the state reports method (full/keyword/ticker_search), posts and comments read, the window coverage (oldest date per
   stream, reached_window_start, pct) and threads read; deliver.py adds keeps and leads.
 
-I3 THROUGHPUT AND PRIORITY (I1 live: the 5 s single stream gave the snowball 65 requests in 1,147 s, the r/pennystocks sweep took
-most slots, the queue began with tiny subreddits and never reached r/MVIS; H1 at 1.5 s: r/MVIS 83 requests, 16 leads):
+Throughput and priority:
   pacing   one machine-wide Arctic Shift stream at 1.5 s (collect.as_pace; MICROCAP_AS_GAP raises it), doubled for every process
            on HTTP 429 or the API's timeout answer and recovered after 20 quiet seconds (collect.as_feedback).
-  order    the queue is ordered by PAST YIELD first (past_yield: the run's source register plus data/company_sub_yield.json, the
-           per-subreddit keeps and leads of earlier runs, plus Reddit leads in the delivery history): companies whose subreddits
-           gave keeps or leads (r/MVIS, r/SRXH) first, most leads then keeps; then companies not read before; companies whose
+  order    the queue is ordered by PAST YIELD first (past_yield: the operator's source register and Reddit leads in the delivery history): companies whose subreddits
+           gave keeps or leads first, most leads then keeps; then companies not read before; companies whose
            subreddits were read and gave nothing (known zero yield) last; inside each tier earlier leads, then recency.
   passes   1. FIRST PASS over the whole queue: each subreddit at most --first-pass-requests (40) requests, keyword streams 2 pages
               deep (reddit_depth.read_sub first pass), so one big subreddit cannot stall the queue (status first_pass);
            2. the REST of every first-pass subreddit, same order (keyword streams to the window start, thread trees);
-           3. only then the ticker searches in r/pennystocks, r/Shortsqueeze and r/smallcapstocks (0 judge keeps in every run so
-              far). state.json phase says company_subs / ticker_search / idle; sweep.py waits while the phase is company_subs.
+           3. only then the ticker searches in r/pennystocks, r/Shortsqueeze and r/smallcapstocks. state.json phase says company_subs / ticker_search / idle; sweep.py waits while the phase is company_subs.
   hand-off records go to the open loop as soon as they arrive (hand_off: after every subreddit pass and at most every 30 s, into
-           the newest loop whose prefilter has not started; prefilter drains the rest), so loop 1 already judges r/MVIS posts.
+           the newest loop whose prefilter has not started; prefilter drains the rest).
            Each drain writes the step's live counters (requests, companies done, posts handed) to the loop's collect_stats.
 Conduct: Arctic Shift only (Reddit pages are never fetched); ONE request stream for all of the run's Reddit work (collect.as_pace;
 I3: 1.5 s base, adaptive); HTTP 429 backed off (10 s, 15 s, then the request is given up and counted); HTTP 422 and the API's
@@ -86,7 +81,6 @@ CAND_NAME = "company_subs_snowball"
 RUN_END_MARGIN = 300                # stop 5 minutes before the run's time budget
 FIRST_PASS_REQUESTS = reddit_depth.FIRST_PASS_REQUESTS   # I3: per subreddit in the first pass
 COMPANY_FIRST_PASS_REQUESTS = 0  # opt-in scout cap; 0 preserves productive sibling coverage
-YIELD_SEED = os.path.abspath(os.path.join(SK, "..", "data", "company_sub_yield.json"))   # I3: earlier runs' per-subreddit yield
 PENDING = ("queued", "partial", "reading", "first_pass", "subs_done", "reading_ticker_search")
 REDDIT_DONE = ("done", "no_subs", "partial", "taken_by_loop", "first_pass", "subs_done", "reading_ticker_search")   # own subs had a first pass
 HANDOFF_EVERY = 30                  # I3: seconds between hand-offs to the open loop while a subreddit is being read
@@ -134,10 +128,8 @@ def loop_taken(R):
     return taken
 
 
-def past_yield(reg_path, hist_paths, seed=YIELD_SEED):
-    """I3: {TICKER: {leads, keeps, requests, reddit_history_leads, subs, tier}} from (1) data/company_sub_yield.json (earlier runs'
-    per-subreddit keeps/leads/requests), (2) the run's source register (company_subs:r/<sub> entries; ticker from the collision
-    check or the discovery cache), per subreddit the larger count of the two, and (3) Reddit leads per ticker in the delivery history.
+def past_yield(reg_path, hist_paths):
+    """I3: {TICKER: {leads, keeps, requests, reddit_history_leads, subs, tier}} from the operator's source register and delivery history. Derive the ticker from the subreddit collision check or discovery cache.
     tier 0 = some yield (leads, keeps or a Reddit history lead), 2 = read before (>= 2 requests) and nothing found, 1 = unknown."""
     per_sub = {}
 
@@ -149,8 +141,6 @@ def past_yield(reg_path, hist_paths, seed=YIELD_SEED):
             e[x] = max(e[x], int(k.get(x) or 0))
         if src not in e["from"]:
             e["from"].append(src)
-    for sub, x in ((jload(seed, {}) or {}).get("subs") or {}).items():
-        add(x.get("sub") or sub, x.get("ticker"), "earlier_runs", **{k: x.get(k) for k in ("leads", "keeps", "requests")})
     try:
         reg = registry.load_register(reg_path)[0] if reg_path else {}
     except Exception:

@@ -1,5 +1,4 @@
-"""U.S. headquarters (hard gate 6), from SEC EDGAR company records (deterministic). Copied into the plugin from the workspace tool
-(tools/us_companies.py) in C1, with a live lookup that verify_leads.py uses for companies the list does not cover.
+"""U.S. headquarters (hard gate 6), from SEC EDGAR company records (deterministic). The live lookup covers companies missing from the bundled list.
 
 Rule (requirements.md gate 6): U.S.-based = business address (headquarters) in a U.S. state, DC or PR, per the company's SEC EDGAR
 record; when the record has no business address, incorporated in a U.S. state and not a foreign private issuer (files 20-F / 40-F).
@@ -11,7 +10,7 @@ Refresh the shipped list (<plugin>/data/non_us.json), monthly or with the activi
          [--out <plugin>/data/non_us.json]
   Step 3 alone works too (--fetch-missing reads every company's EDGAR record live at <= 7 requests/second with a contact User-Agent).
 Output: {rule, asof, us, non_us, no_sec_record, us_tickers, companies:[{ticker, name, hq, hq_desc, incorporated, foreign_private_issuer}]}
-(the workspace format plus asof and us_tickers, so verify_leads.py can pass covered U.S. companies without a request).
+The asof and us_tickers fields let verification use the shipped record for covered U.S. companies.
 """
 import argparse, json, os, re, sys, threading, time, urllib.error, urllib.request
 from datetime import date

@@ -1,7 +1,7 @@
 {
   "name": "microcap-activism",
   "description": "Microcap shareholder research tools",
-  "owner": { "name": "Capstone team" },
+  "owner": { "name": "Microcap Leads maintainers" },
   "plugins": [
     {
       "name": "microcap-leads",

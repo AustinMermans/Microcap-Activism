@@ -9,16 +9,16 @@ Find current holders of U.S. microcaps who recently gave a concrete reason to fa
 1. **Market cap** at or under $300M, from the deterministic yfinance tool, with source and date.
 2. **Window**: posted within the last 90 days, date taken from the live copy of the post.
 3. **Quote** appears verbatim in the live copy of the post.
-4. **Company**: the post is about the assigned company (cashtag, ticker, name, or a typo-tolerant name match), or the post is in that company's own subreddit, one that passed the plugin's subreddit check (its recent posts name the ticker or company). Branch G2, 2026-10-23, pending team confirmation.
+4. **Company**: the post is about the assigned company (cashtag, ticker, name, or a typo-tolerant name match), or the post is in that company's own subreddit, one that passed the plugin's subreddit check (its recent posts name the ticker or company).
 5. **No existing activist**: the company has no Schedule 13D or 13D/A in the last 24 months whose Item 4 (Purpose of Transaction) states activist plans (board seats or nominations, proxy contest, demands or letters to the board, pushing a sale, merger or strategic alternatives, management or governance changes, calling a special meeting), and no contested-proxy filing (PREC14A, DEFC14A) in that window. Boilerplate "acquired for investment purposes" with only a generic reservation of rights is passive and does not exclude.
 
-6. **U.S. company**: headquartered in the United States, per the business address in the company's SEC EDGAR record (when the record has no address: incorporated in a U.S. state and not a foreign private issuer). Foreign issuers listed on U.S. exchanges (for example Cayman- or BVI-incorporated companies run from China) are excluded. Confirmed by the team 2026-10-21.
+6. **U.S. company**: headquartered in the United States, per the business address in the company's SEC EDGAR record (when the record has no address: incorporated in a U.S. state and not a foreign private issuer). Foreign issuers listed on U.S. exchanges (for example Cayman- or BVI-incorporated companies run from China) are excluded.
 
 ## Collection conduct
 - Public data only, honest User-Agent, no logins, no fake accounts, never work around blocks, captchas or Cloudflare challenges.
 - No identity resolution: never link a handle to a real name, email, phone, address or accounts on other platforms. Contact happens on the platform where the person posted, or through details the person published themselves.
 - Automated collection follows each site's robots.txt. Sites that disallow automated access entirely (for example forum.microcapclub.com) are listed in the run report as manual or permission sources and never fetched.
-- **Recorded exception (team decision, 2026-10-22):** the StockTwits public API's symbol-stream paging and single-message lookups are used although its robots.txt disallows URLs with a query string for general bots. Use stays within the API's rate limits with an honest User-Agent; a licensed StockTwits data feed would remove the exception.
+- **StockTwits API exception:** the StockTwits public API's symbol-stream paging and single-message lookups are used although its robots.txt disallows URLs with a query string for general bots. Use stays within the API's rate limits with an honest User-Agent; a licensed StockTwits data feed would remove the exception.
 
 ## 2. Vetoes (the judge decides, the reviewer re-checks; any one means not a lead)
 - **V1 Not an owner.** The post lacks explicit or credible first-person implied evidence that the author currently holds the stock. Third-person shareholder talk or weak evidence alone is insufficient for delivery.
@@ -46,7 +46,7 @@ Find current holders of U.S. microcaps who recently gave a concrete reason to fa
 - **Contact priority is a second, separate judgment.** A qualified holder with a real complaint can still be a weak outreach prospect. Review the person's company-specific reasoning, operational or financial detail, concrete ask, and marginal information beyond other posts at the same company. Do not infer that an explicit stake or a vote against a split makes the person a high-priority contact. Record high / review / low with a literal excerpt and a reason. The experimental `leads-prioritize` stage keeps this judgment separate from the qualified lead count.
 - **Company research is a third, separate judgment.** An interesting valuation or business observation may merit issuer research even when the post is a weak contact; a strong contact may concern an issuer the team would not pursue. Treat claims in posts as leads for independent verification, not verified company facts. The research queue is not a delivery gate.
 - Record separate human decisions for lead qualification and contact value. Preserve the reason for each decision.
-- What the team's labels reward most: a concrete reason why management or the board is doing a bad job, from someone who is (or reads as) a holder. Explicit ownership is a plus, not a requirement; evidence that the author is an outsider or has sold out removes the post. Complaints about price alone, insults without a reason, bullish posts with a gripe, and unclear posts are not on the list.
+- Require a concrete reason why management or the board is doing a bad job, from someone who is or appears to be a current holder. Explicit ownership is a plus, not a requirement; evidence that the author is an outsider or has sold out removes the post. Complaints about price alone, insults without a reason, bullish posts with a gripe, and unclear posts are not on the list.
 - Tiers rank leads within a list (explicit owner and strong case first); they are not the quality measure.
 
 ## 5. The delivered list

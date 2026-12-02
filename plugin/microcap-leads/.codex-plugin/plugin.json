@@ -1,9 +1,8 @@
 {
   "name": "microcap-leads",
-  "version": "0.14.21",
+  "version": "0.14.22",
   "description": "Find public shareholder complaints, verify eligibility and record independent qualification review.",
-  "author": { "name": "Capstone team" },
-  "repository": "https://github.com/AustinMermans/Microcap-Activism",
+  "author": { "name": "Microcap Leads maintainers" },
   "license": "MIT",
   "skills": "./skills/"
 }

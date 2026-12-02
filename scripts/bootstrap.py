@@ -27,7 +27,7 @@ def main() -> None:
         actual = hashlib.sha256(file.read_bytes()).hexdigest()
         if actual != expected:
             raise SystemExit(f"Bundle checksum mismatch: {relative}. Re-extract the original ZIP.")
-    print(f"Verified {len(manifest['sha256'])} files from commit {manifest['source_commit']}.")
+    print(f"Verified {len(manifest['sha256'])} files for kit v{manifest['version']}.")
     if args.verify_only:
         return
     if sys.version_info < (3, 11):

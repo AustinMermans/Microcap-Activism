@@ -2,10 +2,7 @@
 decision, then a small current-rule holder/grievance cue is mixed into the sort score. The least promising part of the shortlist is
 cut before any model reads it. Code only; no tokens.
 
-Model: <plugin>/data/tier0_ranker.joblib = (TfidfVectorizer, LogisticRegression), trained on 8,265 tier-0 decisions (B1/g2, M4/g2,
-N7/g1, V1/g3 run 1 loop 1; see data/tier0_ranker.README.json). Held-out check (trained without V1): reading the top 30 percent of
-V1 run 1's shortlist kept 22/22 delivered leads and 77 percent of the first-pass keeps; top 40 percent kept 87 percent.
-The feature code below is copied from the workspace trainer (tools/train_prefilter.py) and must stay identical to it.
+The packaged model uses TF-IDF and six text features. Keep the input features compatible with the model.
 
   python ranker.py --in shortlist.jsonl [--keep 0.35 --min-keep 150 --max-keep 700] [--leads leads.json]
       prints how many posts the cut keeps, the score range of the dropped tail and (with --leads) how many of those leads survive.
@@ -20,7 +17,7 @@ import person_packets
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODEL = os.path.abspath(os.path.join(HERE, "..", "..", "..", "data", "tier0_ranker.joblib"))
 
-# ---- feature code: identical to tools/train_prefilter.py
+# ---- model input features
 MG = re.compile(r"\b(ceo|cfo|management|mgmt|board|director|insider|exec|executive|chair|founder|they|company)\b", re.I)
 ACT = re.compile(r"\b(dilut|offering|atm|reverse split|r/s|rs\b|salary|pay|bonus|comp|options?|warrant|related|promis|guidance|mislead|lie|lied|silence|update|pr\b|press release|buyback|proxy|vote|shareholders?|investors?|holders?|scam|fraud)\w*", re.I)
 OWN = re.compile(r"\b(my shares|i own|i hold|i'm long|im long|still long|bought|added|averag|bag ?holder|we |our |us\b|diluted us)", re.I)

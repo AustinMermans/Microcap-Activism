@@ -4,7 +4,7 @@ Record (one JSON per line): id, venue, url, text, author, date (ISO UTC), ticker
 Venues:
   stocktwits      public API, per ticker, newest first, pages back to the window start. Rate limit about 800 requests/hour, then HTTP 429.
   reddit_archive  Arctic Shift (public Reddit archive API): comments of whole subreddits by date, matched to the universe locally.
-  company_subs    snowball: company subreddits (r/<TICKER>, r/<TICKER>stock, r/<Name>, I1: sibling subreddits such as r/MVIS2_0) via
+  company_subs    snowball: company subreddits (r/<TICKER>, r/<TICKER>stock, r/<Name>, including sibling subreddits) via
                   Arctic Shift, comments + submissions (records use venue reddit_archive; submissions have ids reddit:t3_<id> and are
                   re-fetched for the gates from Arctic Shift); the full-window read uses the I1 depth recipe (reddit_depth.py)
   I1: every Arctic Shift request goes through one machine-wide stream (as_pace). I3: one request every 1.5 s by default
@@ -21,7 +21,6 @@ Appends to <out> and prints one JSON stats line (requests, blocked, items) for t
 import argparse, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
-UA_BROWSER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 UA_SCRIPT = "microcap-leads/1"
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "leads-verify", "scripts"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -49,7 +48,7 @@ def _gap():
 
 
 # ONE Arctic Shift request stream per machine across the sweep, the background snowball, the loop's reddit collectors and the gates'
-# re-fetches (venue probe 2026-10-23: two unpaced parallel streams drew HTTP 429 and "Timeout. Maybe slow down a bit").
+# re-fetches.
 # I3: base spacing AS_MIN_GAP = 1.5 s (MICROCAP_AS_GAP may raise it; never below 1.5 s). ADAPTIVE: an HTTP 429 or the API's timeout
 # answer doubles the shared spacing (<= AS_MAX_GAP, kept in AS_GAP_FILE so every process slows down together); after AS_RECOVER_S
 # seconds without trouble each successful request takes a quarter off again, back down to the base spacing.
@@ -475,9 +474,7 @@ MAX_SIBLINGS = 8
 
 
 def sibling_of(name, prefix):
-    """I1: a subreddit name that extends a ticker or company-name prefix the way holders name spillover subreddits: r/MVIS2_0,
-    r/MVIS_, r/MVIS2025, r/MvisInvestors, r/MVISBagholders, r/SRXH_Health_Solutions (a digit or '_' right after the prefix, or a
-    known suffix such as investors/holders/longs/dd). r/mviso or r/Mvisuals do not count. The collision check still decides."""
+    """Accept a ticker or company-name prefix followed by a digit, underscore, or a known suffix such as investors/holders/longs/dd. The collision check still applies."""
     n, p = name.lower(), prefix.lower()
     if not n.startswith(p) or n == p:
         return False
@@ -489,7 +486,7 @@ def sibling_of(name, prefix):
 
 def discover_subs(r, stats):
     """r/<TICKER>, r/<TICKER>stock(s) and r/<Name> found through Arctic Shift's subreddit search (exact names), plus (I1) sibling
-    subreddits on the ticker (3+ letters) and company-name prefixes (5+ letters): r/MVIS2_0 next to r/MVIS, at most MAX_SIBLINGS a
+    subreddits on the ticker (3+ letters) and company-name prefixes (5+ letters): up to MAX_SIBLINGS matches a
     company, in the search's order. Prefixes searched: the ticker, the short name ('Ocean Power' -> OceanPower, 'MicroVision') and
     the name's first word when it is distinctive (6+ letters, e.g. 'Ocugen', 'Tonix' is too short and is the short name already).
     Every subreddit found still has to pass the collision check before it is read."""
@@ -633,7 +630,7 @@ def main():
     ap.add_argument("--pages-per-sub", type=int, default=40)
     ap.add_argument("--cache-only", action="store_true", help="StockTwits: use cached tickers only and never call the API (for evaluation runs, to avoid rate-limit waits)")
     a = ap.parse_args()
-    robots.enforce()          # I3: the command-line collector is a collection process too (StockTwits symbol streams: team exception)
+    robots.enforce()          # I3: the command-line collector is a collection process too (StockTwits symbol streams: API exception)
     rows = json.load(open(a.universe, encoding="utf-8"))["rows"]
     if a.max_tickers:
         rows = rows[: a.max_tickers]

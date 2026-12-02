@@ -1,4 +1,4 @@
-"""I2: four venues for the per-company snowball (venue probe 2026-10-23, results/venue_probe/RANKING.md items 3-6): collectors AND
+"""I2: four venues for the per-company snowball: collectors AND
 live re-fetch (verify_leads imports live_copy from here, so collector and gate build a post's text with the same function and
 verbatim quotes survive).
 

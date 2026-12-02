@@ -25,4 +25,4 @@ Write `verdict_<k>.json` next to the input: `{"n": <posts read>, "items": [{"i":
 A grader subagent costs about 30,000 tokens before it reads a post, and it runs on the strong model, so there is one grader per loop (chunks of up to about 150 posts). The orchestrator, which runs on Opus (the model this check was calibrated on), applies it itself to chunks of 40 posts or fewer; larger chunks get their own Opus subagent. Either way the procedure and output below are the same.
 
 ## How it was calibrated
-On the I3 judge's 105 keeps from 192 historical hand-labeled posts, this check on Opus removed 8 of 12 wrong leads and 16 of 93 right ones: precision 0.89 to 0.95. Those labels predate V6, so this is historical context rather than I6 performance. Recalibrate with blind labels under the new rule.
+Measure grader quality with blind labels under the current qualification rules.

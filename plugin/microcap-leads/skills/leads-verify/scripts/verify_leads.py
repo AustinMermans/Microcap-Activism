@@ -15,7 +15,7 @@ Gates (all must pass; failures are recorded with reasons for the stage-survival 
              activist or ambiguous fails, passive passes. If EDGAR cannot be read the gate fails closed. verify_stats.gate5_live counts
              checked, failed_contest, failed_new_13d, edgar_errors.
   6 us_hq    (C1) the company is headquartered in the U.S. (requirements.md gate 6): a company in the --non-us list (format of the
-             workspace's shared/exclude/non_us.json; default <plugin>/data/non_us.json) fails; one in its us_tickers passes; any other
+             default <plugin>/data/non_us.json) fails; one in its us_tickers passes; any other
              company is looked up live in SEC EDGAR (us_companies.live_lookup: business address in a U.S. state, DC or PR; with no
              address, U.S. incorporation and not a foreign private issuer). No record or SEC unreachable = fail (cannot confirm).
              This gate cannot be skipped.
@@ -52,7 +52,6 @@ DATA = os.path.abspath(os.path.join(HERE, "..", "..", "..", "data"))
 DEFAULT_ACTIVISM = os.path.join(DATA, "activism.json")
 DEFAULT_NON_US = os.path.join(DATA, "non_us.json")
 
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 UA_SCRIPT = "microcap-leads/1"
 
 

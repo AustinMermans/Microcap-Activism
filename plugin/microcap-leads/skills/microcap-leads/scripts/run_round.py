@@ -11,7 +11,7 @@
       existing activist, U.S. headquarters; the activism and non-U.S. lists default to the plugin's snapshots in <plugin>/data), writes
       leads.json, stage statistics and metrics.json, and prints the result. If grader chunks were built but a grader verdict is missing it
       stops; if no grader chunks were built it proceeds and says "grade": "not run".
-      If the judge kept under 5 percent of 50 or more posts it stops (exit code 3) and asks for a second pass: the team kept about 10 percent, so a very low yield means the judge was too strict.
+      If the judge kept under 5 percent of 50 or more posts it stops (exit code 3) and asks for a second pass.
 Stage statistics for the survival ledger are written to DIR/stages/.
 """
 import argparse, json, os, subprocess, sys

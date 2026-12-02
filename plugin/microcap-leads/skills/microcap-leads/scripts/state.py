@@ -51,7 +51,7 @@ agents and reads these one-line outputs; code does every fact.
            work; change.org petitions), 600 s budget of its own; prefilter drains it (LOOP/cand_snowball_venues.jsonl); pick prints
            changeorg_queries (web searches for the orchestrator, answered with snowball_venues.py changeorg-add).
   I3:      Reddit throughput and priority: one Arctic Shift stream at 1.5 s (adaptive slow-down on 429 / timeout answers); the
-           background snowball reads companies by past yield (r/MVIS, r/SRXH first), first passes of 40 requests per subreddit, the
+           background snowball reads companies by past yield, first passes of 40 requests per subreddit, the
            rest afterwards, its ticker searches last; sweep.py waits while the snowball reads company subreddits. The snowball hands
            its records to the open loop as they arrive; prefilter marks LOOP/.prefilter_started first, so no hand-off lands after
            the loop's candidates were assembled, and prints the snowball's live counters (requests, companies done, handed).
@@ -117,7 +117,7 @@ PREJUDGE_CHUNK, JUDGE_CHUNK = 600, 150
 T0_KEEP_AFTER_RANK = 0.45      # tier-0 keep rate on the ranked top part (V1: 77 percent of 288 keeps in the top 30 percent of 1575)
 ORCH_LOOP_TOKENS = 40000       # the main session's own tokens per loop (not noted by state.py note; V1: 74k for one loop incl. inline grading)
 REDDIT_PAGE_BUDGET = 400       # Max market-subreddit pages per loop when this source has demonstrated qualified-lead yield.
-REDDIT_EXPLORATION_PAGES = 20  # Generic subs got zero judge keeps in 513 requests across eight saved pilot loops.
+REDDIT_EXPLORATION_PAGES = 20
 REDDIT_PAGES_PER_LEAD = 80     # Expand only from independent-QA-accepted people in the source register.
 
 
@@ -338,8 +338,6 @@ def pick(a):
             if stocktwits_scout:
                 # Experimental two-pass scan: up to 250 issuers get one page,
                 # then up to 50 current-signal issuers get two more pages.
-                # The first 140-issuer pilot finished its entire StockTwits
-                # work in 116 s and left ample collection time unused.
                 k = min(250, int(collect_s * 0.6 / 0.65), max(0, st_left - 100))
         if st["state"] == "candidate" and v.get("trial_cap"):
             k = min(k, v["trial_cap"])
@@ -407,8 +405,7 @@ def pick(a):
                          "event_companies": [t for t in tick if t in evmap]}
     # G1: TICKER-SUBREDDIT SNOWBALL. Every company with a judge keep or a lead, and every SEC event company with StockTwits activity,
     # gets its ticker and company subreddits (r/<TICKER>, r/<TICKER>stock(s), r/<Name>; name collisions rejected by the collision
-    # check) read over the whole 90-day window in the next loop, regardless of the general pick (manual sweep: r/OPTT, r/TNXP and
-    # r/Ocugen held 7 of 8 hand-found non-StockTwits leads and were never read). Once per company per run (cursor full_done).
+    # check) read over the whole 90-day window in the next loop, regardless of the general pick. Once per company per run (cursor full_done).
     snow_subs = []
     if n > 1:
         full_done = set(((jload(os.path.join(R, "cursors", "company_subs.json"), {}) or {}).get("full_done") or {}))

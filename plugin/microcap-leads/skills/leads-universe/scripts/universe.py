@@ -1,6 +1,6 @@
 """Build the company universe: U.S.-listed equities in a market-cap band, from Yahoo's screener through yfinance.
 
-Adapted from Ruben's src_capstone/universe.py (same screener query), made standalone: no package imports, JSON output, slicing for
+Use the Yahoo Finance screener with JSON output and slicing for
 parallel agents, and a few free filters (SPAC-style names, warrant/unit tickers). Market cap and its date come from the tool, never from a model.
 
 usage: python universe.py --out universe.json [--cap-min 5e6] [--cap-max 3e8] [--slice 0/4] [--sectors "Healthcare,Technology"]

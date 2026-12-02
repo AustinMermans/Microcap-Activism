@@ -1,4 +1,4 @@
-"""I2: NEW VENUES IN THE PER-COMPANY SNOWBALL (venue probe 2026-10-23: results/venue_probe/RANKING.md items 3-6). A third background
+"""I2: NEW VENUES IN THE PER-COMPANY SNOWBALL. A third background
 step beside the r/pennystocks sweep and the Reddit history snowball, started and resumed by state.py pick (ensure_background), with
 its own time budget. It reads the same companies as the Reddit snowball (snowball.py): every company with a delivered lead in the
 delivery history that is in this run's universe, and this run's keep/lead companies, most earlier leads first, then the newest lead.

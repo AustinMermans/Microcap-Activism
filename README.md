@@ -1,4 +1,4 @@
-# Attach the [ZIP](https://github.com/AustinMermans/Microcap-Activism/releases/download/v0.14.21/microcap-leads-v0.14.21.zip) and give your agent this line
+# Attach the [ZIP](https://github.com/AustinMermans/Microcap-Activism/releases/download/v0.14.22/microcap-leads-v0.14.22.zip) and give your agent this line
 
 > Open this kit, follow SETUP.md, set up my Google Sheet, and run the weekly shareholder search.
 
@@ -15,7 +15,7 @@
 
 1. **Get ready.** Check the tools and ask for a work email for SEC requests.
 2. **Set up your spreadsheet.** Use one you give the agent or make a new one in your Google account. Save the link for next week.
-3. **Check earlier runs.** Reuse the same work folder and read the list of accounts the team has already received.
+3. **Check earlier runs.** Reuse the same work folder and read your delivery history.
 4. **Choose companies.** Look for U.S.-based public companies worth up to $300 million. Check recent filings and skip companies that already have an activist.
 5. **Find public posts.** Look back 90 days for shareholders who describe a specific problem with management or the board.
 6. **Check the evidence.** Read the post, match the quote, and check the company, date, and evidence that the author still owns shares.

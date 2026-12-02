@@ -1,13 +1,11 @@
-"""I1: REDDIT DEPTH. How one accepted company subreddit is read over the run's window through Arctic Shift (venue probe 2026-10-23,
-results/venue_probe/reddit-depth.md). H1 paged every comment back to the window start; r/MVIS has about 13,500 comments in 90 days,
-so H1's 600 s reached only 2026-08-24 and missed the August offering/reverse-split days where most complaints sit.
+"""Read an accepted company subreddit over the run window through Arctic Shift.
 
 Recipe per subreddit (state in a resumable dict, so a start stopped by its time budget continues where it stopped):
   1. posts: every post in the window (paged back until the oldest post read is at or before the window start); the sum of their
      num_comments estimates the subreddit's comment volume in the window.
   2. method:
-       full    (estimated comments < FULL_MAX = 2,000, e.g. r/OceanPower): every comment, paged back to the window start;
-       keyword (larger, e.g. r/MVIS, r/MVIS2_0): in-subreddit comment body searches for KEYWORDS (about a dozen: dilution, reverse
+       full    (estimated comments < FULL_MAX = 2,000): every comment, paged back to the window start;
+       keyword (larger): in-subreddit comment body searches for KEYWORDS (about a dozen: dilution, reverse
                split, offering, warrants, CEO, management, board, vote, compensation, shareholders, lied, misleading, proxy), each
                paged back to the window start; then the full comment trees (link_id) of the threads with >= 3 keyword-hit comments
                and of financing / vote-day threads (post title names an offering, reverse split, vote, proxy, meeting, warrants...),
@@ -26,7 +24,7 @@ machine-wide Arctic Shift request stream (collect.as_pace; I3: one request every
 doubled for everyone after an HTTP 429 or the API's timeout answer and recovered after; I1 used 5 s). HTTP 422 and the API's
 "Timeout. Maybe slow down" answer are retried after a backoff (15, 30, 45 s), then the stream is left incomplete for the next start;
 never worked around. I3: no extra sleep after a request beyond the shared spacing (spacing above the base adds the difference).
-A keyword search the archive times out on (422, e.g. r/MVIS 'compensation' unbounded) is asked again, after the backoff, for a
+A keyword search the archive times out on (HTTP 422) is asked again, after the backoff, for a
 smaller range with the API's own date parameters: bounded to the window, then 30-day slices (same pace, same stream). A keyword
 stream still failing in two starts is given up and reported (coverage shows it short of the window start).
 No identity work: records carry the handle the archive shows and nothing else.
@@ -49,7 +47,7 @@ TREE_PAGES = 5
 GENERAL_SUBS = ("pennystocks", "Shortsqueeze", "smallcapstocks")
 TICKER_PAGES = 5
 SLICE_S = 30 * 86400      # I1: date slice for a search the archive times out on (HTTP 422) even when bounded to the window
-FIRST_PASS_REQUESTS = 40  # I3: requests per subreddit in its first pass (r/MVIS: posts ~4 pages + 13 keywords x 2 pages ~ 30)
+FIRST_PASS_REQUESTS = 40  # Requests per subreddit in the first pass
 KW_FIRST_PAGES = 2        # I3: pages per keyword stream in the first pass (the newest comments first)
 SKIP_AUTHORS = {"AutoModerator"}
 
@@ -120,11 +118,7 @@ def page_back(sub, kind, cur, after, stats, spacing, on_item, save=None, extra="
         if _bad(d):
             cur["errors"] += 1
             cur["last_error"] = stats.get("last_http_error") or ((d or {}).get("error") if isinstance(d, dict) else None) or "network/5xx/429"
-            # I1: HTTP 422 on a full-text search is the archive's query timeout (probe: intermittent in big subreddits; r/MVIS
-            # 'compensation' and 'misleading' failed every time unbounded). After a backoff the same search is asked for a smaller
-            # range, which the API supports: bounded to the window (after=window start), then 30-day slices. Same pace, same stream.
-            # I3: at once on the first 422 (it is the archive's query timeout, not a rate limit), after a 5 s pause (I1: a 15 s
-            # backoff and a retry first; in the I3 smoke six such 422s on r/MVIS cost about 150 s of a 300 s budget)
+            # Treat HTTP 422 as a query timeout and retry after backoff.
             if extra and cur["last_error"] in (422, "as_timeout") and mode != "sliced":
                 cur["mode"] = "bounded" if mode is None else "sliced"
                 budget.nap(5, stats)

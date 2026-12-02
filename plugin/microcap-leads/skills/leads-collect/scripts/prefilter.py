@@ -7,7 +7,7 @@ Stages (each counted for the stage-survival ledger):
   keywords    management terms AND (owner terms OR concrete-conduct terms)
   novelty     drop authors in --exclude-authors (people already shown or contacted) and ids in --exclude-ids
   author_cap  at most --max-per-author posts per author
-  ranker      only if more than --max-judge posts remain (default 250): keep the top --max-judge by a small model trained on the team's judgments (needs scikit-learn)
+  ranker      only if more than --max-judge posts remain (default 250): keep the top --max-judge by the packaged ranking model (needs scikit-learn)
 
 usage: python prefilter.py --in candidates.jsonl --out shortlist.jsonl --stats stats.json [--keep-frac 0.6] [--max-per-author 2]
                            [--exclude-authors file.txt] [--exclude-ids file.txt] [--days 90]

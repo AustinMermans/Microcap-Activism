@@ -9,10 +9,9 @@ Three entry points share one pipeline.
           C1 time budget: each venue stops at --venue-budget seconds (default 6 min) and every venue stops when the whole seed search
           (universe included) reaches --total-budget (default 12 min); records written before the stop are kept, and the venue's
           stats say stopped_at_deadline. HTTP 429: <= 20 s back-off, 3 tries, then the request is given up and counted.
-  pool    python search.py pool --round DIR [--pool SRC] [--activism LIST|none] [--exclude-authors f] [--exclude-ids f] [--chunk-size 600]
-          No requests. Copies SRC/universe.json and SRC/candidates.jsonl (read-only; default SRC = <round>/../../B1/<round basename>, node B1's
-          run of the same generation; SRC/stages/search.json must exist unless --allow-partial), drops activist companies, then the shared
-          pipeline below. Used to compare tier-0 cost on the same pool as B1.
+  pool    python search.py pool --round DIR --pool SRC [--activism LIST|none] [--exclude-authors f] [--exclude-ids f] [--chunk-size 600]
+          Re-screen the saved universe and candidates in SRC without network requests. Require SRC/stages/search.json unless
+          --allow-partial is set. Apply the activism filter and the same shortlist rules used by seed.
   expand  python search.py expand --round DIR [--venues stocktwits,reddit_archive,company_subs,ihub,stockhouse,tradingview,bluesky] [--activism LIST|none]
                             [--non-us LIST] [--exclude-authors f] [--exclude-ids f] [--st-pages 25] [--st-budget 700] [--board-pages 20]
                             [--arch-pages 120] [--sub-pages 9] [--venue-budget 480] [--total-budget 480]
@@ -304,11 +303,11 @@ def seed(a):
 
 def pool(a):
     """Re-screen another round's live pool (read-only; no requests): copy its universe.json and candidates.jsonl, then the same free
-    screen, cheap filter and tier-0 chunks as seed. Default pool: <round>/../../B1/<round basename> (node B1's run of the same generation)."""
+    screen, cheap filter and tier-0 chunks as seed."""
     R = os.path.abspath(a.round)
     prepare(R)
     t0 = time.time()
-    src = os.path.abspath(a.pool or os.path.join(os.path.dirname(os.path.dirname(R)), "B1", os.path.basename(R)))
+    src = os.path.abspath(a.pool)
     if src == R:
         raise SystemExit("--pool must be a different round directory")
     need = ["universe.json", "candidates.jsonl"] + ([] if a.allow_partial else [os.path.join("stages", "search.json")])
@@ -422,7 +421,7 @@ if __name__ == "__main__":
             p.add_argument("--venue-budget", type=int, default=360, help="seconds per venue (default 6 min)")
             p.add_argument("--total-budget", type=int, default=720, help="seconds for the whole seed search, universe included (default 12 min)")
         elif name == "pool":
-            p.add_argument("--pool", default="", help="round dir whose universe.json + candidates.jsonl to re-screen (default: B1's run of the same generation)")
+            p.add_argument("--pool", required=True, help="Directory containing saved universe.json and candidates.jsonl")
             p.add_argument("--allow-partial", action="store_true", help="do not require the pool's stages/search.json (finished search)")
         else:
             p.add_argument("--venues", default=EXPAND_VENUES); p.add_argument("--st-pages", type=int, default=25); p.add_argument("--st-budget", type=int, default=700)

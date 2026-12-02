@@ -1,6 +1,5 @@
 """G1: live SEC EDGAR check behind hard gate 5 (no existing activist). verify_leads.py calls it for every lead company that the stored
-activism snapshot does not already exclude, because the snapshot ages (V11: BARK had a contested proxy in Jan/Feb 2026 and was
-marked not activist; CTNT filed a 13D and a contested proxy and was missing from the snapshot).
+activism snapshot does not already exclude, since new filings can arrive after the snapshot date.
 
 For one ticker:
   1. CIK from sec.gov/files/company_tickers.json (or the snapshot row), submissions from data.sec.gov/submissions/CIK##########.json
@@ -14,7 +13,7 @@ For one ticker:
 SEC fair access: User-Agent with a contact address, at most 5 requests per second here, 403/429 backed off and never bypassed.
 Every response is cached in the given directory for the run (one directory per run; nothing is shared across runs).
 
-CLI (smoke test): python edgar_live.py --tickers BARK,CTNT,OPTT --cache DIR [--asof 2026-10-21] [--activism LIST]
+CLI (smoke test): python edgar_live.py --tickers TICKER1,TICKER2 --cache DIR [--asof YYYY-MM-DD] [--activism LIST]
 """
 import argparse, json, os, re, sys, time, urllib.error, urllib.request
 from datetime import date, timedelta

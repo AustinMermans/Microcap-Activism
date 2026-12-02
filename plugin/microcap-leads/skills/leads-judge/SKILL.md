@@ -49,4 +49,4 @@ A chunk that is mostly noise can rightly keep nothing; code compares each chunk'
 You cost about 30,000 tokens before reading a post, so the orchestrator gives you about 150 posts at once. Every extra print, file read, script or explanation is paid again in tokens: two or three show calls, each followed by one write call, is the whole job.
 
 ## How it was calibrated
-On 192 historical hand-labeled posts, the I3 prompt on Haiku scored precision 0.93 to 0.94 (dev and held-out test) at recall about 0.65; a second agent raised its precision to 0.95. Those labels and scores predate V6. They do not establish precision or recall under the new split/dilution rule. Recalibrate I6 on blind, current-policy labels before reporting a modeled quality rate. The 1-5 scores rank only posts that pass the current three conditions.
+Use blind labels under the current qualification rules before reporting precision or recall. Scores rank posts that already pass the qualification rules.

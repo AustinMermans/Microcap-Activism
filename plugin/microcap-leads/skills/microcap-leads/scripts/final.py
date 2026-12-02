@@ -161,7 +161,7 @@ def main():
     n0 = len(merged)
     merged = [l for l in merged if l["ticker"].upper() not in nus]
     n_nus = n0 - len(merged)
-    # V11: the team's rule from batch-03 ("1 is just gonna be = no"): a lead the judge scored 1 on ownership or criticism is not delivered
+    # Exclude leads scored 1 on ownership or criticism.
     n1 = len(merged)
     merged = [l for l in merged if not (l.get("owner_score") == 1 or l.get("crit_score") == 1)]
     n_score1 = n1 - len(merged)

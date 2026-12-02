@@ -1,8 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "microcap-leads",
-  "version": "0.14.21",
+  "version": "0.14.22",
   "description": "Find and verify public posts from current U.S. microcap shareholders with concrete management or board grievances. Records the collection, review, qualification, delivery, token and time funnel. Human contact approval is separate.",
-  "author": { "name": "Capstone team" },
-  "repository": "https://github.com/AustinMermans/Microcap-Activism"
+  "author": { "name": "Microcap Leads maintainers" }
 }

@@ -28,7 +28,7 @@ Write `<work>/decisions.json` as `{"<accession>": {"activist": true|false, "why"
 `python scripts/activism.py decide --work <work dir> --decisions <work>/decisions.json --out <list>` refuses while any ambiguous filing is undecided. The list has one row per company with any 13D or contested proxy: `activist` true or false, filer, form, filing date, URL, an Item 4 excerpt and the reason.
 
 ## 4b. Recheck a few companies (no full rescan)
-`python scripts/activism.py recheck --out <list> --tickers T1,T2 --work <work dir> [--decisions <file>]` re-scans only those companies and replaces their rows (a contested proxy, any of PREC14A, DEFC14A, DFAN14A, PRRN14A, PREC14C, DEFC14C, marks a company activist by itself; an ambiguous 13D needs a decision). Use it when a live gate-5 failure or the news shows the list missed a company (G1: BARK and CTNT were rechecked this way).
+`python scripts/activism.py recheck --out <list> --tickers T1,T2 --work <work dir> [--decisions <file>]` re-scans only those companies and replaces their rows (a contested proxy, any of PREC14A, DEFC14A, DFAN14A, PRRN14A, PREC14C, DEFC14C, marks a company activist by itself; an ambiguous 13D needs a decision). Use it when a live gate-5 failure or the news shows the list missed a company.
 
 ## Using the list
 Pass the list path as `--activism <list>` to `search.py seed` and `search.py expand` (activist companies are not searched), to `run_round.py finish` (hard gate 5 drops their leads with the reason `activism: existing activist`), and to `final.py`. Refresh monthly or before a big run. Boilerplate "acquired for investment purposes" with only a generic reservation of rights is passive and never excludes a company.

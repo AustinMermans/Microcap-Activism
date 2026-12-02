@@ -56,4 +56,4 @@ Attach the release ZIP to your agent, or extract it in a persistent folder the a
 
 ## Version and limits
 
-The manifest identifies the Git commit used to build the archive. Host access to attachments, public websites, independent review and the workbook is checked in each installation.
+The manifest identifies the kit version and records the checksum of each packaged file. Host access to attachments, public websites, independent review and the workbook is checked in each installation.

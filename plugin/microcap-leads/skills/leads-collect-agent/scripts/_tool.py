@@ -213,7 +213,7 @@ def pull_stocktwits(ctx, r, pages, from_start):
             rb = ctx.stats.get("robots_disallowed", 0)
             d = collect.get_json(f"https://api.stocktwits.com/api/2/streams/symbol/{t}.json" + (f"?max={maxid}" if maxid else ""), collect.UA_SCRIPT, stats=ctx.stats)
             if ctx.stats.get("robots_disallowed", 0) > rb:
-                # I3 (O6/E3): only symbol streams and single messages are under the team exception; anything else robots.txt refuses
+                # I3 (O6/E3): only symbol streams and single messages are covered by the API exception; anything else robots.txt refuses
                 more = False; note = "disallowed by robots.txt"; break
             n += 1
             if not d or not d.get("messages"):

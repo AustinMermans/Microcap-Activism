@@ -3,7 +3,7 @@
 Usage: python run_metrics.py --run RUN --out run_metrics.json [--human-labels contact_labels.csv]
 Human labels: id,human_quality_decision,contact_decision (Good/Bad/Unclear;
 Yes/No/Unclear). A contact Yes counts only after a Good quality decision.
-Works on standard plugin runs and the 2026-11-10 segmented run audit.
+Works with standard and segmented collection runs.
 """
 import argparse
 import csv

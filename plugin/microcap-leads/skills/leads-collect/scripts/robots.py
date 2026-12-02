@@ -1,4 +1,4 @@
-"""O6: robots.txt compliance for every AUTOMATED collection request (team rule, generation O).
+"""Robots.txt policy for automated collection requests.
 I2: copied from node F2 into this lineage for the new snowball venues (snowvenues.py checks policy() for every collection request
 and every gate re-fetch of a Substack, change.org, wallstreet-online.de or Bluesky URL).
 I3: enforced for the older venues too, as in O6/E3: collect.get_json (StockTwits, Arctic Shift) and boards.fetch (iHub, Stockhouse,
@@ -18,7 +18,7 @@ re-fetch of an already collected post is verification and keeps its own code (ga
 
 policy(url) -> {"host", "robots": found|none|blocked|unreachable, "allowed": bool, "rule": the deciding line or None}
 check(url, stats) -> (ok, why). A refused URL is never requested; stats["robots_disallowed"] is counted instead.
-Known hosts at build time (2026-10-22, live check): api.stocktwits.com (redirects to api-gw-prd.stocktwits.com/robots.txt) disallows
+Known host rules: api.stocktwits.com (redirects to api-gw-prd.stocktwits.com/robots.txt) disallows
 "/*?" for '*', so a symbol stream's first page is allowed and the older pages (?max=) are not; investorshub.advfn.com disallows
 "/*?searchstr=" (the board search), board pages and ?nextStart= are allowed; www.reddit.com disallows everything (the plugin never
 fetches it: Reddit posts come from the Arctic Shift archive, which allows all); stockhouse.com allows /companies/bullboard;
@@ -184,7 +184,7 @@ def host_of(url):
     return h[4:] if h.startswith("www.") else h
 
 
-# Team exception (decided 2026-10-22, recorded in requirements.md and PROCESS_LOG.md): StockTwits API paging of public symbol streams and
+# StockTwits API exception: StockTwits API paging of public symbol streams and
 # single-message lookups, although the API host's robots.txt disallows "/*?" for '*'. Public API, within its rate limits, honest
 # User-Agent, nothing bypassed. Every other host and path keeps the robots.txt check (E3 check: conversation streams removed;
 # they are not in the recorded exception and no tool used them).
@@ -201,7 +201,7 @@ def policy(url):
     allow_prefixes = TEAM_EXCEPTIONS.get(p.netloc.lower(), ())
     if any((p.path or "").startswith(x) for x in allow_prefixes):
         return {"host": p.netloc.lower(), "robots": "team_exception", "allowed": True,
-                "rule": "team exception 2026-10-22: StockTwits public API paging (robots.txt disallows /*? for '*')"}
+                "rule": "StockTwits API exception: StockTwits public API paging (robots.txt disallows /*? for '*')"}
     e = _entry(base_of(url))
     out = {"host": p.netloc.lower(), "robots": e["robots"], "allowed": True, "rule": None}
     if e["robots"] in ("blocked", "unreachable"):

@@ -1,5 +1,4 @@
 {
- "note": "O0 source-register seed. market_subs: the fixed MARKET_SUBS list of V1-V11 (state trial: they ran before). candidate_subs: the workspace subreddit-probe list (tools/subreddit_probe.py SUBS; no probe results existed at build time), untried (state candidate). The register (./microcap-leads-sources.json) takes over after the first run.",
  "market_subs": ["pennystocks", "stocks", "investing", "ValueInvesting", "StockMarket", "Shortsqueeze", "RobinHoodPennyStocks", "smallcapstocks", "wallstreetbets", "SecurityAnalysis"],
  "candidate_subs": ["microcap", "Microcaps", "microcapstocks", "smallcap", "SqueezePlays", "Biotechplays", "biotech", "weedstocks", "uraniumsqueeze", "OTCstocks", "Daytrading", "wallstreetbetsELITE", "Undervalued", "dividends", "stocksandtrading", "10xPennyStocks"]
 }
