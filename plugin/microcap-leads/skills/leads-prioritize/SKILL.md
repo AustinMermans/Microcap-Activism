@@ -5,7 +5,7 @@ description: Review already-qualified shareholder leads for contact value and se
 
 # Prioritize qualified contacts
 
-The hard gates and current-holder/independent-grievance rules in `../microcap-leads/references/requirements.md` are unchanged. Review only leads that already passed them. A qualified unhappy holder is a candidate; the client's contact priority is a separate judgment. Do not turn this review into an additional hard gate until blind labels establish a threshold.
+Review only leads that passed the gates and the qualification rules in `../microcap-leads/references/requirements.md`. A qualified unhappy holder is a candidate; contact priority is a separate judgment. Do not turn this review into an additional hard gate until blind labels establish a threshold.
 
 Read each lead's full post once and compare posts at the same company for repeated arguments. Write `contact_review.json` as a top-level JSON array with one item per input lead:
 
@@ -24,4 +24,4 @@ Read each lead's full post once and compare posts at the same company for repeat
 
 Run `python scripts/prioritize.py --leads leads.json --review contact_review.json --out leads_contact_priority.json --report contact_priority_report.json`. It validates every ID and literal excerpt, then writes a shadow ranked view and a count by priority. Report the qualified count and high-contact count separately. The threshold and reviewer agreement must be tested on blind team labels before this stage changes the default delivery or stop logic.
 
-Chris's notes on `Grok filter #1` informed these prompts, but they are not a binary training set: many say only “worthless” without distinguishing whether the person, post, or issuer failed. Do not use older team labels under prior definitions to calibrate or claim precision. Before priority changes search or delivery, obtain blind current-definition labels on qualification, contact value, and issuer research separately, including a sample of posts the ranker dropped.
+Before priority changes search or delivery, obtain blind labels under the current rules for qualification, contact value, and issuer research. Include a sample of posts the ranker dropped.

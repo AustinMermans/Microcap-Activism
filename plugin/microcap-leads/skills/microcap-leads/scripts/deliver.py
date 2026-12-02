@@ -1,4 +1,4 @@
-"""Deliver a run (V1): the final list and the client's files, all written by code from leads that passed the gates.
+"""Deliver a run (V1): the final list and run files, all written by code from leads that passed the gates.
 
   python deliver.py --run RUN [--out-dir .] [--target 100]
 

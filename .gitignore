@@ -6,6 +6,7 @@ __pycache__/
 
 # Local runs and build output are never part of the plugin release.
 dist/
+work/
 .venv/
 .pytest_cache/
 plugin/microcap-leads-workspace/

@@ -17,8 +17,10 @@ import argparse, json, os, re, sys, threading, time, urllib.error, urllib.reques
 from datetime import date
 
 US = set("AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC PR".split())
-UA = "microcap-leads research (contact: amermans@ucsd.edu)"
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "leads-activism", "scripts"))
+from request_identity import sec_user_agent  # noqa: E402
+
 DEFAULT_OUT = os.path.abspath(os.path.join(HERE, "..", "..", "..", "data", "non_us.json"))
 RULE = "U.S.-based = business address (headquarters) in a U.S. state, DC or PR, per SEC EDGAR"
 _lock, _last, _tickers = threading.Lock(), [0.0], {}
@@ -46,6 +48,7 @@ def sec_get(url, cache=None, rps=7.0):
         if os.path.exists(cf):
             raw = open(cf, encoding="utf-8").read()
             return json.loads(raw) if raw else None
+    user_agent = sec_user_agent()
     for attempt in range(3):
         with _lock:
             wait = 1.0 / min(rps, 8.0) - (time.time() - _last[0])
@@ -53,7 +56,7 @@ def sec_get(url, cache=None, rps=7.0):
                 time.sleep(wait)
             _last[0] = time.time()
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=30) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": user_agent}), timeout=30) as r:
                 raw = r.read().decode("utf-8", "replace")
             if cache:
                 os.makedirs(cache, exist_ok=True)

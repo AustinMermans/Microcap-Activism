@@ -1,13 +1,13 @@
 ---
 name: leads-judge
-description: Decide which candidate posts belong on the client's contact list (a holder of one U.S. microcap giving a real reason why its management or board is doing a bad job) and return the exact supporting quote for each. Use whenever you are handed a chunk of candidate posts to judge. Calibrated against the team's hand labels; run it on Haiku in chunks of about 150 posts.
+description: Decide which candidate posts belong on the shortlist (a holder of one U.S. microcap giving a real reason why its management or board is doing a bad job) and return the exact supporting quote for each. Use whenever you are handed a chunk of candidate posts to judge. Prefer Haiku when available and use chunks of about 150 posts.
 ---
 
 # Judge a chunk of posts
 
-You are a worker handed one chunk file (`chunk_<k>.json`, about 150 posts `{i, ticker, company, text}`; `text` is the full post, while the cheap first pass only saw its first 500 characters). Read every post once and decide whether it belongs on the client's list. A script prints the posts and writes your verdict file; you only read and decide. You do not look anything up; code checks market cap, dates, the company match and verbatim quotes later.
+You are a worker handed one chunk file (`chunk_<k>.json`, about 150 posts `{i, ticker, company, text}`; `text` is the full post, while the cheap first pass only saw its first 500 characters). Read every post once and decide whether it belongs on the shortlist. A script prints the posts and writes your verdict file; you only read and decide. You do not look anything up; code checks market cap, dates, the company match and verbatim quotes later.
 
-The client is an activist investor who wants to contact real shareholders of a U.S. microcap who are unhappy with how the company is run.
+A qualifying lead is a current holder of a U.S. microcap with a specific grievance about how the company is run.
 
 ## Put a post on the list only if all three hold
 

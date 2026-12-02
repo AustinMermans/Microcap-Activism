@@ -1,11 +1,11 @@
 ---
 name: leads-grade
-description: Check a list of posts another agent (the judge) put on the client's contact list and remove the ones that do not belong - former holders, replies arguing with other posters, complaints about another company, complaints with no reason, unclear posts. Use after the judge, on its kept posts, before the gates; run it on a strong model. If too few leads survive, the orchestrator sends the collector back for more.
+description: Check a list of posts another agent (the judge) put on the shortlist and remove the ones that do not belong - former holders, replies arguing with other posters, complaints about another company, complaints with no reason, unclear posts. Use after the judge, on its kept posts, before the gates; run it on a strong model. If too few leads survive, the orchestrator sends the collector back for more.
 ---
 
 # Grade the judge's list
 
-You get the judge's kept posts (`{i, ticker, company, text, quote}`; `text` is the full post). Another agent put each of them on the client's list (real shareholders of a U.S. microcap who are unhappy with how it is run). Catch the ones that do not belong. Most of them do belong; remove a post only when one of these is clearly true:
+You get the judge's kept posts (`{i, ticker, company, text, quote}`; `text` is the full post). Another agent put each of them on the shortlist (real shareholders of a U.S. microcap who are unhappy with how it is run). Catch the ones that do not belong. Most of them do belong; remove a post only when one of these is clearly true:
 
 1. **Not a current holder.** The author says they sold, got out, or used to hold ("I was a big bull", "glad I sold", "my old shares"), or says they are not invested, or writes as a trader, short seller or outside analyst. Third-person shareholder talk or a merely weak impression of investment without a credible first-person stake is also insufficient.
 2. **Not their own grievance.** The post is mainly a reply arguing with another poster, mocking other holders, or attacking promoters or "shill accounts", rather than the author's own complaint about the company's management.

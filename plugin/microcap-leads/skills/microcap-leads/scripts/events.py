@@ -27,8 +27,7 @@ Each event: {type, label, form, date, url, adsh, weight, source}. Search-priorit
 restatement 5, going_concern 4, deficiency_notice 4, late_filing 3, pay_plan 3, atm_offering 1, dilutive_offering 1,
 share_authorization 1, reverse_split 0.5, resale_registration 0.5, preliminary_proxy 0.5. Split or financing alone is not a
 qualifying complaint, so it remains visible as event context without dominating search order. Company score sums distinct event types,
-x 1.0 when the newest such filing is <= 10 days old, else x 0.75. The company's TOP event (highest weight, then newest) is what the
-client sees on each lead (final.py attaches it).
+x 1.0 when the newest such filing is <= 10 days old, else x 0.75. The company's TOP event (highest weight, then newest) is attached as context to each lead by final.py.
 
 Writes RUN/events.json: {asof, window, method, requests, throttled, errors, seconds, stopped, sources{daily_index_days, daily_index_missing,
 text_queries{type: {total, hits, pages, in_universe}}}, companies_scanned, companies_with_events, by_type{type: companies}, order[tickers by
@@ -43,7 +42,9 @@ from datetime import date, datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-UA = "microcap-leads research (contact: amermans@ucsd.edu)"
+sys.path.insert(0, os.path.join(HERE, "..", "..", "leads-activism", "scripts"))
+from request_identity import PROJECT_USER_AGENT, sec_user_agent  # noqa: E402
+
 RPS_CAP = 8.0
 REGISTER_KEY = "pivot:sec_events"
 
@@ -103,13 +104,14 @@ class Sec:
             if time.time() >= self.deadline:
                 self.stopped = self.stopped or "time budget"
                 return None
+            user_agent = sec_user_agent()
             wait = self.gap - (time.time() - self.last)
             if wait > 0:
                 time.sleep(wait)
             self.last = time.time()
             self.requests += 1
             try:
-                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "identity"}), timeout=40) as r:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": user_agent, "Accept-Encoding": "identity"}), timeout=40) as r:
                     raw = r.read().decode("utf-8", "replace")
                 open(cf, "w", encoding="utf-8").write(raw)
                 return raw
@@ -181,7 +183,7 @@ def scan(a):
     start = today - timedelta(days=a.days)
     out = {"asof": today.isoformat(), "window": {"start": start.isoformat(), "end": today.isoformat(), "days": a.days},
            "method": "EDGAR daily form index (form-level events) + EDGAR full-text search (text events), last --days days; see events.py",
-           "user_agent": UA, "sources": {"daily_index_days": 0, "daily_index_missing": 0, "text_queries": {}}}
+           "user_agent": PROJECT_USER_AGENT, "sources": {"daily_index_days": 0, "daily_index_missing": 0, "text_queries": {}}}
     # 1. ticker <-> CIK
     raw = sec.get("https://www.sec.gov/files/company_tickers.json")
     t_of_cik = {}

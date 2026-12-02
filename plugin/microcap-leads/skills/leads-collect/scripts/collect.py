@@ -22,7 +22,7 @@ import argparse, json, os, re, sys, time, urllib.error, urllib.parse, urllib.req
 from datetime import datetime, timedelta, timezone
 
 UA_BROWSER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-UA_SCRIPT = "script:microcap-leads:v0.4 (research; contact: amermans@ucsd.edu)"
+UA_SCRIPT = "microcap-leads/1"
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "leads-verify", "scripts"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from match_company import name_variants  # noqa: E402

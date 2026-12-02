@@ -1,7 +1,6 @@
 """Activism exclusion list: which universe companies already have an activist, per Schedule 13D Item 4 and contested-proxy filings.
 
-Not a lead source. The client does not want leads at companies where an activist is already engaged, so verify_leads.py
-drops leads at companies marked activist=true here (reason 'activism: existing activist 13D').
+This list supports verify_leads.py, which excludes companies marked activist=true here (reason 'activism: existing activist 13D').
 
   recheck python activism.py recheck --out LIST --tickers T1,T2 --work DIR [--months 24] [--decisions decisions.json]
           G1: re-scan only these companies (no full rescan) and replace their rows in LIST (asof unchanged; each rechecked row gets
@@ -29,7 +28,7 @@ SEC fair access: <= --rps requests/second (default 7, cap 8), User-Agent with co
 import argparse, html, json, os, re, sys, time, urllib.error, urllib.request
 from datetime import date, datetime, timedelta
 
-UA = "microcap-leads research (contact: amermans@ucsd.edu)"
+from request_identity import sec_user_agent
 FORMS = {"SC 13D", "SC 13D/A", "SCHEDULE 13D", "SCHEDULE 13D/A"}
 CONTESTED = {"PREC14A", "DEFC14A", "DFAN14A", "PRRN14A", "PREC14C", "DEFC14C"}   # G1: all contested-solicitation forms
 
@@ -47,13 +46,14 @@ def fetch(url, cache_dir, rps, as_json=False):
         STATS["cache_hits"] += 1
         raw = open(cf, encoding="utf-8").read()
         return json.loads(raw) if as_json and raw else (raw or None)
+    user_agent = sec_user_agent()
     for attempt in range(4):
         wait = 1.0 / min(rps, 8.0) - (time.time() - _last[0])
         if wait > 0:
             time.sleep(wait)
         _last[0] = time.time()
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=40) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": user_agent}), timeout=40) as r:
                 STATS["requests"] += 1
                 raw = r.read().decode("utf-8", "replace")
             open(cf, "w", encoding="utf-8").write(raw)

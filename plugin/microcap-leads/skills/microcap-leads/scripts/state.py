@@ -557,7 +557,7 @@ def prefilter(a):
             k = (r["id"], r.get("ticker_hint"))
             if k not in seen:
                 seen.add(k); recs.append(r)
-    # O0: people delivered by earlier runs (the delivery history) are excluded unless the client asked to re-surface them
+    # O0: people delivered by earlier runs (the delivery history) are excluded unless the operator requested repeats
     hx = {"posts": 0, "people": 0, "include_history_repeats": bool(cfg.get("include_history_repeats"))}
     if not cfg.get("include_history_repeats"):
         hkeys = set(search.lines(os.path.join(R, "history_persons.txt")))

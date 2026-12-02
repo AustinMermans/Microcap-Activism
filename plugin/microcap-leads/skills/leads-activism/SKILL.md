@@ -5,7 +5,7 @@ description: Build or refresh the activism exclusion list - U.S. microcaps that 
 
 # Activism exclusion list (hard gate 5)
 
-The client wants to be the first activist at a company, so leads at companies that already have one are dropped. Code reads EDGAR and sorts the clear cases; you read the ambiguous Item 4 texts and decide. Script: `scripts/activism.py` (Python, `PYTHONWARNINGS=ignore`, `PYTHONUTF8=1`). SEC fair access: at most 7 requests per second with a contact User-Agent, built in; a throttle answer is waited out, never bypassed.
+Exclude leads at companies where an activist is already involved. Code reads EDGAR and sorts the clear cases; you read the ambiguous Item 4 texts and decide. Script: `scripts/activism.py` (Python, `PYTHONWARNINGS=ignore`, `PYTHONUTF8=1`). SEC fair access: at most 7 requests per second with a contact User-Agent, built in; a throttle answer is waited out, never bypassed.
 
 ## 1. Is the list fresh?
 `python scripts/activism.py fresh --out <list> [--max-age-days 30]` prints `{exists, asof, age_days, fresh, activist}`. If `fresh` is true, stop: use the list as it is.

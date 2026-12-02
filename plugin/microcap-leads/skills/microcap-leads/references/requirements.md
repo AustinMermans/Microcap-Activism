@@ -2,8 +2,8 @@
 
 This file is the source of truth for what a lead is. The plugin must work from a clean Claude Code install with nothing else present: no memory, no other plugins, no user instructions. So every rule the skills follow lives here or in the skill files, never outside the plugin.
 
-## What the client wants
-Real people who own a U.S. microcap and recently complained, concretely, about how it is run. The client wants to be the first activist at the company, so companies that already have one are excluded. The list must draw on several sites.
+## Which leads qualify
+Find current holders of U.S. microcaps who recently gave a concrete reason to fault management or the board. Exclude companies with existing activist involvement and draw leads from several sites.
 
 ## 1. Hard gates (code; must pass for 100 percent of delivered leads)
 1. **Market cap** at or under $300M, from the deterministic yfinance tool, with source and date.
@@ -42,10 +42,10 @@ Real people who own a U.S. microcap and recently complained, concretely, about h
 **Sincerity**: `2` measured, `1` heated or hyperbolic but serious (`0` is veto V4).
 
 ## 4. Quality and ranking
-- **Quality of a list = the share of its leads the team would call "fine to have on the client's list"** under the current qualification rule. Target: 100 percent. Measure it with new hand labels that apply V6; older labels may reflect the previous split/dilution policy. See the workspace's `calibration/SCORING.md` for the historical scoring process.
+- **List quality is the share of leads that human reviewers accept under the current rules.** Use current human ratings in Lead Review. Leave quality unmeasured until reviewed.
 - **Contact priority is a second, separate judgment.** A qualified holder with a real complaint can still be a weak outreach prospect. Review the person's company-specific reasoning, operational or financial detail, concrete ask, and marginal information beyond other posts at the same company. Do not infer that an explicit stake or a vote against a split makes the person a high-priority contact. Record high / review / low with a literal excerpt and a reason. The experimental `leads-prioritize` stage keeps this judgment separate from the qualified lead count.
 - **Company research is a third, separate judgment.** An interesting valuation or business observation may merit issuer research even when the post is a weak contact; a strong contact may concern an issuer the team would not pursue. Treat claims in posts as leads for independent verification, not verified company facts. The research queue is not a delivery gate.
-- Chris's 2026-11-02 filter comments are a small, mixed feedback sample. “Worthless” can mean a weak person, weak post, or weak company, and descriptive comments are not binary approvals. Do not train a model or set an exclusion threshold from those notes alone. Keep their exact wording and source row for adjudication.
+- Record separate human decisions for lead qualification and contact value. Preserve the reason for each decision.
 - What the team's labels reward most: a concrete reason why management or the board is doing a bad job, from someone who is (or reads as) a holder. Explicit ownership is a plus, not a requirement; evidence that the author is an outsider or has sold out removes the post. Complaints about price alone, insults without a reason, bullish posts with a gripe, and unclear posts are not on the list.
 - Tiers rank leads within a list (explicit owner and strong case first); they are not the quality measure.
 

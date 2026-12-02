@@ -23,7 +23,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "leads-activism", "scripts"))
 import activism as act  # noqa: E402  (classify, parse_filing, FORMS)
 
-UA = act.UA
+from request_identity import sec_user_agent  # noqa: E402
+
 CONTEST_FORMS = {"PREC14A", "DEFC14A", "DFAN14A", "PRRN14A", "PREC14C", "DEFC14C"}
 MONTHS = 24
 RPS = 5.0
@@ -58,13 +59,14 @@ class Gate5Live:
             if raw == "":
                 return None
             return json.loads(raw) if as_json else raw
+        user_agent = sec_user_agent()
         for attempt in range(4):
             wait = 1.0 / self.rps - (time.time() - self._last)
             if wait > 0:
                 time.sleep(wait)
             self._last = time.time()
             try:
-                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "identity"}), timeout=40) as r:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": user_agent, "Accept-Encoding": "identity"}), timeout=40) as r:
                     self.stats["requests"] += 1
                     raw = r.read().decode("utf-8", "replace")
                 open(cf, "w", encoding="utf-8").write(raw)

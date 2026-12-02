@@ -28,7 +28,7 @@ from __future__ import annotations
 import json, os, re, shutil, subprocess, threading, time, urllib.error, urllib.parse, urllib.request
 
 TOKEN = "microcap-leads"
-UA = "script:microcap-leads:v0.4 (research; contact: amermans@ucsd.edu)"
+UA = "microcap-leads/1"
 CURL = shutil.which("curl") or shutil.which("curl.exe")
 TTL = 24 * 3600
 UNREACHABLE_TTL = 60  # Fail closed, but retry a transient robots fetch within the same run.

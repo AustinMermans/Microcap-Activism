@@ -28,7 +28,7 @@ from __future__ import annotations
 import html as htmlmod, json, os, re, shutil, subprocess, sys, threading, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
-UA = "script:microcap-leads:v0.4 (research; contact: amermans@ucsd.edu)"
+UA = "microcap-leads/1"
 CURL = shutil.which("curl") or shutil.which("curl.exe")
 VENUES = ("ihub", "tradingview", "bluesky", "stockhouse")
 # V2: >= 2 s between requests to iHub and to Stockhouse (V1 run 1: about 40 percent of their requests were challenged at 1.0-1.2 s)

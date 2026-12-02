@@ -1,4 +1,4 @@
-"""Code checks over a delivered leads.json (V1). No network: it re-checks what the gates already proved, on the file the client gets.
+"""Code checks over a delivered leads.json (V1). No network: it re-checks what the gates already proved, on the delivered file.
 
   python check_output.py --leads leads.json [--days 90] [--cap-max 3e8] [--out checks.json]
 

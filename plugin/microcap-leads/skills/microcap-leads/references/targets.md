@@ -3,7 +3,7 @@
 ## Targets
 - 100 leads per full run.
 - A minimum number of distinct people (one lead per person).
-- Concentration: leads per company (mean and max); more per company is better for the client, who wants situations where many holders are unhappy.
+- Track the mean and maximum number of leads per company.
 - A dollar and time budget per run (the round config states it).
 
 ## Hard gates (must pass for 100 percent of delivered leads)

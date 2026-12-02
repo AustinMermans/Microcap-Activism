@@ -1,11 +1,9 @@
 # Shared spreadsheet map
 
-Workbook: [Disgruntled Shareholder Log (X sweeps)](https://docs.google.com/spreadsheets/d/1KXbhO6XB0Yu6eIqMZ48jS6v0Qn4ul7vyxiLSQ37TPlI/edit), ID `1KXbhO6XB0Yu6eIqMZ48jS6v0Qn4ul7vyxiLSQ37TPlI`. These headers were read on 2026-11-30. **Read live row 1 again before writing** and align cells by header name. If anything differs, stop to update the mapping. Append only; use Run ID in column A to check for existing rows.
+Use the workbook saved for this run's work folder. For a new workbook, run `workbook_setup.py plan` for its tabs and starting rows. **Read live row 1 before writing** and align cells by header name. Preserve existing tabs and rows. Append only and use Run ID to check for existing rows.
 
 | Tab | Purpose | Write rule |
 | --- | --- | --- |
-| `Log` | Professor's entries | Never modify |
-| `Grok filter #1` | Professor's filter and comments | Read-only; never modify |
 | `Agent Instructions` | Workbook policy | Read; never modify |
 | `Plugin Leads` | Final accepted lead list | One row per final `leads.json` entry |
 | `Plugin Runs` | One summary per run, including partial/failed | Exactly one row per Run ID |
@@ -15,7 +13,7 @@ Workbook: [Disgruntled Shareholder Log (X sweeps)](https://docs.google.com/sprea
 
 `Plugin Leads` (A:AO): `Run ID | Run Date (PT) | Company | Ticker | Market Cap (USD) | Shareholder Assessment | Market Cap Source | Market Cap As Of (UTC) | Complaint Category | Complaint Summary | Author | Post Date (UTC) | Post URL | Media Site | Repeat? | Notes | Verbatim Quote | Full Post Text | Owner Evidence | Tier | Verification Route | Lead ID | Rank | Owner Score | Complaint Score | Strength | Venue | Found By | Complaint Specificity | Tags | Judge Reason | Company Match | Other Cashtags | Flags | Event Type | Event Label | Event Form | Event Date | Event URL | Event Score | Event Types`.
 
-Map `company`, `ticker`, `market_cap_usd`, `market_cap_source`, `market_cap_asof`, `author`, `post_date`, `url`, `site`, `quote`, `text`, `owner_evidence`, `tier`, `verified_via`, `id`, `rank`, `owner_score`, `crit_score`, `strength`, `venue`, `found_by`, and `event_*` directly from the delivered lead. `Shareholder Assessment` is `explicit` or `implicit` only if the independent QA verdict supports it; never populate `unlikely` on a delivered lead. `Repeat?` is `Yes` only if the same post or same site+handle+company already appears in `Log` or `Plugin Leads`; new people across runs are still required by the plugin's delivery history. Optional complaint/other fields stay blank when not in the output. Do not generate a summary, quote, or judgment from memory.
+Map `company`, `ticker`, `market_cap_usd`, `market_cap_source`, `market_cap_asof`, `author`, `post_date`, `url`, `site`, `quote`, `text`, `owner_evidence`, `tier`, `verified_via`, `id`, `rank`, `owner_score`, `crit_score`, `strength`, `venue`, `found_by`, and `event_*` directly from the delivered lead. `Shareholder Assessment` is `explicit` or `implicit` only if the independent QA verdict supports it; never populate `unlikely` on a delivered lead. `Repeat?` is `Yes` only if the same post or same site+handle+company already appears in a prior delivery tab; new people across runs are still required by the plugin's delivery history. Optional complaint/other fields stay blank when not in the output. Do not generate a summary, quote, or judgment from memory.
 
 `Plugin Runs` (A:AY): `Run ID | Run Date (PT) | Week Of (Monday) | Plugin Ref | Scope / Venues | Lookback Days | Market Cap Ceiling USD | Target Leads | Delivered Leads | Distinct People | Companies | Posts Collected | Shortlist | Judged | Gates Passed | New Tokens | Cache Read Tokens | Agent Seconds | Wall Seconds | Tokens / Lead | Wall Seconds / Lead | Token Coverage | Status | Notes | Run Started (UTC) | Run Ended (UTC) | Main Model | Main Effort | Net New Leads | Human Reviewed | Human Accepted | Human Accepted Share | Sites With Leads | Largest Site Share | Companies With 2+ Leads | Blocked / Skipped Sources | External Cost USD | Gate Spec Ref | Contact Reviewed | Contact Approved | Contact Approval Share | Model High Priority | Raw Items Fetched | Raw Item Coverage | Distinct Candidate IDs | Distinct Judge IDs | Repeat Judge Reads | QA Reviewed | QA Accepted | QA Rejected | QA Coverage`.
 

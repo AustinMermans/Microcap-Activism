@@ -20,7 +20,7 @@
              orchestrator then widens other venues and the snowball before delivering, and says so if the list stays narrow.
 7. events    (O2) when DIR/events.json exists (events.py scan, the EVENTS step), each lead at a company with a fresh SEC event gets the
              company's top event, written by code from the scan: event_type, event_label, event_form, event_date, event_url, event_score,
-             event_types (so the client sees why the company is a target); leads_from_event_companies and their share are reported.
+             event_types (to show the filing context for the lead); leads_from_event_companies and their share are reported.
              Events never change selection or ranking.
 Writes DIR/delivered.json (lead fields plus tier and rank) and DIR/stages/final.json; prints delivered, per-site counts and shares, tiers,
 single_site, needs_widening and why.

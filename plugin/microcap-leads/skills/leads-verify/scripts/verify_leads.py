@@ -53,7 +53,7 @@ DEFAULT_ACTIVISM = os.path.join(DATA, "activism.json")
 DEFAULT_NON_US = os.path.join(DATA, "non_us.json")
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-UA_SCRIPT = "script:microcap-leads:v0.4 (research; contact: amermans@ucsd.edu)"
+UA_SCRIPT = "microcap-leads/1"
 
 
 def _get(url, ua):
